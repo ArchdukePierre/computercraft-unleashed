@@ -4,6 +4,8 @@
 
 package dan200.computercraft.core.lang.golang;
 
+import dan200.computercraft.core.lang.Languages;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -61,6 +63,7 @@ final class LuaOut {
     }
 
     void w(String s) {
+        Languages.checkCancelled();
         var start = 0;
         var n = s.length();
         while (start < n) {

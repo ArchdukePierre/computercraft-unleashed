@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.csharp;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.managed.Ast;
 import dan200.computercraft.core.lang.managed.Ast.Expr;
 import dan200.computercraft.core.lang.managed.Ast.Stmt;
@@ -64,6 +65,7 @@ final class CsParser {
     }
 
     private Token la(int k) {
+        Languages.checkCancelled();
         return toks.get(Math.min(p + k, toks.size() - 1));
     }
 
@@ -72,6 +74,7 @@ final class CsParser {
     }
 
     private Token next() {
+        Languages.checkCancelled();
         var tok = toks.get(p);
         if (p < toks.size() - 1) p++;
         return tok;

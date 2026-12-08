@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.cfamily;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.cfamily.Ast.Decl;
 import dan200.computercraft.core.lang.cfamily.Ast.Expr;
 import dan200.computercraft.core.lang.cfamily.Ast.Stmt;
@@ -169,11 +170,13 @@ final class Parser {
     }
 
     private Token peekRaw(int n) {
+        Languages.checkCancelled();
         var i = Math.min(p + n, toks.size() - 1);
         return toks.get(i);
     }
 
     private Token next() {
+        Languages.checkCancelled();
         if (pendingGt) {
             var g = gtToken();
             pendingGt = false;

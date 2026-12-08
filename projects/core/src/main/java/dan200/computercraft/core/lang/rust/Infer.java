@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.rust;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.rust.Types.*;
 import org.jspecify.annotations.Nullable;
 
@@ -65,6 +66,7 @@ final class Infer {
     }
 
     Ty resolve(Ty ty) {
+        Languages.checkCancelled();
         var t = shallow(ty);
         if (t instanceof TupleTy tt) return tt.elems().isEmpty() ? t : new TupleTy(resolveAll(tt.elems()));
         if (t instanceof ArrayTy at) return new ArrayTy(resolve(at.elem()), at.len());
@@ -235,6 +237,7 @@ final class Infer {
     }
 
     static Ty subst(Ty ty, Map<TypeParam, Ty> map) {
+        Languages.checkCancelled();
         if (map.isEmpty()) return ty;
         if (ty instanceof ParamTy pt) {
             var to = map.get(pt.param());

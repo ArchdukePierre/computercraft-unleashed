@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.golang;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.golang.Ast.*;
 import org.jspecify.annotations.Nullable;
 
@@ -24,6 +25,7 @@ final class Parser {
     }
 
     private Tok tok() {
+        Languages.checkCancelled();
         return lexer.tok;
     }
 
@@ -32,6 +34,7 @@ final class Parser {
     }
 
     private void next() {
+        Languages.checkCancelled();
         lexer.next();
     }
 

@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.python;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.python.Node.Expr;
 import dan200.computercraft.core.lang.python.Node.Pattern;
 import dan200.computercraft.core.lang.python.Node.Stmt;
@@ -69,6 +70,7 @@ final class Parser {
     }
 
     private Token tok() {
+        Languages.checkCancelled();
         return toks.get(p);
     }
 
@@ -81,6 +83,7 @@ final class Parser {
     }
 
     private Token next() {
+        Languages.checkCancelled();
         var t = toks.get(p);
         if (p < toks.size() - 1) p++;
         return t;

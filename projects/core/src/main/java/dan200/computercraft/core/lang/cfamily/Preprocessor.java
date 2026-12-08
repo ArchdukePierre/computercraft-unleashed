@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.cfamily;
 
+import dan200.computercraft.core.lang.Languages;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayDeque;
@@ -253,6 +254,7 @@ final class Preprocessor {
     }
 
     private Token nextToken() {
+        Languages.checkCancelled();
         while (true) {
             Token t;
             if (!pending.isEmpty()) {
@@ -291,6 +293,7 @@ final class Preprocessor {
     }
 
     private boolean expand(Token name, Macro m, ArrayDeque<Token> into, boolean fromFile) {
+        Languages.checkCancelled();
         if (++expansions > MAX_EXPANSIONS) diags.fatal(name, "macro expansion is too deep or too large");
         if (m.special != 0) {
             into.addFirst(special(name, m.special));
@@ -453,6 +456,7 @@ final class Preprocessor {
         for (var t : tokens) work.add(t.copy());
         var result = new ArrayList<Token>();
         while (!work.isEmpty()) {
+            Languages.checkCancelled();
             var t = work.removeFirst();
             if (t.kind == Token.Kind.IDENT && !t.noExpand) {
                 var m = macros.get(t.text);

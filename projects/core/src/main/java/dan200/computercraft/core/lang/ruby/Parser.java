@@ -5,6 +5,7 @@
 package dan200.computercraft.core.lang.ruby;
 
 import dan200.computercraft.core.lang.Diagnostic;
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.ruby.Node.*;
 import dan200.computercraft.core.lang.ruby.Token.Kind;
 import org.jspecify.annotations.Nullable;
@@ -104,11 +105,13 @@ final class Parser {
     }
 
     private void advance() {
+        Languages.checkCancelled();
         prev = tok;
         tok = lexer.next();
     }
 
     private boolean at(Kind kind) {
+        Languages.checkCancelled();
         return tok.kind == kind;
     }
 

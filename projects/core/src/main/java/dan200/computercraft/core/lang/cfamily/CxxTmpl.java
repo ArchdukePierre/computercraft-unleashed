@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.cfamily;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.cfamily.CxxSyms.ConstVal;
 import dan200.computercraft.core.lang.cfamily.CxxSyms.Namespace;
 import dan200.computercraft.core.lang.cfamily.CxxSyms.Overload;
@@ -1271,6 +1272,7 @@ final class CxxTmpl {
     }
 
     @Nullable Record instantiateClass(Template t, List<Object> raw, Token tok) {
+        Languages.checkCancelled();
         var args = completeArgs(t, raw, tok, true);
         if (args == null) return null;
         var k = key(args);
@@ -1414,6 +1416,7 @@ final class CxxTmpl {
     }
 
     @Nullable CType instantiateAlias(Template t, List<Object> raw, Token tok) {
+        Languages.checkCancelled();
         var args = completeArgs(t, raw, tok, true);
         if (args == null) return null;
         var k = key(args);
@@ -1438,6 +1441,7 @@ final class CxxTmpl {
     }
 
     Ir.@Nullable Var instantiateVar(Template t, List<Object> raw, Token tok) {
+        Languages.checkCancelled();
         var args = completeArgs(t, raw, tok, true);
         if (args == null) return null;
         var k = key(args);
@@ -1486,6 +1490,7 @@ final class CxxTmpl {
     }
 
     Ir.@Nullable Func instantiateFunc(Template t, List<Object> args, Token tok) {
+        Languages.checkCancelled();
         var k = key(args);
         var existing = t.instances.get(k);
         if (existing == FAILED) return null;

@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.golang;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.golang.Ast.Op;
 import dan200.computercraft.core.lang.golang.Info.Mode;
 import dan200.computercraft.core.lang.golang.Type.Basic;
@@ -2084,6 +2085,7 @@ abstract class CheckExpr extends CheckTypes {
     }
 
     Type.Signature instantiateSignature(Ast.Node at, Ast.Expr fun, Type.Signature sig, List<Type> targs, List<Ast.Expr> xlist) {
+        Languages.checkCancelled();
         var subst = new Predicates.Subst(this::instantiate);
         for (var i = 0; i < sig.typeParams.size() && i < targs.size(); i++) subst.map.put(sig.typeParams.get(i), targs.get(i));
         var params = (Type.Tuple) Predicates.subst(sig.params, subst);

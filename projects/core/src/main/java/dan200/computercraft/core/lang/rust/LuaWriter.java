@@ -4,6 +4,8 @@
 
 package dan200.computercraft.core.lang.rust;
 
+import dan200.computercraft.core.lang.Languages;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +18,7 @@ final class LuaWriter {
     int sourceLine = 1;
 
     void line(String text) {
+        Languages.checkCancelled();
         lines.add(new Line(text, sourceLine, indent));
     }
 

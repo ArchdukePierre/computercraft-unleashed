@@ -6,6 +6,7 @@ package dan200.computercraft.core.lang.cfamily;
 
 import dan200.computercraft.core.lang.CompileResult;
 import dan200.computercraft.core.lang.Diagnostic;
+import dan200.computercraft.core.lang.Languages;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashSet;
@@ -30,7 +31,7 @@ public final class CFamily {
         var failure = new AtomicReference<@Nullable Throwable>();
         var thread = new Thread(null, () -> {
             try {
-                result.set(compileHere(source, chunkName, cpp, check));
+                result.set(Languages.withBudget(() -> compileHere(source, chunkName, cpp, check)));
             } catch (StackOverflowError e) {
                 result.set(new CompileResult(null, List.of(Diagnostic.error(1, 1, 2, "too deeply nested"))));
             } catch (RuntimeException | Error e) {
@@ -42,6 +43,7 @@ public final class CFamily {
         try {
             thread.join();
         } catch (InterruptedException e) {
+            thread.interrupt();
             Thread.currentThread().interrupt();
             return CompileResult.failure(1, "The compiler was interrupted.");
         }

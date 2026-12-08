@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.rust;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.rust.Ast.*;
 import dan200.computercraft.core.lang.rust.Checker.Adjust;
 import dan200.computercraft.core.lang.rust.Checker.AdjustKind;
@@ -318,6 +319,7 @@ final class BodyChecker {
     }
 
     private Ty normalizeDeep(Ty t) {
+        Languages.checkCancelled();
         if (t instanceof ProjTy proj) {
             var inner = new ProjTy(new TraitRef(proj.trait().def(), normalizeDeep(proj.trait().self()), normalizeAll(proj.trait().args())), proj.name());
             var value = solver.normalize(inner, env, infer);
@@ -346,6 +348,7 @@ final class BodyChecker {
     }
 
     private Ty substNorm(Ty t, Map<TypeParam, Ty> map) {
+        Languages.checkCancelled();
         return normalizeDeep(Infer.subst(t, map));
     }
 

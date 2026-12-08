@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.python;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.python.Node.Expr;
 import dan200.computercraft.core.lang.python.Node.Stmt;
 import org.jspecify.annotations.Nullable;
@@ -47,6 +48,7 @@ final class Symtable {
         new NodeVisitor() {
             @Override
             void visitNode(Node node) {
+                Languages.checkCancelled();
                 if (found[0] == null && node instanceof Node.Nonlocal n && n.names.contains(name)) found[0] = node;
             }
         }.visit(root);
@@ -385,6 +387,7 @@ final class Symtable {
             new NodeVisitor() {
                 @Override
                 void visit(Node n) {
+                    Languages.checkCancelled();
                     if (n == e) {
                         visitChildren(n);
                     } else if (n instanceof Expr child) {
@@ -396,6 +399,7 @@ final class Symtable {
 
                 @Override
                 void visitNode(Node node) {
+                    Languages.checkCancelled();
                 }
             }.visit(e);
         }
@@ -500,6 +504,7 @@ final class Symtable {
         new NodeVisitor() {
             @Override
             void visitNode(Node node) {
+                Languages.checkCancelled();
                 if (node instanceof Node.NamedExpr) {
                     throw PySyntaxError.at("assignment expression cannot be used in a comprehension iterable expression", node);
                 }
@@ -507,6 +512,7 @@ final class Symtable {
 
             @Override
             void visit(Node n) {
+                Languages.checkCancelled();
                 if (n instanceof Node.Lambda || n instanceof Node.Comp && n != iter) return;
                 super.visit(n);
             }

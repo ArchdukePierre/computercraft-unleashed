@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.golang;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.golang.Info.Mode;
 import dan200.computercraft.core.lang.golang.Type.Named;
 import dan200.computercraft.core.lang.golang.Type.TypeParam;
@@ -764,6 +765,7 @@ abstract class CheckTypes extends CheckBase {
     }
 
     Type instantiate(Named orig, List<Type> args) {
+        Languages.checkCancelled();
         var list = instances.computeIfAbsent(orig, k -> new ArrayList<>());
         outer:
         for (var inst : list) {

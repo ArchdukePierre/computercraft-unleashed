@@ -4,6 +4,8 @@
 
 package dan200.computercraft.core.lang.managed;
 
+import dan200.computercraft.core.lang.Languages;
+
 public final class LuaOut {
     private static final char MARK = marker(1);
     private static final char END = marker(2);
@@ -25,6 +27,7 @@ public final class LuaOut {
     }
 
     public void write(String s) {
+        Languages.checkCancelled();
         var n = s.length();
         var i = 0;
         while (i < n) {

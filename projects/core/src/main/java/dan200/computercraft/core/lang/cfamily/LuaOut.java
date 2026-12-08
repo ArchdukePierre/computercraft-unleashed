@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.cfamily;
 
+import dan200.computercraft.core.lang.Languages;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ final class LuaOut {
     }
 
     void add(String code, int file, int line) {
+        Languages.checkCancelled();
         pieces.add(new Piece(code, file, line));
     }
 

@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.rust;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.rust.Ast.*;
 import dan200.computercraft.core.lang.rust.RustLexer.Kind;
 import dan200.computercraft.core.lang.rust.RustLexer.Token;
@@ -45,6 +46,7 @@ final class RustParser {
     }
 
     private Token tok() {
+        Languages.checkCancelled();
         if (p >= toks.size()) p = toks.size() - 1;
         if (++steps > maxSteps) {
             diagnostics.error(toks.get(p).start(), toks.get(p).end() + 1, "could not make sense of the code here");

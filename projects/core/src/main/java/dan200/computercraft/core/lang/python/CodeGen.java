@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.python;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.python.Node.Expr;
 import dan200.computercraft.core.lang.python.Node.Stmt;
 import org.jspecify.annotations.Nullable;
@@ -216,6 +217,7 @@ final class CodeGen {
     }
 
     private void emit(String code) {
+        Languages.checkCancelled();
         out.append(code).append(' ');
     }
 
@@ -2008,6 +2010,7 @@ final class CodeGen {
     }
 
     private String expr(Expr e) {
+        Languages.checkCancelled();
         var code = exprInner(e);
         return mark(e) + code;
     }

@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.rust;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.rust.Checker.Adjust;
 import dan200.computercraft.core.lang.rust.Checker.AdjustKind;
 import dan200.computercraft.core.lang.rust.Checker.Callee;
@@ -419,6 +420,7 @@ final class Solver {
     }
 
     Ty normalizeIn(Ty ty, ParamEnv env, Infer infer, int depth) {
+        Languages.checkCancelled();
         var t = infer.shallow(ty);
         if (depth > 16) return t;
         if (t instanceof ProjTy) {

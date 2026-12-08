@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.ruby;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.ruby.Node.*;
 import org.jspecify.annotations.Nullable;
 
@@ -728,6 +729,7 @@ final class LuaGen {
     }
 
     private void emit(Node node, Ctx ctx) {
+        Languages.checkCancelled();
         enterDepth();
         try {
             emitInner(node, ctx);

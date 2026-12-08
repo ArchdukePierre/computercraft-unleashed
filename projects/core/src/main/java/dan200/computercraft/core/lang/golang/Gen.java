@@ -4,6 +4,7 @@
 
 package dan200.computercraft.core.lang.golang;
 
+import dan200.computercraft.core.lang.Languages;
 import dan200.computercraft.core.lang.golang.Type.Basic;
 import dan200.computercraft.core.lang.golang.Type.Named;
 import org.jspecify.annotations.Nullable;
@@ -237,6 +238,7 @@ final class Gen {
     }
 
     Type instantiate(Named orig, List<Type> args) {
+        Languages.checkCancelled();
         var checker = program.checkers.get(mainPkg);
         if (checker == null) return orig;
         return checker.instantiate(orig, args);

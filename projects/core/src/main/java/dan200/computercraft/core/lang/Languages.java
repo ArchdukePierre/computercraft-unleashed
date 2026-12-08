@@ -16,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.lang.management.ManagementFactory;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ArrayBlockingQueue;
@@ -74,8 +75,65 @@ public final class Languages {
         }
     }
 
+    public static final class OutOfBudget extends RuntimeException {
+        private static final long serialVersionUID = 1L;
+
+        OutOfBudget() {
+            super("compile used too much memory", null, false, false);
+        }
+    }
+
+    public static final long MAX_ALLOCATION = 1024L * 1024 * 1024;
+
+    private static final String TOO_BIG = "This program needs too much memory to compile.";
+
+    private static final ThreadLocal<long @Nullable []> BUDGET = new ThreadLocal<>();
+
+    private static volatile boolean measuring = true;
+
     public static void checkCancelled() {
         if (Thread.currentThread().isInterrupted()) throw new Cancelled();
+        var budget = BUDGET.get();
+        if (budget != null && (++budget[1] & 1023) == 0 && allocated() - budget[0] > MAX_ALLOCATION) throw new OutOfBudget();
+    }
+
+    static long allocated() {
+        if (!measuring) return 0;
+        try {
+            return Allocation.bytes();
+        } catch (LinkageError | UnsupportedOperationException e) {
+            measuring = false;
+            return 0;
+        }
+    }
+
+    private static final class Allocation {
+        private static final com.sun.management.@Nullable ThreadMXBean THREADS = ManagementFactory.getThreadMXBean() instanceof com.sun.management.ThreadMXBean bean
+            && bean.isThreadAllocatedMemorySupported() && bean.isThreadAllocatedMemoryEnabled() ? bean : null;
+
+        static long bytes() {
+            var threads = THREADS;
+            if (threads == null) throw new UnsupportedOperationException();
+            return threads.getCurrentThreadAllocatedBytes();
+        }
+    }
+
+    private static boolean causedBy(Throwable error, Class<? extends Throwable> kind) {
+        for (Throwable e = error; e != null; e = e.getCause()) {
+            if (kind.isInstance(e)) return true;
+            if (e.getCause() == e) break;
+        }
+        return false;
+    }
+
+    public static <T> T withBudget(Supplier<T> work) {
+        var outer = BUDGET.get();
+        BUDGET.set(new long[]{ allocated(), 0 });
+        try {
+            return work.get();
+        } finally {
+            BUDGET.set(outer);
+        }
     }
 
     public static CompletableFuture<CompileResult> compileAsync(LanguageCompiler language, String source, String chunkName) {
@@ -138,10 +196,14 @@ public final class Languages {
             return CompileResult.failure(1, "This program is too big to compile (the limit is " + (MAX_SOURCE / 1024) + " KiB).");
         }
         try {
-            return language.compile(source, chunkName);
+            return withBudget(() -> language.compile(source, chunkName));
         } catch (Cancelled e) {
             return CompileResult.failure(1, TIMED_OUT);
+        } catch (OutOfBudget | OutOfMemoryError e) {
+            return CompileResult.failure(1, TOO_BIG);
         } catch (RuntimeException | StackOverflowError e) {
+            if (causedBy(e, Cancelled.class)) return CompileResult.failure(1, TIMED_OUT);
+            if (causedBy(e, OutOfBudget.class)) return CompileResult.failure(1, TOO_BIG);
             LOG.error("The {} compiler failed on {}", language.name(), chunkName, e);
             return CompileResult.failure(1, "The " + language.name() + " compiler ran into a problem of its own (" + e + "). Please report this.");
         }
@@ -150,10 +212,11 @@ public final class Languages {
     public static List<Diagnostic> check(LanguageCompiler language, String source) {
         if (source.length() > MAX_SOURCE) return List.of();
         try {
-            return language.check(source);
-        } catch (Cancelled e) {
+            return withBudget(() -> language.check(source));
+        } catch (Cancelled | OutOfBudget | OutOfMemoryError e) {
             return List.of();
         } catch (RuntimeException | StackOverflowError e) {
+            if (causedBy(e, Cancelled.class) || causedBy(e, OutOfBudget.class)) return List.of();
             LOG.error("The {} compiler failed while checking", language.name(), e);
             return List.of();
         }

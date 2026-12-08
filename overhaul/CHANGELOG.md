@@ -3,6 +3,16 @@
 Same mod id (`computercraft`), same Lua APIs, same world format (computers gain one extra tag:
 their owner). Existing worlds, programs and addon mods keep working.
 
+## Safer compilers (12-08)
+
+- Every language's compiler now stops when a compile runs past 30 seconds. Before, only Rust's did.
+- A compile that uses more than 1 GiB of memory stops with "This program needs too much memory to compile", so a
+  hostile program can not run a server out of memory.
+- Stopping a C or C++ compile now stops its worker thread too. Before, it kept running in the background.
+- A new test throws mangled and hostile programs at all eight compilers (macro bombs, template and generic recursion,
+  60,000 nested brackets, megabyte expressions) and checks that each one finishes or stops in time.
+- The source is public: https://github.com/ArchdukePierre/computercraft-unleashed
+
 ## ComputerCraft: Unleashed, part 8: the Handbook (12-07)
 
 - **Handbook app** on every computer's home screen (the bookshelf). It is the whole handbook, in the game: 32
