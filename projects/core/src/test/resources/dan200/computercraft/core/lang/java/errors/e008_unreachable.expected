@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:6: error: unreachable statement
+        System.out.println("never");
+        ^
+1 error

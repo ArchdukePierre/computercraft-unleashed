@@ -1,0 +1,4 @@
+  File "/err_syntax_control_char.py", line 1
+    x = "יי" + 
+                 ^
+SyntaxError: invalid syntax

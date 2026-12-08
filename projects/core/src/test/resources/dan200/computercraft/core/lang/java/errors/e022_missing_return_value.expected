@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:3: error: incompatible types: missing return value
+        if (x < 0) return;
+                   ^
+1 error

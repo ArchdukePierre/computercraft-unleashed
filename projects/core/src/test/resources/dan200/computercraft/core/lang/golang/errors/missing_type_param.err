@@ -1,0 +1,1 @@
+6:8: cannot use generic type Box[T any] without instantiation

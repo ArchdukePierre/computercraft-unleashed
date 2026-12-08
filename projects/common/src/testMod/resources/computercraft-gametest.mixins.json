@@ -1,0 +1,29 @@
+{
+    "required": true,
+    "package": "dan200.computercraft.mixin.gametest",
+    "minVersion": "0.8",
+    "compatibilityLevel": "JAVA_17",
+    "injectors": {
+        "defaultRequire": 1
+    },
+    "mixins": [
+        "GameTestHelperAccessor",
+        "GameTestInfoAccessor",
+        "GameTestSequenceAccessor",
+        "GameTestSequenceMixin",
+        "GameTestServerMixin",
+        "NbtUtilsMixin",
+        "StructureTemplateAccessor",
+        "StructureUtilsMixin",
+        "TestCommandAccessor"
+    ],
+    "client": [
+        "client.MinecraftMixin",
+        "client.TrailerGameRendererMixin",
+        "client.TrailerMinecraftMixin",
+        "client.TrailerMouseMixin",
+        "client.TrailerKeyboardMixin",
+        "client.TrailerGuiMixin",
+        "client.WorldOpenFlowsMixin"
+    ]
+}

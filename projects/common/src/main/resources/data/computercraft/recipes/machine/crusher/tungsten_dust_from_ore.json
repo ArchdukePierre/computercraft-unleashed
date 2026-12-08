@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "computercraft:tungsten_ore"
+    }
+  ],
+  "output": {
+    "item": "computercraft:tungsten_dust",
+    "count": 2
+  },
+  "energy": 2400,
+  "time": 100
+}

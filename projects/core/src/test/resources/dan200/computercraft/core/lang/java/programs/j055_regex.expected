@@ -1,0 +1,20 @@
+alice@example.com user=alice host=example at 9-26
+bob@test.com user=bob host=test at 28-40
+true true
+a#b#c# world hello -x-
+[one, two, three, four]
+07/2023
+12/2024
+true false
+true 123 abc 2
+XX _a__c_
+The rain in Spain | _camel_case_string
+[a, b, c] \Q1.5\E true
+<a><b> <a>
+price: 45 dollars 99 cents, tax: 3 dollars 50 cents
+Make Each Word Title Case
+tel: XXX-XXXX or 555-9876
+true 4 2
+[ll, oo, kk, ee]
+3 3
+--- stderr ---

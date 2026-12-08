@@ -1,0 +1,5 @@
+Name? Age? Hello Ada Lovelace, age 36, height 1.65, rest=the rest of it
+sum 15
+end
+true
+--- stderr ---

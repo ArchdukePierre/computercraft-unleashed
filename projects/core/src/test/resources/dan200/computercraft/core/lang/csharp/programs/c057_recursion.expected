@@ -1,0 +1,5 @@
+9
+15: AB AC BC AB CA CB AB
+abc acb bac bca cab cba
+{} {1} {2} {1,2} {3} {1,3} {2,3} {1,2,3}
+--- stderr ---

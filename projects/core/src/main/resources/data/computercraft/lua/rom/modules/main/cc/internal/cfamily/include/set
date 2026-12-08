@@ -1,0 +1,137 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/stl_tree.h>
+#include <memory>
+namespace std {
+template <class K, class C = less<K>, class A = allocator<K>> class set {
+public:
+    typedef K key_type;
+    typedef K value_type;
+    typedef C key_compare;
+    typedef C value_compare;
+    typedef size_t size_type;
+    typedef _Rb_tree<K, K, _Identity, C> _Tree;
+    typedef typename _Tree::const_iterator iterator;
+    typedef typename _Tree::const_iterator const_iterator;
+    typedef std::reverse_iterator<const_iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+private:
+    _Tree _M_t;
+public:
+    set() {}
+    explicit set(const C& c) : _M_t(c) {}
+    template <class It> set(It first, It last) { insert(first, last); }
+    set(initializer_list<K> il) { insert(il.begin(), il.end()); }
+    set(initializer_list<K> il, const C& c) : _M_t(c) { insert(il.begin(), il.end()); }
+    set(const set&) = default;
+    set(set&&) = default;
+    set& operator=(const set&) = default;
+    set& operator=(set&&) = default;
+    set& operator=(initializer_list<K> il) {
+        clear();
+        insert(il.begin(), il.end());
+        return *this;
+    }
+    const_iterator begin() const noexcept { return _M_t.begin(); }
+    const_iterator end() const noexcept { return _M_t.end(); }
+    const_iterator cbegin() const noexcept { return _M_t.begin(); }
+    const_iterator cend() const noexcept { return _M_t.end(); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    bool empty() const noexcept { return _M_t.empty(); }
+    size_t size() const noexcept { return _M_t.size(); }
+    size_t max_size() const noexcept { return 0x7fffffffffffffffUL / 64; }
+    pair<iterator, bool> insert(const K& v) {
+        auto r = _M_t._M_insert_unique(v);
+        return pair<iterator, bool>(const_iterator(r.first), r.second);
+    }
+    pair<iterator, bool> insert(K&& v) {
+        auto r = _M_t._M_insert_unique(std::move(v));
+        return pair<iterator, bool>(const_iterator(r.first), r.second);
+    }
+    iterator insert(const_iterator, const K& v) { return const_iterator(_M_t._M_insert_unique(v).first); }
+    template <class It> void insert(It first, It last) {
+        for (; first != last; ++first) _M_t._M_insert_unique(*first);
+    }
+    void insert(initializer_list<K> il) { insert(il.begin(), il.end()); }
+    template <class... Args> pair<iterator, bool> emplace(Args&&... args) {
+        auto r = _M_t._M_emplace_unique(std::forward<Args>(args)...);
+        return pair<iterator, bool>(const_iterator(r.first), r.second);
+    }
+    template <class... Args> iterator emplace_hint(const_iterator, Args&&... args) { return const_iterator(_M_t._M_emplace_unique(std::forward<Args>(args)...).first); }
+    iterator erase(const_iterator pos) { return const_iterator(_M_t.erase(pos)); }
+    iterator erase(const_iterator first, const_iterator last) { return const_iterator(_M_t.erase(first, last)); }
+    size_t erase(const K& k) { return _M_t.erase_key(k); }
+    void clear() noexcept { _M_t.clear(); }
+    void swap(set& o) { _M_t.swap(o._M_t); }
+    size_t count(const K& k) const { return _M_t.find(k) == _M_t.end() ? 0 : 1; }
+    bool contains(const K& k) const { return _M_t.find(k) != _M_t.end(); }
+    const_iterator find(const K& k) const { return _M_t.find(k); }
+    const_iterator lower_bound(const K& k) const { return _M_t.lower_bound(k); }
+    const_iterator upper_bound(const K& k) const { return _M_t.upper_bound(k); }
+    pair<const_iterator, const_iterator> equal_range(const K& k) const { return pair<const_iterator, const_iterator>(lower_bound(k), upper_bound(k)); }
+    C key_comp() const { return _M_t._M_cmp; }
+    C value_comp() const { return _M_t._M_cmp; }
+};
+template <class K, class C, class A> bool operator==(const set<K, C, A>& a, const set<K, C, A>& b) {
+    if (a.size() != b.size()) return false;
+    auto i = a.begin();
+    auto j = b.begin();
+    for (; i != a.end(); ++i, ++j) if (!(*i == *j)) return false;
+    return true;
+}
+template <class K, class C, class A> bool operator!=(const set<K, C, A>& a, const set<K, C, A>& b) { return !(a == b); }
+template <class K, class C, class A> bool operator<(const set<K, C, A>& a, const set<K, C, A>& b) {
+    auto i = a.begin();
+    auto j = b.begin();
+    for (; i != a.end() && j != b.end(); ++i, ++j) {
+        if (*i < *j) return true;
+        if (*j < *i) return false;
+    }
+    return i == a.end() && j != b.end();
+}
+template <class K, class C, class A> void swap(set<K, C, A>& a, set<K, C, A>& b) { a.swap(b); }
+
+template <class K, class C = less<K>, class A = allocator<K>> class multiset {
+public:
+    typedef K key_type;
+    typedef K value_type;
+    typedef size_t size_type;
+    typedef _Rb_tree<K, K, _Identity, C> _Tree;
+    typedef typename _Tree::const_iterator iterator;
+    typedef typename _Tree::const_iterator const_iterator;
+    typedef std::reverse_iterator<const_iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+private:
+    _Tree _M_t;
+public:
+    multiset() {}
+    explicit multiset(const C& c) : _M_t(c) {}
+    template <class It> multiset(It first, It last) { insert(first, last); }
+    multiset(initializer_list<K> il) { insert(il.begin(), il.end()); }
+    const_iterator begin() const noexcept { return _M_t.begin(); }
+    const_iterator end() const noexcept { return _M_t.end(); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    bool empty() const noexcept { return _M_t.empty(); }
+    size_t size() const noexcept { return _M_t.size(); }
+    iterator insert(const K& v) { return const_iterator(_M_t._M_emplace_equal(v)); }
+    template <class It> void insert(It first, It last) {
+        for (; first != last; ++first) _M_t._M_emplace_equal(*first);
+    }
+    void insert(initializer_list<K> il) { insert(il.begin(), il.end()); }
+    template <class... Args> iterator emplace(Args&&... args) { return const_iterator(_M_t._M_emplace_equal(std::forward<Args>(args)...)); }
+    iterator erase(const_iterator pos) { return const_iterator(_M_t.erase(pos)); }
+    iterator erase(const_iterator first, const_iterator last) { return const_iterator(_M_t.erase(first, last)); }
+    size_t erase(const K& k) { return _M_t.erase_key(k); }
+    void clear() noexcept { _M_t.clear(); }
+    void swap(multiset& o) { _M_t.swap(o._M_t); }
+    size_t count(const K& k) const { return _M_t.count(k); }
+    bool contains(const K& k) const { return _M_t.find(k) != _M_t.end(); }
+    const_iterator find(const K& k) const { return _M_t.find(k); }
+    const_iterator lower_bound(const K& k) const { return _M_t.lower_bound(k); }
+    const_iterator upper_bound(const K& k) const { return _M_t.upper_bound(k); }
+    pair<const_iterator, const_iterator> equal_range(const K& k) const { return pair<const_iterator, const_iterator>(lower_bound(k), upper_bound(k)); }
+};
+}

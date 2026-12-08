@@ -1,0 +1,8 @@
+invalid age: -3 true age
+(empty) not found true false
+lookup "x1": strconv.Atoi: parsing "x1": invalid syntax
+num error on x1 true
+true true
+a: first; b: second
+true 2
+true

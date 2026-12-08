@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "W": {
+      "item": "computercraft:silicon_wafer"
+    },
+    "C": {
+      "item": "computercraft:copper_wire"
+    }
+  },
+  "pattern": [
+    "G",
+    "W",
+    "C"
+  ],
+  "result": {
+    "count": 4,
+    "item": "computercraft:led"
+  },
+  "show_notification": true
+}

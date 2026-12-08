@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "X": {
+      "item": "computercraft:exotic_matter"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "Q": {
+      "item": "computercraft:quantum_processor"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    },
+    "F": {
+      "item": "computercraft:field_coil"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "XEX",
+    "QDQ",
+    "FRF"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:quantum_teleporter"
+  },
+  "show_notification": true
+}

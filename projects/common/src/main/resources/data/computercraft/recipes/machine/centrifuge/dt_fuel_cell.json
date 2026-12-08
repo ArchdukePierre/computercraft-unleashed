@@ -1,0 +1,18 @@
+{
+  "type": "computercraft:machine",
+  "machine": "centrifuge",
+  "inputs": [
+    {
+      "item": "computercraft:lithium_ingot"
+    },
+    {
+      "item": "computercraft:deuterium_cell"
+    }
+  ],
+  "output": {
+    "item": "computercraft:dt_fuel_cell",
+    "count": 1
+  },
+  "energy": 9600,
+  "time": 200
+}

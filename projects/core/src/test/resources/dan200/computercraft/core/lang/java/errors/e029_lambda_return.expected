@@ -1,0 +1,6 @@
+COMPILE ERROR
+Main.java:5: error: incompatible types: bad return type in lambda expression
+        Function<Integer, String> f = x -> x * 2;
+                                             ^
+    int cannot be converted to String
+1 error

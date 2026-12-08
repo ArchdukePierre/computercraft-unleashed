@@ -1,0 +1,4 @@
+int f() {
+    return this->x;
+}
+int main() { return f(); }

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "L": {
+      "item": "computercraft:led"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "W": {
+      "item": "computercraft:wireless_modem_advanced"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "MWM",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:ar_controller"
+  },
+  "show_notification": true
+}

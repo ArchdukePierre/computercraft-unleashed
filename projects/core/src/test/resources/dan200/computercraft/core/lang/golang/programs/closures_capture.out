@@ -1,0 +1,10 @@
+2 11 101 
+computed 4 calls 1
+computed 5 calls 2
+16 16 25
+1 2 3 3
+0;1;4;
+4 6
+deferred i = 2
+deferred i = 1
+deferred i = 0

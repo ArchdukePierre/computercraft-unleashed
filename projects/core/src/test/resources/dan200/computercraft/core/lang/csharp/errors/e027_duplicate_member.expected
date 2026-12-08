@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(4,19): error CS0102: The type 'Thing' already contains a definition for 'Value'

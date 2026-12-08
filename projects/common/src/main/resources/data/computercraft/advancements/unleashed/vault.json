@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/root",
+  "display": {
+    "icon": {
+      "item": "computercraft:vault_core"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.vault.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.vault.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vault": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "vault"
+      }
+    }
+  }
+}

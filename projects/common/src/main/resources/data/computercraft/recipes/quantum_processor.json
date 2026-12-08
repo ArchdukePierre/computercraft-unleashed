@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "A": {
+      "item": "minecraft:amethyst_shard"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "C": {
+      "item": "computercraft:computer_advanced"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "ADA",
+    "MCM",
+    "ARA"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:quantum_processor"
+  },
+  "show_notification": true
+}

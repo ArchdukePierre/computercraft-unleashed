@@ -1,0 +1,5 @@
+a 2
+{x 3} {3 x} true
+[alpha bravo charlie delta]
+32 2
+main.Pair[string,int] *main.Tree[string]

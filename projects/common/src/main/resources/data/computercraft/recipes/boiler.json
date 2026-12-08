@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "U": {
+      "item": "minecraft:bucket"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "BUB",
+    "BFB",
+    "BKB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:boiler"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(3,16): error CS0161: 'Program.Sign(int)': not all code paths return a value

@@ -1,0 +1,435 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/stl_algobase.h>
+#include <stddef.h>
+#include <new>
+#include <utility>
+#include <initializer_list>
+#include <memory>
+#include <functional>
+#include <bits/iterator_base.h>
+namespace std {
+struct _List_node_base {
+    _List_node_base* _M_next;
+    _List_node_base* _M_prev;
+    void _M_hook(_List_node_base* pos) noexcept {
+        _M_next = pos;
+        _M_prev = pos->_M_prev;
+        pos->_M_prev->_M_next = this;
+        pos->_M_prev = this;
+    }
+    void _M_unhook() noexcept {
+        _M_prev->_M_next = _M_next;
+        _M_next->_M_prev = _M_prev;
+    }
+    void _M_transfer(_List_node_base* first, _List_node_base* last) noexcept {
+        if (this == last) return;
+        last->_M_prev->_M_next = this;
+        first->_M_prev->_M_next = last;
+        this->_M_prev->_M_next = first;
+        _List_node_base* tmp = this->_M_prev;
+        this->_M_prev = last->_M_prev;
+        last->_M_prev = first->_M_prev;
+        first->_M_prev = tmp;
+    }
+    void _M_reverse() noexcept {
+        _List_node_base* tmp = this;
+        do {
+            _List_node_base* n = tmp->_M_next;
+            tmp->_M_next = tmp->_M_prev;
+            tmp->_M_prev = n;
+            tmp = tmp->_M_prev;
+        } while (tmp != this);
+    }
+};
+template <class T> struct _List_node : _List_node_base {
+    T _M_data;
+    template <class... A> _List_node(A&&... a) : _M_data(std::forward<A>(a)...) {}
+};
+template <class T> struct _List_iterator {
+    typedef bidirectional_iterator_tag iterator_category;
+    typedef T value_type;
+    typedef ptrdiff_t difference_type;
+    typedef T* pointer;
+    typedef T& reference;
+    _List_node_base* _M_node;
+    _List_iterator() noexcept : _M_node(nullptr) {}
+    explicit _List_iterator(_List_node_base* n) noexcept : _M_node(n) {}
+    T& operator*() const noexcept { return static_cast<_List_node<T>*>(_M_node)->_M_data; }
+    T* operator->() const noexcept { return &static_cast<_List_node<T>*>(_M_node)->_M_data; }
+    _List_iterator& operator++() noexcept {
+        _M_node = _M_node->_M_next;
+        return *this;
+    }
+    _List_iterator operator++(int) noexcept {
+        _List_iterator t = *this;
+        _M_node = _M_node->_M_next;
+        return t;
+    }
+    _List_iterator& operator--() noexcept {
+        _M_node = _M_node->_M_prev;
+        return *this;
+    }
+    _List_iterator operator--(int) noexcept {
+        _List_iterator t = *this;
+        _M_node = _M_node->_M_prev;
+        return t;
+    }
+    friend bool operator==(const _List_iterator& a, const _List_iterator& b) noexcept { return a._M_node == b._M_node; }
+    friend bool operator!=(const _List_iterator& a, const _List_iterator& b) noexcept { return a._M_node != b._M_node; }
+};
+template <class T> struct _List_const_iterator {
+    typedef bidirectional_iterator_tag iterator_category;
+    typedef T value_type;
+    typedef ptrdiff_t difference_type;
+    typedef const T* pointer;
+    typedef const T& reference;
+    const _List_node_base* _M_node;
+    _List_const_iterator() noexcept : _M_node(nullptr) {}
+    explicit _List_const_iterator(const _List_node_base* n) noexcept : _M_node(n) {}
+    _List_const_iterator(const _List_iterator<T>& i) noexcept : _M_node(i._M_node) {}
+    _List_iterator<T> _M_const_cast() const noexcept { return _List_iterator<T>(const_cast<_List_node_base*>(_M_node)); }
+    const T& operator*() const noexcept { return static_cast<const _List_node<T>*>(_M_node)->_M_data; }
+    const T* operator->() const noexcept { return &static_cast<const _List_node<T>*>(_M_node)->_M_data; }
+    _List_const_iterator& operator++() noexcept {
+        _M_node = _M_node->_M_next;
+        return *this;
+    }
+    _List_const_iterator operator++(int) noexcept {
+        _List_const_iterator t = *this;
+        _M_node = _M_node->_M_next;
+        return t;
+    }
+    _List_const_iterator& operator--() noexcept {
+        _M_node = _M_node->_M_prev;
+        return *this;
+    }
+    _List_const_iterator operator--(int) noexcept {
+        _List_const_iterator t = *this;
+        _M_node = _M_node->_M_prev;
+        return t;
+    }
+    friend bool operator==(const _List_const_iterator& a, const _List_const_iterator& b) noexcept { return a._M_node == b._M_node; }
+    friend bool operator!=(const _List_const_iterator& a, const _List_const_iterator& b) noexcept { return a._M_node != b._M_node; }
+};
+
+template <class T, class A = allocator<T>> class list {
+public:
+    typedef T value_type;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef A allocator_type;
+    typedef _List_iterator<T> iterator;
+    typedef _List_const_iterator<T> const_iterator;
+    typedef std::reverse_iterator<iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+private:
+    _List_node_base _M_head;
+    size_t _M_size;
+    typedef _List_node<T> _Node;
+    void _M_init() noexcept {
+        _M_head._M_next = &_M_head;
+        _M_head._M_prev = &_M_head;
+        _M_size = 0;
+    }
+    template <class... Args> iterator _M_insert(_List_node_base* pos, Args&&... args) {
+        _Node* n = new _Node(std::forward<Args>(args)...);
+        n->_M_hook(pos);
+        ++_M_size;
+        return iterator(n);
+    }
+    void _M_erase(_List_node_base* n) noexcept {
+        --_M_size;
+        n->_M_unhook();
+        delete static_cast<_Node*>(n);
+    }
+public:
+    list() noexcept { _M_init(); }
+    explicit list(size_t n) {
+        _M_init();
+        for (size_t i = 0; i < n; i++) emplace_back();
+    }
+    list(size_t n, const T& v) {
+        _M_init();
+        for (size_t i = 0; i < n; i++) push_back(v);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> list(It first, It last) {
+        _M_init();
+        for (; first != last; ++first) emplace_back(*first);
+    }
+    list(initializer_list<T> il) {
+        _M_init();
+        for (const T& v : il) push_back(v);
+    }
+    list(const list& o) {
+        _M_init();
+        for (const T& v : o) push_back(v);
+    }
+    list(list&& o) noexcept {
+        _M_init();
+        splice(end(), o);
+    }
+    ~list() { clear(); }
+    list& operator=(const list& o) {
+        if (this != &o) {
+            iterator i = begin();
+            const_iterator j = o.begin();
+            for (; i != end() && j != o.end(); ++i, ++j) *i = *j;
+            if (j == o.end()) {
+                erase(i, end());
+            } else {
+                for (; j != o.end(); ++j) push_back(*j);
+            }
+        }
+        return *this;
+    }
+    list& operator=(list&& o) noexcept {
+        if (this != &o) {
+            clear();
+            splice(end(), o);
+        }
+        return *this;
+    }
+    list& operator=(initializer_list<T> il) {
+        assign(il.begin(), il.end());
+        return *this;
+    }
+    void assign(size_t n, const T& v) {
+        clear();
+        for (size_t i = 0; i < n; i++) push_back(v);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> void assign(It first, It last) {
+        iterator i = begin();
+        for (; i != end() && first != last; ++i, ++first) *i = *first;
+        if (first == last) {
+            erase(i, end());
+        } else {
+            for (; first != last; ++first) emplace_back(*first);
+        }
+    }
+    void assign(initializer_list<T> il) { assign(il.begin(), il.end()); }
+    iterator begin() noexcept { return iterator(_M_head._M_next); }
+    const_iterator begin() const noexcept { return const_iterator(_M_head._M_next); }
+    const_iterator cbegin() const noexcept { return const_iterator(_M_head._M_next); }
+    iterator end() noexcept { return iterator(&_M_head); }
+    const_iterator end() const noexcept { return const_iterator(&_M_head); }
+    const_iterator cend() const noexcept { return const_iterator(&_M_head); }
+    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    bool empty() const noexcept { return _M_size == 0; }
+    size_t size() const noexcept { return _M_size; }
+    size_t max_size() const noexcept { return 0x7fffffffffffffffUL / sizeof(_Node); }
+    T& front() noexcept { return *begin(); }
+    const T& front() const noexcept { return *begin(); }
+    T& back() noexcept { return *--end(); }
+    const T& back() const noexcept { return *--end(); }
+    template <class... Args> T& emplace_front(Args&&... args) { return *_M_insert(_M_head._M_next, std::forward<Args>(args)...); }
+    template <class... Args> T& emplace_back(Args&&... args) { return *_M_insert(&_M_head, std::forward<Args>(args)...); }
+    void push_front(const T& v) { _M_insert(_M_head._M_next, v); }
+    void push_front(T&& v) { _M_insert(_M_head._M_next, std::move(v)); }
+    void push_back(const T& v) { _M_insert(&_M_head, v); }
+    void push_back(T&& v) { _M_insert(&_M_head, std::move(v)); }
+    void pop_front() noexcept { _M_erase(_M_head._M_next); }
+    void pop_back() noexcept { _M_erase(_M_head._M_prev); }
+    template <class... Args> iterator emplace(const_iterator pos, Args&&... args) { return _M_insert(pos._M_const_cast()._M_node, std::forward<Args>(args)...); }
+    iterator insert(const_iterator pos, const T& v) { return _M_insert(pos._M_const_cast()._M_node, v); }
+    iterator insert(const_iterator pos, T&& v) { return _M_insert(pos._M_const_cast()._M_node, std::move(v)); }
+    iterator insert(const_iterator pos, size_t n, const T& v) {
+        list tmp(n, v);
+        iterator r = pos._M_const_cast();
+        if (!tmp.empty()) {
+            r = tmp.begin();
+            splice(pos, tmp);
+        }
+        return r;
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> iterator insert(const_iterator pos, It first, It last) {
+        list tmp(first, last);
+        iterator r = pos._M_const_cast();
+        if (!tmp.empty()) {
+            r = tmp.begin();
+            splice(pos, tmp);
+        }
+        return r;
+    }
+    iterator insert(const_iterator pos, initializer_list<T> il) { return insert(pos, il.begin(), il.end()); }
+    iterator erase(const_iterator pos) noexcept {
+        iterator r(const_cast<_List_node_base*>(pos._M_node->_M_next));
+        _M_erase(const_cast<_List_node_base*>(pos._M_node));
+        return r;
+    }
+    iterator erase(const_iterator first, const_iterator last) noexcept {
+        while (first != last) first = erase(first);
+        return last._M_const_cast();
+    }
+    void clear() noexcept {
+        _List_node_base* cur = _M_head._M_next;
+        while (cur != &_M_head) {
+            _List_node_base* next = cur->_M_next;
+            delete static_cast<_Node*>(cur);
+            cur = next;
+        }
+        _M_init();
+    }
+    void resize(size_t n) {
+        while (_M_size > n) pop_back();
+        while (_M_size < n) emplace_back();
+    }
+    void resize(size_t n, const T& v) {
+        while (_M_size > n) pop_back();
+        while (_M_size < n) push_back(v);
+    }
+    void swap(list& o) noexcept {
+        list t;
+        t.splice(t.end(), o);
+        o.splice(o.end(), *this);
+        splice(end(), t);
+    }
+    void splice(const_iterator pos, list& o) noexcept {
+        if (!o.empty()) {
+            pos._M_const_cast()._M_node->_M_transfer(o._M_head._M_next, &o._M_head);
+            _M_size += o._M_size;
+            o._M_size = 0;
+        }
+    }
+    void splice(const_iterator pos, list&& o) noexcept { splice(pos, o); }
+    void splice(const_iterator pos, list& o, const_iterator i) noexcept {
+        iterator j = i._M_const_cast();
+        ++j;
+        if (pos == i || pos == const_iterator(j)) return;
+        pos._M_const_cast()._M_node->_M_transfer(i._M_const_cast()._M_node, j._M_node);
+        ++_M_size;
+        --o._M_size;
+    }
+    void splice(const_iterator pos, list&& o, const_iterator i) noexcept { splice(pos, o, i); }
+    void splice(const_iterator pos, list& o, const_iterator first, const_iterator last) noexcept {
+        if (first == last) return;
+        size_t n = 0;
+        for (const_iterator k = first; k != last; ++k) n++;
+        pos._M_const_cast()._M_node->_M_transfer(first._M_const_cast()._M_node, last._M_const_cast()._M_node);
+        _M_size += n;
+        o._M_size -= n;
+    }
+    void splice(const_iterator pos, list&& o, const_iterator first, const_iterator last) noexcept { splice(pos, o, first, last); }
+    size_t remove(const T& v) {
+        size_t n = 0;
+        list removed;
+        for (iterator i = begin(); i != end();) {
+            iterator next = i;
+            ++next;
+            if (*i == v) {
+                removed.splice(removed.end(), *this, i);
+                n++;
+            }
+            i = next;
+        }
+        return n;
+    }
+    template <class P> size_t remove_if(P pred) {
+        size_t n = 0;
+        list removed;
+        for (iterator i = begin(); i != end();) {
+            iterator next = i;
+            ++next;
+            if (pred(*i)) {
+                removed.splice(removed.end(), *this, i);
+                n++;
+            }
+            i = next;
+        }
+        return n;
+    }
+    size_t unique() { return unique(equal_to<T>()); }
+    template <class P> size_t unique(P pred) {
+        if (empty()) return 0;
+        size_t n = 0;
+        list removed;
+        iterator first = begin();
+        iterator next = first;
+        while (++next != end()) {
+            if (pred(*first, *next)) {
+                removed.splice(removed.end(), *this, next);
+                n++;
+            } else {
+                first = next;
+            }
+            next = first;
+        }
+        return n;
+    }
+    void merge(list& o) { merge(o, less<T>()); }
+    void merge(list&& o) { merge(o, less<T>()); }
+    template <class C> void merge(list&& o, C comp) { merge(o, comp); }
+    template <class C> void merge(list& o, C comp) {
+        if (this == &o) return;
+        iterator f1 = begin();
+        iterator l1 = end();
+        iterator f2 = o.begin();
+        iterator l2 = o.end();
+        size_t orig = o.size();
+        while (f1 != l1 && f2 != l2) {
+            if (comp(*f2, *f1)) {
+                iterator next = f2;
+                ++next;
+                f1._M_node->_M_transfer(f2._M_node, next._M_node);
+                f2 = next;
+            } else {
+                ++f1;
+            }
+        }
+        if (f2 != l2) l1._M_node->_M_transfer(f2._M_node, l2._M_node);
+        _M_size += orig;
+        o._M_size = 0;
+    }
+    void sort() { sort(less<T>()); }
+    template <class C> void sort(C comp) {
+        if (_M_size < 2) return;
+        list carry;
+        list tmp[64];
+        list* fill = tmp;
+        list* counter;
+        do {
+            carry.splice(carry.begin(), *this, begin());
+            for (counter = tmp; counter != fill && !counter->empty(); ++counter) {
+                counter->merge(carry, comp);
+                carry.swap(*counter);
+            }
+            carry.swap(*counter);
+            if (counter == fill) ++fill;
+        } while (!empty());
+        for (counter = tmp + 1; counter != fill; ++counter) counter->merge(*(counter - 1), comp);
+        swap(*(fill - 1));
+    }
+    void reverse() noexcept { _M_head._M_reverse(); }
+};
+template <class T, class A> bool operator==(const list<T, A>& a, const list<T, A>& b) {
+    if (a.size() != b.size()) return false;
+    auto j = b.begin();
+    for (auto i = a.begin(); i != a.end(); ++i, ++j) if (!(*i == *j)) return false;
+    return true;
+}
+template <class T, class A> bool operator!=(const list<T, A>& a, const list<T, A>& b) { return !(a == b); }
+template <class T, class A> bool operator<(const list<T, A>& a, const list<T, A>& b) {
+    auto i = a.begin();
+    auto j = b.begin();
+    for (; i != a.end() && j != b.end(); ++i, ++j) {
+        if (*i < *j) return true;
+        if (*j < *i) return false;
+    }
+    return i == a.end() && j != b.end();
+}
+template <class T, class A> bool operator>(const list<T, A>& a, const list<T, A>& b) { return b < a; }
+template <class T, class A> bool operator<=(const list<T, A>& a, const list<T, A>& b) { return !(b < a); }
+template <class T, class A> bool operator>=(const list<T, A>& a, const list<T, A>& b) { return !(a < b); }
+template <class T, class A> void swap(list<T, A>& a, list<T, A>& b) noexcept { a.swap(b); }
+template <class T, class A, class U> size_t erase(list<T, A>& c, const U& v) { return c.remove_if([&](const T& x) { return x == v; }); }
+template <class T, class A, class P> size_t erase_if(list<T, A>& c, P pred) { return c.remove_if(pred); }
+template <class It> list(It, It) -> list<typename iterator_traits<It>::value_type>;
+}

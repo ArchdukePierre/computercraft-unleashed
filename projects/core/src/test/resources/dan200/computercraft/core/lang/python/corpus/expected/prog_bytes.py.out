@@ -1,0 +1,19 @@
+True True True True
+b'abcd' bytearray(b'abcd') bytearray(b'abcd') b'ababab' b'abab' bytearray(b'xx')
+True True True True True True True
+104 111 bytearray(b'el') bytearray(b'olleh') bytearray(b'HELLO') [bytearray(b'he'), bytearray(b''), bytearray(b'o')] bytearray(b'heLLo') bytearray(b'ell') 5
+2 2 True hello 68656c6c6f [104, 101, 108, 108, 111] b'hello' bytearray(b'\x00\x00\x00')
+bytearray(b'Hello!??AB')
+bytearray(b'HEYlo!??AB')
+bytearray(b'Ylo!??AB')
+bytearray(b'o!?') 63 108 bytearray(b'o!?')
+bytearray(b'xo?y')
+bytearray(b'') bytearray(b'y?ox') True bytearray(b'abcabc')
+bytearray(b'xyzxyz') 6 2 bytearray(b'ABCDE') bytearray(b'caf\xe9')
+TypeError: unhashable type: 'bytearray'
+ValueError: byte must be in range(0, 256)
+ValueError: value not found in bytearray
+IndexError: pop from empty bytearray
+1 True b'ab' bytearray(b'a,b')
+b'x=5' b'\x00\x00\x00\x00\x00' b'\x01\x02' 00:ff bytearray(b'Ab') bytearray
+False False skip True

@@ -1,0 +1,17 @@
+True False
+6
+
+True
+-1
+5 9
+2
+missing
+3
+True
+default
+True
+False
+False
+5
+Nullable object must have a value.
+--- stderr ---

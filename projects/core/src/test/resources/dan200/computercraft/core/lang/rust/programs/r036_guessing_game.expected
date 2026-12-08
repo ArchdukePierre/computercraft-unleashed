@@ -1,0 +1,12 @@
+Guess the number!
+Please input your guess.
+You guessed: 50
+Too big!
+Please input your guess.
+That's not a number!
+Please input your guess.
+You guessed: 25
+Too small!
+Please input your guess.
+You guessed: 42
+You win!

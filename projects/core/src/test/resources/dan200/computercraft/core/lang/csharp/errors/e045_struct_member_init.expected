@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(1,8): error CS8983: A 'struct' with field initializers must include an explicitly declared constructor.

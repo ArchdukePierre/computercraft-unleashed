@@ -1,0 +1,30 @@
+enter loop
+enter risky
+leave risky
+result 10
+leave loop
+enter loop
+enter risky
+leave risky
+leave loop
+caught derived
+enter loop
+enter risky
+leave risky
+leave loop
+caught MyErr 3
+enter loop
+enter risky
+leave risky
+leave loop
+caught MyErr 4
+inner 42
+outer 42
+str text
+anything
+C::hey 1 2 3
+A::hi 1
+1
+1
+1
+sizes 16 16 40

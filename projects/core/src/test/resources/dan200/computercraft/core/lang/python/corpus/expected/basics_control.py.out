@@ -1,0 +1,29 @@
+zero
+one
+other 2
+n 1
+n 3
+for-else ran 2
+while-else 3
+5050
+10 7 4 1 
+hey
+b,a,
+[0, 1, -2, 3, -4, 5]
+yes a default 0 2 0 True True
+zero
+small
+big 500
+other
+pair 1 2
+seq 1 [2, 3]
+dict x {'k': 1}
+string s
+other
+i 4
+0 0
+0 2
+1 0
+1 2
+walrus 5
+[6, 8] 8

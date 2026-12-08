@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: secret has private access in Other
+        System.out.println(o.secret);
+                            ^
+1 error

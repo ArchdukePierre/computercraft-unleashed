@@ -1,0 +1,33 @@
+edit is a text editor for creating or modifying programs or text files. After creating a program with edit, type its filename in the shell to run it. You can open any of the builtin programs with edit to learn how to program.
+
+ex:
+"edit hello" opens a file called "hello" for editing.
+
+Tap Ctrl (press and release it on its own) to open the menu, which has Save, Run, Print, Find, Replace, Go to and Exit. Pick an item with the arrow keys and Enter. You can also press S to save, R to run, P to print, F to find, G to go to a line or E to exit. Tap Ctrl again to close the menu. On an advanced computer you can also click the bottom line.
+
+Moving and selecting:
+Arrows, Home, End, Page Up, Page Down: move the cursor
+Ctrl+Left, Ctrl+Right: move by word
+Ctrl+Home, Ctrl+End: go to the start or end of the file
+Hold Shift with any of these to select text. Ctrl+A selects everything. You can also drag with the mouse, and double click a word.
+
+Editing:
+Ctrl+C, Ctrl+X: copy or cut the selection, or the whole line if nothing is selected
+Ctrl+V: paste
+Shift+Insert: paste the text last copied in the editor
+Ctrl+Z: undo. Ctrl+Y or Ctrl+Shift+Z: redo
+Tab: add four spaces, or indent every selected line
+Shift+Tab: unindent the current line, or every selected line
+Ctrl+Backspace, Ctrl+Delete: delete a word
+
+Searching:
+Ctrl+F: find. Enter or Down finds the next match, Up the one before. Tab turns match case on or off. F3 and Shift+F3 also find the next and previous match.
+Ctrl+H: replace. Type the text to find, press Enter, then type the new text and press Enter. Then press Y to replace a match, N to skip it, or A to replace them all.
+Ctrl+G: go to a line number
+Tap Ctrl to close the bar at the bottom.
+
+Settings, changed with the "set" program:
+edit.autocomplete: suggest API and function names (true or false)
+edit.line_numbers: show line numbers (true or false). They are hidden on small screens unless this is set to true.
+edit.tab_width: how wide a tab character is drawn (a number, 4 by default)
+edit.default_extension: the extension added to new files ("lua" by default)

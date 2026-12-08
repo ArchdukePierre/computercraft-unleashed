@@ -1,0 +1,355 @@
+### f000
+try:
+    print(repr(f"{42:5d}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f001
+try:
+    print(repr(f"{42:<5d}|"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f002
+try:
+    print(repr(f"{42:^7}|"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f003
+try:
+    print(repr(f"{42:*>6}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f004
+try:
+    print(repr(f"{-42:+d}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f005
+try:
+    print(repr(f"{42: d}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f006
+try:
+    print(repr(f"{42:=+6d}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f007
+try:
+    print(repr(f"{1234567:_}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f008
+try:
+    print(repr(f"{1234567:,d}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f009
+try:
+    print(repr(f"{255:x}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f010
+try:
+    print(repr(f"{255:#X}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f011
+try:
+    print(repr(f"{8:o}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f012
+try:
+    print(repr(f"{5:08b}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f013
+try:
+    print(repr(f"{65:c}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f014
+try:
+    print(repr(f"{3.14159:.2f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f015
+try:
+    print(repr(f"{3.14159:8.3f}|"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f016
+try:
+    print(repr(f"{-3.14159:+.1f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f017
+try:
+    print(repr(f"{0.000123:e}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f018
+try:
+    print(repr(f"{123456.789:.2e}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f019
+try:
+    print(repr(f"{1e-10:g}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f020
+try:
+    print(repr(f"{123456789:g}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f021
+try:
+    print(repr(f"{0.5:.0%}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f022
+try:
+    print(repr(f"{1/3:.3%}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f023
+try:
+    print(repr(f"{2.5:.0f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f024
+try:
+    print(repr(f"{3.5:.0f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f025
+try:
+    print(repr(f"{1e16:f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f026
+try:
+    print(repr(f"{1.0:g}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f027
+try:
+    print(repr(f"{12345.6789:,.2f}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f028
+try:
+    print(repr(f"{'text':>10}|"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f029
+try:
+    print(repr(f"{'text':.2}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f030
+try:
+    print(repr(f"{'text':^10.2}|"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f031
+try:
+    print(repr(f"{True}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f032
+try:
+    print(repr(f"{None!r}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f033
+try:
+    print(repr(f"{'q'!r}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f034
+try:
+    print(repr(f"{3.0}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f035
+try:
+    print(repr(f"{1e300*1e10}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f036
+try:
+    print(repr(format(1234.5, ',')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f037
+try:
+    print(repr(format(0.1, '.17f')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f038
+try:
+    print(repr(format(2**70, ',')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f039
+try:
+    print(repr(format(-0.0, '.1f')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f040
+try:
+    print(repr(format(1.5, 'e')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f041
+try:
+    print(repr(format(100, 'n')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f042
+try:
+    print(repr(format(7, '#06x')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f043
+try:
+    print(repr('{:010.3f}'.format(-3.14159)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f044
+try:
+    print(repr('{:,}'.format(-1234567.891)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f045
+try:
+    print(repr('{0:{1}}'.format('x', 5)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f046
+try:
+    print(repr('{:{}{}}'.format(1.5, '>', 8)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f047
+try:
+    print(repr('{!s:>5}'.format(1)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f048
+try:
+    print(repr("%.3s" % "abcdef"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f049
+try:
+    print(repr("%-6s|" % "ab"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f050
+try:
+    print(repr("%+.2e" % 12345.6789))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f051
+try:
+    print(repr("%g" % 0.0001))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f052
+try:
+    print(repr("%g" % 1e-5))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f053
+try:
+    print(repr("%10.4f" % 3.14159265))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f054
+try:
+    print(repr("%i" % 3.9))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f055
+try:
+    print(repr("%#x" % 255))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f056
+try:
+    print(repr(f"{3+4j}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f057
+try:
+    print(repr(f"{1.5:>{8}}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f058
+try:
+    print(repr(f"{[1, 2]!s:>10}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f059
+try:
+    print(repr(f"{dict(a=1)}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f060
+try:
+    print(repr(f"{(1,)}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f061
+try:
+    print(repr(f"{b'hi'}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f062
+try:
+    print(repr(f"{12:x>{4}}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f063
+try:
+    print(repr(f"{-5:05}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f064
+try:
+    print(repr(f"{5:-^9}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f065
+try:
+    print(repr(format(float('nan'), '.2f')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f066
+try:
+    print(repr(format(float('inf'), '10')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f067
+try:
+    print(repr(format(-float('inf'), '+')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f068
+try:
+    print(repr(format(1e22, '.0f')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f069
+try:
+    print(repr(format(12.0, '')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### f070
+try:
+    print(repr(format(12, '')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)

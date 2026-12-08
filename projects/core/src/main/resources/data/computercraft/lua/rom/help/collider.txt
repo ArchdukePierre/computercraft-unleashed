@@ -1,0 +1,12 @@
+A Particle Collider sits in a ring of Beam Pipe: the pipe leaves the collider on one side and comes back on another, in one closed loop with no branches, at least 8 pipes long. Each pipe allows 0.25 TeV of beam energy. peripheral.getType() returns "particle_collider".
+
+Put a target item in the collider and call collide(). Below 5 TeV the beam only scatters. Above it, the target can turn into something new. From 20 TeV the collider can make Exotic Matter, more often the higher the energy. Each collision costs the beam energy squared times 1,000 FE.
+
+isRingComplete() - true, or false and what is wrong
+getRingLength(), getMaxEnergy()
+setBeamEnergy( tev ), getBeamEnergy(), getCollisionCost()
+collide() - fires after two seconds of spin-up
+isBusy(), getLastCollision()
+getEnergy(), getEnergyCapacity()
+
+When a collision ends, a "collision" event comes with a table: energy, kind ("elastic", "shower", "transmutation" or "exotic"), product, consumed, and the particles the detector saw, each with its momentum (px, py, pz) and energy in GeV.

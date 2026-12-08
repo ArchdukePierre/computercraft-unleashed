@@ -1,0 +1,11 @@
+Red Color(2) Color(7)
+Green 1 Green "Green"
+[(1,2) (3,4)] (1,2)
+(3,4) (3,4) main.Point{X:3, Y:4}
+map[(0,0):Red]
+Secret("***") x
+21.6° [1.0° 2.0°]
+E:oops
+E:oops|E:oops|"E:oops"
+true
+[Red (5,6)] [Color(2) (7,8)]

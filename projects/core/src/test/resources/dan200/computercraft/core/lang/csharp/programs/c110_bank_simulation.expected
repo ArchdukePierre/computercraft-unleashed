@@ -1,0 +1,14 @@
+ok Deposit 20
+ok Transfer 30.10
+failed: bob needs 19.65 more
+ok Transfer 80.35
+ok Withdraw 69.90
+failed: alice needs 0.01 more
+alice       0.00
+bob         0.00
+carol     100.35
+total 100.35 txs 4 transfers 2
+#1 Deposit 20; #2 Transfer 30.10; #3 Transfer 80.35; #4 Withdraw 69.90
+Deposit:20 Transfer:110.45 Withdraw:69.90
+3.30 3.3333333333333333333333333333 3.33 0.3 0.1 5.000
+--- stderr ---

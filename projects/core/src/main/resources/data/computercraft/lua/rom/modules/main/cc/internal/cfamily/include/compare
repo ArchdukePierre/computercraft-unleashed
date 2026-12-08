@@ -1,0 +1,98 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+namespace std {
+class partial_ordering {
+public:
+    signed char _M_value;
+    constexpr explicit partial_ordering(int v) noexcept : _M_value((signed char)v) {}
+    static const partial_ordering less;
+    static const partial_ordering equivalent;
+    static const partial_ordering greater;
+    static const partial_ordering unordered;
+    friend constexpr bool operator==(partial_ordering a, partial_ordering b) noexcept { return a._M_value == b._M_value; }
+    friend constexpr bool operator==(partial_ordering v, int) noexcept { return v._M_value == 0; }
+    friend constexpr bool operator<(partial_ordering v, int) noexcept { return v._M_value == -1; }
+    friend constexpr bool operator>(partial_ordering v, int) noexcept { return v._M_value == 1; }
+    friend constexpr bool operator<=(partial_ordering v, int) noexcept { return v._M_value == -1 || v._M_value == 0; }
+    friend constexpr bool operator>=(partial_ordering v, int) noexcept { return v._M_value == 0 || v._M_value == 1; }
+    friend constexpr bool operator<(int, partial_ordering v) noexcept { return v._M_value == 1; }
+    friend constexpr bool operator>(int, partial_ordering v) noexcept { return v._M_value == -1; }
+    friend constexpr bool operator<=(int, partial_ordering v) noexcept { return v._M_value == 0 || v._M_value == 1; }
+    friend constexpr bool operator>=(int, partial_ordering v) noexcept { return v._M_value == -1 || v._M_value == 0; }
+    friend constexpr partial_ordering operator<=>(partial_ordering v, int) noexcept { return v; }
+    friend constexpr partial_ordering operator<=>(int, partial_ordering v) noexcept { return partial_ordering(v._M_value == 2 ? 2 : -v._M_value); }
+};
+inline constexpr partial_ordering partial_ordering::less(-1);
+inline constexpr partial_ordering partial_ordering::equivalent(0);
+inline constexpr partial_ordering partial_ordering::greater(1);
+inline constexpr partial_ordering partial_ordering::unordered(2);
+
+class weak_ordering {
+public:
+    signed char _M_value;
+    constexpr explicit weak_ordering(int v) noexcept : _M_value((signed char)v) {}
+    static const weak_ordering less;
+    static const weak_ordering equivalent;
+    static const weak_ordering greater;
+    constexpr operator partial_ordering() const noexcept { return partial_ordering(_M_value); }
+    friend constexpr bool operator==(weak_ordering a, weak_ordering b) noexcept { return a._M_value == b._M_value; }
+    friend constexpr bool operator==(weak_ordering v, int) noexcept { return v._M_value == 0; }
+    friend constexpr bool operator<(weak_ordering v, int) noexcept { return v._M_value < 0; }
+    friend constexpr bool operator>(weak_ordering v, int) noexcept { return v._M_value > 0; }
+    friend constexpr bool operator<=(weak_ordering v, int) noexcept { return v._M_value <= 0; }
+    friend constexpr bool operator>=(weak_ordering v, int) noexcept { return v._M_value >= 0; }
+    friend constexpr bool operator<(int, weak_ordering v) noexcept { return 0 < v._M_value; }
+    friend constexpr bool operator>(int, weak_ordering v) noexcept { return 0 > v._M_value; }
+    friend constexpr bool operator<=(int, weak_ordering v) noexcept { return 0 <= v._M_value; }
+    friend constexpr bool operator>=(int, weak_ordering v) noexcept { return 0 >= v._M_value; }
+    friend constexpr weak_ordering operator<=>(weak_ordering v, int) noexcept { return v; }
+    friend constexpr weak_ordering operator<=>(int, weak_ordering v) noexcept { return weak_ordering(-v._M_value); }
+};
+inline constexpr weak_ordering weak_ordering::less(-1);
+inline constexpr weak_ordering weak_ordering::equivalent(0);
+inline constexpr weak_ordering weak_ordering::greater(1);
+
+class strong_ordering {
+public:
+    signed char _M_value;
+    constexpr explicit strong_ordering(int v) noexcept : _M_value((signed char)v) {}
+    static const strong_ordering less;
+    static const strong_ordering equal;
+    static const strong_ordering equivalent;
+    static const strong_ordering greater;
+    constexpr operator partial_ordering() const noexcept { return partial_ordering(_M_value); }
+    constexpr operator weak_ordering() const noexcept { return weak_ordering(_M_value); }
+    friend constexpr bool operator==(strong_ordering a, strong_ordering b) noexcept { return a._M_value == b._M_value; }
+    friend constexpr bool operator==(strong_ordering v, int) noexcept { return v._M_value == 0; }
+    friend constexpr bool operator<(strong_ordering v, int) noexcept { return v._M_value < 0; }
+    friend constexpr bool operator>(strong_ordering v, int) noexcept { return v._M_value > 0; }
+    friend constexpr bool operator<=(strong_ordering v, int) noexcept { return v._M_value <= 0; }
+    friend constexpr bool operator>=(strong_ordering v, int) noexcept { return v._M_value >= 0; }
+    friend constexpr bool operator<(int, strong_ordering v) noexcept { return 0 < v._M_value; }
+    friend constexpr bool operator>(int, strong_ordering v) noexcept { return 0 > v._M_value; }
+    friend constexpr bool operator<=(int, strong_ordering v) noexcept { return 0 <= v._M_value; }
+    friend constexpr bool operator>=(int, strong_ordering v) noexcept { return 0 >= v._M_value; }
+    friend constexpr strong_ordering operator<=>(strong_ordering v, int) noexcept { return v; }
+    friend constexpr strong_ordering operator<=>(int, strong_ordering v) noexcept { return strong_ordering(-v._M_value); }
+};
+inline constexpr strong_ordering strong_ordering::less(-1);
+inline constexpr strong_ordering strong_ordering::equal(0);
+inline constexpr strong_ordering strong_ordering::equivalent(0);
+inline constexpr strong_ordering strong_ordering::greater(1);
+
+constexpr bool is_eq(partial_ordering c) noexcept { return c == 0; }
+constexpr bool is_neq(partial_ordering c) noexcept { return !(c == 0); }
+constexpr bool is_lt(partial_ordering c) noexcept { return c < 0; }
+constexpr bool is_lteq(partial_ordering c) noexcept { return c <= 0; }
+constexpr bool is_gt(partial_ordering c) noexcept { return c > 0; }
+constexpr bool is_gteq(partial_ordering c) noexcept { return c >= 0; }
+
+struct compare_three_way {
+    template <class T, class U> constexpr auto operator()(T&& t, U&& u) const { return static_cast<T&&>(t) <=> static_cast<U&&>(u); }
+    typedef int is_transparent;
+};
+template <class T> constexpr strong_ordering strong_order(const T& a, const T& b) { return a <=> b; }
+template <class T> constexpr weak_ordering weak_order(const T& a, const T& b) { return a <=> b; }
+template <class T> constexpr partial_ordering partial_order(const T& a, const T& b) { return a <=> b; }
+}

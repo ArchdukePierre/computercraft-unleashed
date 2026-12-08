@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:3: error: integer number too large
+        int big = 3000000000;
+                  ^
+1 error

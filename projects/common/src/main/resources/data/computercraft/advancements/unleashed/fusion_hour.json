@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/fusion_ignited",
+  "display": {
+    "icon": {
+      "item": "computercraft:deuterium_cell"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.fusion_hour.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.fusion_hour.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fusion_hour": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "fusion_hour"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

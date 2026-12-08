@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(9,13): error CS0152: The switch statement contains multiple cases with the label value '1'

@@ -1,0 +1,5 @@
+even tick 2
+even tick 4
+even tick 2
+1,2,3,4
+--- stderr ---

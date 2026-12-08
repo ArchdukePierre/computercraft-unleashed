@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: reached end of file while parsing
+    }
+     ^
+1 error

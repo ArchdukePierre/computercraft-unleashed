@@ -1,0 +1,5 @@
+[Customer[id=1, arrival=2, service=2], Customer[id=2, arrival=3, service=1], Customer[id=3, arrival=6, service=5], Customer[id=4, arrival=8, service=5], Customer[id=5, arrival=10, service=1], Customer[id=6, arrival=13, service=5], Customer[id=7, arrival=14, service=1], Customer[id=8, arrival=14, service=1], Customer[id=9, arrival=16, service=5], Customer[id=10, arrival=19, service=3], Customer[id=11, arrival=21, service=2], Customer[id=12, arrival=21, service=4]]
+t2:start1 t4:done1 t4:start2 t5:done2 t6:start3 t11:done3 t11:start4 t16:done4 t16:start5 t17:done5 t17:start6 t22:done6 t22:start7 t23:done7 t23:start8 t24:done8 t24:start9 t29:done9 t29:start10 t32:done10 t32:start11 t34:done11 t34:start12 t38:done12
+served=12 clock=39 avgWait=6.083
+[98, 91, 75] 7 75
+--- stderr ---

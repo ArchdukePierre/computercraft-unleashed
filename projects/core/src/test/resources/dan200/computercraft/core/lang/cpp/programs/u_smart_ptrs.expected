@@ -1,0 +1,18 @@
++root +child +leaf 
+root uses 1, child uses 2
+parent of child is root
+after reset: 1
+-root -child -leaf 
+open 1
+1 1
+open 2
+close 1
+released 2
+close 2
+0 99 2
+1 1
+open 3
+4
+1
+8
+close 3

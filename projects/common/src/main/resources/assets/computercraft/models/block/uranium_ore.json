@@ -1,0 +1,90 @@
+{
+    "parent": "block/block",
+    "render_type": "minecraft:cutout",
+    "computercraft:emissive_texture": "glow",
+    "textures": {
+        "particle": "minecraft:block/stone",
+        "stone": "minecraft:block/stone",
+        "ore": "computercraft:block/uranium_ore",
+        "glow": "computercraft:block/uranium_ore_glow"
+    },
+    "elements": [
+        {
+            "name": "stone",
+            "from": [0, 0, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "down": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "down"},
+                "up": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "up"},
+                "north": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "north"},
+                "south": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "south"},
+                "west": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "west"},
+                "east": {"uv": [0, 0, 16, 16], "texture": "#stone", "cullface": "east"}
+            }
+        },
+        {
+            "name": "ore",
+            "from": [0, 0, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "down": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "down"},
+                "up": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "up"},
+                "north": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "north"},
+                "south": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "south"},
+                "west": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "west"},
+                "east": {"uv": [0, 0, 16, 16], "texture": "#ore", "cullface": "east"}
+            }
+        },
+        {
+            "name": "ore_glow",
+            "from": [0, 0, 0],
+            "to": [16, 16, 16],
+            "faces": {
+                "down": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "down",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "up": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "up",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "north",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "south",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "west",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#glow",
+                    "cullface": "east",
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

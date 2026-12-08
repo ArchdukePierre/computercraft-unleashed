@@ -1,0 +1,20 @@
+_Feature((3, 7, 0, 'beta', 1), (3, 11, 0, 'alpha', 0), 16777216) (3, 0, 0, 'alpha', 0) True
+b'aGVsbG8gd29ybGQ=' b'hello world' b'hi'
+b'-_8=' b'01AB' b'\x01\xab' b'MFRGG==='
+b'abc' b'' b'YQ==' b'YWI=' b'eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4\neHh4\n'
+Error Incorrect padding
+b'00ff' b'\x00\xff' 907060870
+2 17 ENOENT EACCES
+True False True ['a.py', 'c.py']
+(?s:.*\.py)\Z (?s:a.[^b-d].*e)\Z True
+True True
+3 2 False
+['task1', 'task4', 'task5'] True
+b a
+empty queue
+[0, 1, 2, 3, 4, 5, ...] 'xxxxxxxxxxxx...xxxxxxxxxxxxx' {0: 0, 1: 1, 2: 2, 3: 3, ...} {0, 1, 2, 3, 4, 5, ...}
+['ls', '-l', 'my file.txt', 'single q', 'esc aped'] 'it'"'"'s here' safe 'a b' c
+True True
+main done
+goodbye first
+bye from atexit

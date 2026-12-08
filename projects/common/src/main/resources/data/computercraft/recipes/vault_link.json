@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    },
+    "W": {
+      "item": "computercraft:wireless_modem_normal"
+    }
+  },
+  "pattern": [
+    "SMS",
+    "PWP",
+    "SMS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:vault_link"
+  },
+  "show_notification": true
+}

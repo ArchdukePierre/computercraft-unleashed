@@ -1,0 +1,5 @@
+7 1:A->C 2:A->B 1:C->B 3:A->C 1:B->A 2:B->C 1:A->C
+1023 10:A->C 1:B->C
+[abc acb bac bca cab cba]
+[[w x] [w y] [w z] [x y] [x z] [y z]]
+6 bbaa

@@ -1,0 +1,4 @@
+1000 Ann 69.5 [+100.00 -30.50 !500.00]
+1001 Ben $12.25
+Deposit must be positive (Parameter 'amount') | amount
+--- stderr ---

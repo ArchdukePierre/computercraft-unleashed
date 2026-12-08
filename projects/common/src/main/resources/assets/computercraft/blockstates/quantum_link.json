@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "linked=false": {"model": "computercraft:block/quantum_link"},
+        "linked=true": {"model": "computercraft:block/quantum_link_linked"}
+    }
+}

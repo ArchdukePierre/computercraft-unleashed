@@ -1,0 +1,31 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <exception>
+namespace std {
+struct nothrow_t { explicit nothrow_t() = default; };
+inline const nothrow_t nothrow{};
+enum class align_val_t : size_t {};
+class bad_alloc : public exception {
+public:
+    bad_alloc() noexcept {}
+    const char* what() const noexcept override { return "std::bad_alloc"; }
+};
+class bad_array_new_length : public bad_alloc {
+public:
+    const char* what() const noexcept override { return "std::bad_array_new_length"; }
+};
+template <class T> constexpr T* launder(T* p) noexcept { return p; }
+}
+void* operator new(size_t n) __asm__("cxx_opnew");
+void* operator new[](size_t n) __asm__("cxx_opnew");
+void* operator new(size_t n, const std::nothrow_t&) noexcept __asm__("cxx_opnew");
+void* operator new[](size_t n, const std::nothrow_t&) noexcept __asm__("cxx_opnew");
+void operator delete(void* p) noexcept __asm__("cxx_opdelete");
+void operator delete[](void* p) noexcept __asm__("cxx_opdelete");
+void operator delete(void* p, size_t) noexcept __asm__("cxx_opdelete");
+void operator delete[](void* p, size_t) noexcept __asm__("cxx_opdelete");
+inline void* operator new(size_t, void* p) noexcept { return p; }
+inline void* operator new[](size_t, void* p) noexcept { return p; }
+inline void operator delete(void*, void*) noexcept {}
+inline void operator delete[](void*, void*) noexcept {}

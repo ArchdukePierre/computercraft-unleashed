@@ -1,0 +1,10 @@
+Dan(60) Bea(75) Zoe(88) carl(88) adam(92)
+adam(92) Bea(75) carl(88) Dan(60) Zoe(88)
+adam(92) Zoe(88) carl(88) Bea(75) Dan(60)
+-7,-2,0,3,3,5,9
+9,5,3,3,0,-2,-7
+apple,Apple,banana,Banana,cherry
+Apple,Banana,apple,banana,cherry
+Apple,apple,cherry,Banana,banana
+2 2
+--- stderr ---

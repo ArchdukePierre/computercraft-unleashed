@@ -1,0 +1,659 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Ruby programs and the exact output they must print.
+# A case starts with "#=== name"; the program follows; "#---" starts the expected output.
+# "#<<< text" lines (before "#---") are lines of input for gets.
+
+#=== puts basic values
+puts 1
+puts "hi"
+puts :sym
+puts nil
+puts true
+puts false
+puts 1.5
+puts [1, [2, [3]]]
+puts []
+puts
+#---
+1
+hi
+sym
+
+true
+false
+1.5
+1
+2
+3
+
+
+#=== p basic values
+p 1
+p "hi\n"
+p :sym
+p nil
+p true
+p 1.0
+p 2.5e-5
+p 1e20
+p 123456789012345.0
+p 1e15
+p 1e16
+p [1, "a", :b, nil, 2.5]
+p({ a: 1, "b" => 2, 3 => [4] })
+p 1..5
+p (1...5)
+#---
+1
+"hi\n"
+:sym
+nil
+true
+1.0
+2.5e-05
+1.0e+20
+123456789012345.0
+1000000000000000.0
+1.0e+16
+[1, "a", :b, nil, 2.5]
+{a: 1, "b" => 2, 3 => [4]}
+1..5
+1...5
+
+#=== p returns its argument
+x = p 5
+y = p 1, 2
+z = p
+p x, y, z
+#---
+5
+1
+2
+5
+[1, 2]
+nil
+
+#=== print
+print "a", "b", 1, nil, :c
+print "\n"
+#---
+ab1c
+
+#=== integer arithmetic
+puts 7 / 2
+puts -7 / 2
+puts 7 % 3
+puts -7 % 3
+puts 7 % -3
+puts 2 ** 10
+puts 2 ** 0
+puts 10.divmod(3).inspect
+puts (-10).divmod(3).inspect
+puts 7.fdiv(2)
+puts 1_000_000
+puts 0x1F
+puts 0b1010
+puts 0o17
+puts 017
+puts 10.remainder(3)
+puts (-10).remainder(3)
+puts 5.pow(3, 7)
+#---
+3
+-4
+1
+2
+-2
+1024
+1
+[3, 1]
+[-4, 2]
+3.5
+1000000
+31
+10
+15
+15
+1
+-1
+6
+
+#=== float arithmetic
+puts 1.0 / 3
+puts 0.1 + 0.2
+puts 10.0 / 4
+puts 3.7 % 1
+puts 2.0 ** 0.5
+puts 1 / 2.0
+puts 3 * 1.5
+puts 1.0 / 0
+puts -1.0 / 0
+puts (0.0 / 0).nan?
+puts 3.14.round
+puts 3.5.round
+puts -3.5.round
+puts 3.14159.round(2)
+puts 2.675.round(2)
+puts 3.7.floor
+puts 3.2.ceil
+puts -3.7.truncate
+puts 1234.5678.floor(2)
+puts 1234.5678.ceil(-2)
+puts 10.0.to_i
+puts 1e3.to_i
+#---
+0.3333333333333333
+0.30000000000000004
+2.5
+0.7000000000000002
+1.4142135623730951
+0.5
+4.5
+Infinity
+-Infinity
+true
+3
+4
+-4
+3.14
+2.68
+3
+4
+-3
+1234.56
+1300
+10
+1000
+
+#=== integer methods
+puts 5.times.to_a.inspect
+puts 3.even?, 3.odd?, 0.zero?, -5.abs
+puts 10.gcd(4), 10.lcm(4)
+puts 255.to_s(2), 255.to_s(16), "ff".to_i(16)
+puts 65.chr, "A".ord
+puts 1234.digits.inspect
+puts 10.clamp(1, 5), 3.between?(1, 5)
+puts 1234.round(-2), 1250.round(-2), 1249.round(-2)
+puts 6.succ, 6.pred
+puts Integer.sqrt(17)
+puts 5 & 3, 5 | 3, 5 ^ 3, ~5, 1 << 4, 256 >> 2
+puts -1 & 0xFF
+puts 5[0], 5[1]
+puts 3.14.to_i, 7.to_f
+#---
+[0, 1, 2, 3, 4]
+false
+true
+true
+5
+2
+20
+11111111
+ff
+255
+A
+65
+[4, 3, 2, 1]
+5
+true
+1200
+1300
+1200
+7
+5
+4
+1
+7
+6
+-6
+16
+64
+255
+1
+0
+3
+7.0
+
+#=== string basics
+s = "Hello, World"
+puts s.length
+puts s.upcase
+puts s.downcase
+puts s.swapcase
+puts s.reverse
+puts s[0]
+puts s[-1]
+puts s[0, 5]
+puts s[0..4]
+puts s[7..]
+puts s.index("o")
+puts s.rindex("o")
+puts s.include?("World")
+puts s.start_with?("Hell")
+puts s.end_with?("ld")
+puts s.sub("World", "Ruby")
+puts s * 2
+puts s + "!"
+puts "  pad  ".strip + "|"
+puts "abc".center(9, "*")
+puts "abc".ljust(5, ".") + "|"
+puts "abc".rjust(5) + "|"
+puts "a,b,,c".split(",").inspect
+puts "  a  b c ".split.inspect
+puts "abc".chars.inspect
+puts "hello world".capitalize
+puts "hello"[1..-2]
+puts "x".ord
+#---
+12
+HELLO, WORLD
+hello, world
+hELLO, wORLD
+dlroW ,olleH
+H
+d
+Hello
+Hello
+World
+4
+8
+true
+true
+true
+Hello, Ruby
+Hello, WorldHello, World
+Hello, World!
+pad|
+***abc***
+abc..|
+  abc|
+["a", "b", "", "c"]
+["a", "b", "c"]
+["a", "b", "c"]
+Hello world
+ell
+120
+
+#=== string interpolation and escapes
+name = "Ruby"
+n = 3
+puts "Hello #{name}! #{n + 1} #{[1, 2]} #{nil} #{:s} #{1.5}"
+puts 'single #{name}\n'
+puts "tab\tend"
+puts "quote \" backslash \\"
+puts "é".bytes.inspect
+puts "a#{}b"
+puts "nested #{"inner #{n}"}"
+puts "#@foo|#$bar|"
+#---
+Hello Ruby! 4 [1, 2]  s 1.5
+single #{name}\n
+tab	end
+quote " backslash \
+[195, 169]
+ab
+nested inner 3
+||
+
+#=== string inspect escapes
+p "a\tb\nc\e\0\x7f"
+p "\#{x} #x"
+p "café"
+p "bad \xff byte"
+p 'it''s'
+p :"with space"
+p :+
+p :[]=
+p :foo?
+p :foo=
+p :@iv
+p :Const
+#---
+"a\tb\nc\e\u0000\u007F"
+"\#{x} #x"
+"café"
+"bad \xFF byte"
+"its"
+:"with space"
+:+
+:[]=
+:foo?
+:foo=
+:@iv
+:Const
+
+#=== heredocs
+a = <<~EOS
+  indented
+    more
+  back
+EOS
+puts a
+b = <<-EOS
+  keep
+  EOS
+puts b
+c = <<EOS + "tail"
+raw #{1 + 1}
+EOS
+puts c
+d = <<~'EOS'
+  no #{interp}
+EOS
+puts d
+def two(x, y) = x + y
+puts two(<<~A, <<~B)
+  first
+A
+  second
+B
+#---
+indented
+  more
+back
+  keep
+raw 2
+tail
+no #{interp}
+first
+second
+
+#=== percent literals
+p %w[a b c]
+p %i[x y]
+p %q(single 'quoted')
+p %Q(double "#{1 + 2}")
+p %(parens (nested) ok)
+p %w{one two}.length
+p %W[a#{1} b]
+p %s(sym)
+#---
+["a", "b", "c"]
+[:x, :y]
+"single 'quoted'"
+"double \"3\""
+"parens (nested) ok"
+2
+["a1", "b"]
+:sym
+
+#=== array basics
+a = [3, 1, 2]
+p a.sort
+p a.sort.reverse
+p a.max, a.min, a.sum
+p a.map { |x| x * 2 }
+p a.select(&:odd?)
+p a.reject { _1 > 2 }
+p a.include?(2)
+p a.index(2)
+p a.first, a.last
+p a.first(2), a.last(2)
+a << 4
+a.push(5, 6)
+p a
+p a.pop, a.shift
+p a
+a.unshift(0)
+p a
+p a.length, a.empty?, [].empty?
+p a.take(2), a.drop(2)
+p [1, [2, [3, [4]]]].flatten
+p [1, [2, [3, [4]]]].flatten(1)
+p [1, nil, 2, nil].compact
+p [1, 1, 2, 3, 3].uniq
+p [1, 2] + [3], [1, 2, 3] - [2], [1, 2] * 2
+p [1, 2, 3] & [2, 3, 4], [1, 2] | [2, 3]
+p [[1, 2], [3, 4]].to_h
+p [1, 2, 3].zip([4, 5, 6])
+p [1, 2, 3, 4].each_slice(2).to_a
+p (1..6).each_cons(3).to_a
+p [1, 2, 3].inject(:+), [1, 2, 3].reduce(10) { |s, x| s + x }
+p %w[a b c].each_with_index.map { |x, i| "#{i}#{x}" }
+p [3, 1, 2].sort_by { -_1 }
+p ["bb", "a", "ccc"].max_by(&:size)
+p [1, 2, 3, 4].partition(&:even?)
+p %w[apple avocado banana].group_by { |w| w[0] }
+p [1, 2, 2, 3, 3, 3].tally
+p [1, 2, 3].each_with_object([]) { |x, acc| acc << x * 10 }
+p [1, 2, 3, 4, 5][1..3], [1, 2, 3, 4, 5][-2..]
+p [1, 2, 3].join("-"), [1, [2, 3]].join(",")
+p [4, 5, 6].each_with_index.to_a
+p [1, 2, 3].rotate, [1, 2, 3].rotate(-1)
+p [1, 2, 3, 4].find { |x| x > 2 }, [1, 2, 3].count(&:odd?)
+p [[1, "a"], [2, "b"]].transpose
+p [1, 2, 3].combination(2).to_a
+p [1, 2, 3].permutation(2).first(3)
+p [1, 2].product([3, 4])
+p [5, 3, 8].minmax
+p Array.new(3) { |i| i * i }, Array.new(2, "x")
+#---
+[1, 2, 3]
+[3, 2, 1]
+3
+1
+6
+[6, 2, 4]
+[3, 1]
+[1, 2]
+true
+2
+3
+2
+[3, 1]
+[1, 2]
+[3, 1, 2, 4, 5, 6]
+6
+3
+[1, 2, 4, 5]
+[0, 1, 2, 4, 5]
+5
+false
+true
+[0, 1]
+[2, 4, 5]
+[1, 2, 3, 4]
+[1, 2, [3, [4]]]
+[1, 2]
+[1, 2, 3]
+[1, 2, 3]
+[1, 3]
+[1, 2, 1, 2]
+[2, 3]
+[1, 2, 3]
+{1 => 2, 3 => 4}
+[[1, 4], [2, 5], [3, 6]]
+[[1, 2], [3, 4]]
+[[1, 2, 3], [2, 3, 4], [3, 4, 5], [4, 5, 6]]
+6
+16
+["0a", "1b", "2c"]
+[3, 2, 1]
+"ccc"
+[[2, 4], [1, 3]]
+{"a" => ["apple", "avocado"], "b" => ["banana"]}
+{1 => 1, 2 => 2, 3 => 3}
+[10, 20, 30]
+[2, 3, 4]
+[4, 5]
+"1-2-3"
+"1,2,3"
+[[4, 0], [5, 1], [6, 2]]
+[2, 3, 1]
+[3, 1, 2]
+3
+2
+[[1, 2], ["a", "b"]]
+[[1, 2], [1, 3], [2, 3]]
+[[1, 2], [1, 3], [2, 1]]
+[[1, 3], [1, 4], [2, 3], [2, 4]]
+[3, 8]
+[0, 1, 4]
+["x", "x"]
+
+#=== hash basics
+h = { "a" => 1, b: 2 }
+h[:c] = 3
+p h
+p h["a"], h[:b], h[:zz]
+p h.keys, h.values
+p h.key?(:b), h.value?(3)
+p h.size
+h.each { |k, v| puts "#{k}=#{v}" }
+h.each_pair { |pair| p pair }
+p h.map { |k, v| [k.to_s, v * 2] }.to_h
+p h.select { |k, v| v > 1 }
+p h.reject { |k, v| v > 1 }
+p h.min_by { |k, v| -v }
+p h.sort_by { |k, v| -v }
+p h.to_a
+p h.invert
+p h.transform_values { _1 * 10 }
+p h.transform_keys(&:to_s)
+p h.merge({ d: 4 })
+p h.merge({ b: 20 }) { |key, old, new| old + new }
+h.delete("a")
+p h
+p h.fetch(:b)
+p h.fetch(:x, "default")
+p h.fetch(:x) { |k| "no #{k}" }
+p h.dig(:b)
+p({ a: { b: { c: 1 } } }.dig(:a, :b, :c))
+counts = Hash.new(0)
+"hello".each_char { |c| counts[c] += 1 }
+p counts
+lists = Hash.new { |hash, key| hash[key] = [] }
+lists[:x] << 1
+lists[:x] << 2
+p lists
+p h.any? { |k, v| v > 2 }, h.all? { |k, v| v > 2 }, h.count
+p h.sum { |k, v| v }
+p h.find { |k, v| v == 3 }
+p h.group_by { |k, v| v.odd? }
+p h.partition { |k, v| v.odd? }
+p h.each_with_object({}) { |(k, v), acc| acc[v] = k }
+p({ "x" => 1 }.key(1))
+p({ a: 1 }.empty?, {}.empty?)
+p h.first, h.first(1)
+#---
+{"a" => 1, b: 2, c: 3}
+1
+2
+nil
+["a", :b, :c]
+[1, 2, 3]
+true
+true
+3
+a=1
+b=2
+c=3
+["a", 1]
+[:b, 2]
+[:c, 3]
+{"a" => 2, "b" => 4, "c" => 6}
+{b: 2, c: 3}
+{"a" => 1}
+[:c, 3]
+[[:c, 3], [:b, 2], ["a", 1]]
+[["a", 1], [:b, 2], [:c, 3]]
+{1 => "a", 2 => :b, 3 => :c}
+{"a" => 10, b: 20, c: 30}
+{"a" => 1, "b" => 2, "c" => 3}
+{"a" => 1, b: 2, c: 3, d: 4}
+{"a" => 1, b: 22, c: 3}
+{b: 2, c: 3}
+2
+"default"
+"no x"
+2
+1
+{"h" => 1, "e" => 1, "l" => 2, "o" => 1}
+{x: [1, 2]}
+true
+false
+2
+5
+[:c, 3]
+{false => [[:b, 2]], true => [[:c, 3]]}
+[[[:c, 3]], [[:b, 2]]]
+{2 => :b, 3 => :c}
+"x"
+false
+true
+[:b, 2]
+[[:b, 2]]
+
+#=== hash inspect symbol keys
+p({ "a b": 1, "+": 2, a?: 3, b!: 4, "c=": 5, A: 6, _x: 7, "9": 8, nil => 9, 1.5 => 10 })
+#---
+{"a b": 1, "+": 2, a?: 3, b!: 4, "c=": 5, A: 6, _x: 7, "9": 8, nil => 9, 1.5 => 10}
+
+#=== hash keys eql semantics
+h = {}
+h[1] = :int
+h[1.0] = :float
+h["s"] = :str
+h[:s] = :sym
+h[[1, 2]] = :arr
+p h.size
+p h[1], h[1.0], h["s"], h[:s], h[[1, 2]]
+k = "key"
+h2 = { k => 1 }
+k << "!"
+p h2, h2["key"]
+#---
+5
+:int
+:float
+:str
+:sym
+:arr
+{"key" => 1}
+1
+
+#=== ranges
+r = (1..10)
+p r.to_a
+p r.sum, r.size, r.include?(5), r.cover?(11)
+p (1...10).size, (1...10).last
+p ('a'..'e').to_a
+p (1..10).step(3).to_a
+p 1.step(10, 4).to_a
+p (1..10).select(&:even?)
+p (1..Float::INFINITY).lazy.map { _1 * 2 }.select { _1 % 3 == 0 }.first(3)
+p (1..).first(3)
+p (..5).include?(3)
+case 7
+when 1..5 then puts "low"
+when 6..10 then puts "high"
+end
+p (1..10) === 5
+p r.min, r.max, r.minmax
+p (1..3).map { |x| x * x }
+p (1..4).each_slice(2).map(&:sum)
+#---
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+55
+10
+true
+false
+9
+10
+["a", "b", "c", "d", "e"]
+[1, 4, 7, 10]
+[1, 5, 9]
+[2, 4, 6, 8, 10]
+[6, 12, 18]
+[1, 2, 3]
+true
+high
+true
+1
+10
+[1, 10]
+[1, 4, 9]
+[3, 7]

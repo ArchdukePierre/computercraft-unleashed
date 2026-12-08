@@ -1,0 +1,20 @@
+5 3 8 1 size=4 cap=6
+1 2 4 4 8 8 8 8 16 
+zed,ann,bob,cy,cy zed
+ctor 1
+ctor 2
+move 2
+dtor -1
+ctor 3
+move 1
+dtor -1
+move 2
+dtor -1
+--
+dtor 1
+dtor 2
+dtor 3
+total 13
+shared 2
+86
+vector::_M_range_check: __n (which is 10) >= this->size() (which is 4)

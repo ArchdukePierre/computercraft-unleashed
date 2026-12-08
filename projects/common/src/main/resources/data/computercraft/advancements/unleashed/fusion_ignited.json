@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/capacitor",
+  "display": {
+    "icon": {
+      "item": "computercraft:fusion_core"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.fusion_ignited.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.fusion_ignited.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "fusion_ignited": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "fusion_ignited"
+      }
+    }
+  }
+}

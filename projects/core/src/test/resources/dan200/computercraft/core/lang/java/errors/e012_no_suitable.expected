@@ -1,0 +1,9 @@
+COMPILE ERROR
+Main.java:6: error: no suitable method found for show(double)
+        show(2.5);
+        ^
+    method Main.show(int) is not applicable
+      (argument mismatch; possible lossy conversion from double to int)
+    method Main.show(String) is not applicable
+      (argument mismatch; double cannot be converted to String)
+1 error

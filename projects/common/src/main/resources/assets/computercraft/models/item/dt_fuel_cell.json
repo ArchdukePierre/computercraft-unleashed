@@ -1,0 +1,5 @@
+{
+    "parent": "minecraft:item/generated",
+    "computercraft:emissive_texture": "layer1",
+    "textures": {"layer0": "computercraft:item/dt_fuel_cell", "layer1": "computercraft:item/dt_fuel_cell_glow"}
+}

@@ -1,0 +1,450 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Control flow, methods, arguments, blocks.
+
+#=== if unless ternary
+x = 5
+if x > 3
+  puts "big"
+elsif x > 1
+  puts "medium"
+else
+  puts "small"
+end
+puts "neg" unless x > 0
+puts(x.even? ? "even" : "odd")
+y = if x == 5 then "five" else "other" end
+puts y
+puts "mod" if x == 5
+z = (x > 10 and "yes") || "no"
+puts z
+puts (not true)
+#---
+big
+odd
+five
+mod
+no
+false
+
+#=== while until loop
+i = 0
+while i < 3
+  print i
+  i += 1
+end
+puts
+until i == 0
+  i -= 1
+  next if i == 1
+  print i
+end
+puts
+n = 0
+begin
+  n += 1
+end while n < 0
+puts n
+k = 0
+loop do
+  k += 1
+  next if k.odd?
+  break if k > 6
+  print k
+end
+puts
+r = loop do
+  break 42
+end
+p r
+#---
+012
+20
+1
+246
+42
+
+#=== for loops
+for i in 1..3
+  print i
+end
+puts
+puts i
+for a, b in [[1, 2], [3, 4]]
+  print a + b, ";"
+end
+puts
+for x in [10, 20] do print x end
+puts
+#---
+123
+3
+3;7;
+1020
+
+#=== case when
+def kind(x)
+  case x
+  when Integer then "int"
+  when Float, Rational then "float"
+  when /^a/ then "a-string"
+  when String then "string"
+  when nil then "nil"
+  when :sym then "the symbol"
+  when 1..5 then "never"
+  when ->(v) { v.respond_to?(:each) } then "enumerable"
+  else "other"
+  end
+end
+puts kind(1), kind(1.5), kind("abc"), kind("xyz"), kind(nil), kind(:sym), kind([1]), kind(Object.new)
+v = 3
+r = case
+    when v < 2 then "small"
+    when v < 5 then "medium"
+    end
+puts r
+list = [1, 2]
+case 2
+when *list then puts "in list"
+end
+#---
+int
+float
+a-string
+string
+nil
+the symbol
+enumerable
+other
+medium
+in list
+
+#=== methods and arguments
+def greet(name, greeting = "Hello", *rest, punct: "!", **opts, &blk)
+  s = "#{greeting}, #{name}#{punct}"
+  s += " #{rest.inspect}" unless rest.empty?
+  s += " #{opts.inspect}" unless opts.empty?
+  s = blk.call(s) if blk
+  s
+end
+puts greet("Bob")
+puts greet("Bob", "Hi")
+puts greet("Bob", "Hi", 1, 2)
+puts greet("Bob", punct: "?")
+puts greet("Bob", extra: 1)
+puts greet("Bob") { |s| s.upcase }
+def kw(a:, b: 2) = "#{a} #{b}"
+puts kw(a: 1)
+puts kw(b: 3, a: 4)
+def post(a, *m, z) = "#{a} #{m} #{z}"
+puts post(1, 2)
+puts post(1, 2, 3, 4)
+def opt_mid(a, b = :d, c) = [a, b, c].inspect
+puts opt_mid(1, 2)
+puts opt_mid(1, 2, 3)
+def splat_all(*args, **kw) = "#{args} #{kw}"
+puts splat_all(1, *[2, 3], x: 1, **{ y: 2 })
+arr = [1, 2]
+def two(a, b) = a + b
+puts two(*arr)
+h = { a: 5 }
+puts kw(**h)
+def ret_multi = [1, 2]
+a, b = ret_multi
+puts a, b
+def block_given_test = block_given? ? yield(1) : "none"
+puts block_given_test
+puts block_given_test { |x| x + 1 }
+#---
+Hello, Bob!
+Hi, Bob!
+Hi, Bob! [1, 2]
+Hello, Bob?
+Hello, Bob! {extra: 1}
+HELLO, BOB!
+1 2
+4 3
+1 [] 2
+1 [2, 3] 4
+[1, :d, 2]
+[1, 2, 3]
+[1, 2, 3] {x: 1, y: 2}
+3
+5 2
+1
+2
+none
+2
+
+#=== argument errors
+def two(a, b); end
+begin
+  two(1)
+rescue ArgumentError => e
+  puts e.message
+end
+begin
+  two(1, 2, 3)
+rescue ArgumentError => e
+  puts e.message
+end
+def opt(a, b = 1); end
+begin
+  opt
+rescue ArgumentError => e
+  puts e.message
+end
+def rest(a, *b); end
+begin
+  rest
+rescue ArgumentError => e
+  puts e.message
+end
+def kw(a:, b:); end
+begin
+  kw
+rescue ArgumentError => e
+  puts e.message
+end
+begin
+  kw(a: 1, b: 2, c: 3, d: 4)
+rescue ArgumentError => e
+  puts e.message
+end
+l = ->(x, y) { x + y }
+begin
+  l.call(1)
+rescue ArgumentError => e
+  puts e.message
+end
+pr = proc { |x, y| "#{x.inspect} #{y.inspect}" }
+puts pr.call(1)
+puts pr.call(1, 2, 3)
+puts pr.call([4, 5])
+#---
+wrong number of arguments (given 1, expected 2)
+wrong number of arguments (given 3, expected 2)
+wrong number of arguments (given 0, expected 1..2)
+wrong number of arguments (given 0, expected 1+)
+missing keywords: :a, :b
+unknown keywords: :c, :d
+wrong number of arguments (given 1, expected 2)
+1 nil
+1 2
+4 5
+
+#=== blocks procs lambdas
+def twice
+  yield 1
+  yield 2
+end
+twice { |x| print x }
+puts
+add = ->(a, b) { a + b }
+puts add.(1, 2), add[3, 4], add.call(5, 6)
+sq = proc { |x| x * x }
+puts [1, 2, 3].map(&sq).inspect
+puts [1, 2, 3].map(&:to_s).inspect
+puts add.lambda?, sq.lambda?
+puts add.arity, sq.arity, proc { |*a| }.arity, ->() {}.arity
+compose = method(:puts) >> ->(_) { "done" }
+inc = ->(x) { x + 1 }
+dbl = ->(x) { x * 2 }
+puts (inc >> dbl).call(3), (inc << dbl).call(3)
+c = add.curry
+puts c[1][2]
+counter = 0
+increment = -> { counter += 1 }
+3.times { increment.call }
+puts counter
+def make_counter
+  count = 0
+  [-> { count += 1 }, -> { count }]
+end
+incr, get = make_counter
+incr.call
+incr.()
+puts get.call
+puts [[1, 2], [3, 4]].map { |a, b| a * b }.inspect
+puts [[1, [2, 3]]].map { |a, (b, c)| a + b + c }.inspect
+puts [1, 2, 3].each_with_index.map { |x, i| x * i }.sum
+m = 12.method(:+)
+puts m.call(3), m.arity, m.owner
+um = Array.instance_method(:size)
+puts um.bind([1, 2]).call
+#---
+12
+3
+7
+11
+[1, 4, 9]
+["1", "2", "3"]
+true
+false
+2
+1
+-1
+0
+8
+7
+3
+3
+2
+[2, 12]
+[6]
+8
+15
+1
+Integer
+2
+
+#=== block control flow
+def find_first(list)
+  list.each do |x|
+    return x if x > 2
+  end
+  nil
+end
+p find_first([1, 2, 3, 4])
+p find_first([1])
+r = [1, 2, 3, 4].each do |x|
+  break x * 10 if x == 3
+end
+p r
+p [1, 2, 3, 4].map { |x| next 0 if x.even?; x }
+def yielder
+  r = yield
+  "got #{r}"
+end
+p yielder { next 5 }
+p (yielder do break "broken" end)
+def deep
+  [1, 2].each do |a|
+    [3, 4].each do |b|
+      return [a, b] if b == 4
+    end
+  end
+end
+p deep
+p [1, 2, 3].each_slice(2).map { |s| s.sum }
+#---
+3
+nil
+30
+[1, 0, 3, 0]
+"got 5"
+"broken"
+[1, 4]
+[3, 3]
+
+#=== multiple assignment
+a, b = 1, 2
+a, b = b, a
+p [a, b]
+x, *y = 1, 2, 3
+p x, y
+*f, g = [1, 2, 3]
+p f, g
+(m, n), o = [1, 2], 3
+p m, n, o
+h, = [9, 8]
+p h
+q = r = 5
+p q, r
+s, t = 1
+p s, t
+u = 1, 2
+p u
+first, (second, third), fourth = 1, [2, 3], 4
+p [first, second, third, fourth]
+#---
+[2, 1]
+1
+[2, 3]
+[1, 2]
+3
+1
+2
+3
+9
+5
+5
+1
+nil
+[1, 2]
+[1, 2, 3, 4]
+
+#=== op assign
+a = 1
+a += 2
+a *= 3
+a -= 1
+a /= 2
+a **= 2
+p a
+b = nil
+b ||= 5
+b ||= 6
+p b
+c = 1
+c &&= c + 1
+p c
+h = {}
+h[:x] ||= []
+h[:x] << 1
+h[:y] = 0
+h[:y] += 5
+p h
+s = "a"
+s += "b"
+s << "c"
+p s
+@v ||= "iv"
+p @v
+arr = [1, 2]
+arr[0] += 10
+p arr
+#---
+16
+5
+2
+{x: [1], y: 5}
+"abc"
+"iv"
+[11, 2]
+
+#=== string building in a loop
+s = +""
+5.times { |i| s << i.to_s }
+p s
+t = ""
+3.times { t += "x" }
+p t
+parts = []
+3.times { |i| parts << "p#{i}" }
+p parts.join(",")
+#---
+"01234"
+"xxx"
+"p0,p1,p2"
+
+#=== defined
+x = 1
+p defined?(x), defined?(y), defined?(puts), defined?(String), defined?(@a), defined?(3 + 3), defined?(yield)
+@a = 1
+p defined?(@a)
+p defined?(Nope)
+p defined?(x = 2)
+#---
+"local-variable"
+nil
+"method"
+"constant"
+nil
+"method"
+nil
+"instance-variable"
+nil
+"assignment"

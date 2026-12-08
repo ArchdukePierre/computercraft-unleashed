@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: incompatible types: unexpected return value
+        return s.length();
+                       ^
+1 error

@@ -1,0 +1,90 @@
+csharp compiles and runs a C# program on this computer. Write the program in a file ending in .cs and run it with "csharp <file> [arguments]". Top-level statements run as the program, or the static Main method if there is one. The arguments arrive in args.
+
+ex:
+"csharp Hello.cs" runs Hello.cs.
+"csharp Hello.cs one two" runs it with args {"one", "two"}.
+
+Most of C# 12 works: classes, structs, interfaces with default methods, records and record structs, enums and [Flags], properties, indexers, events and delegates, generics with constraints, lambdas and local functions, tuples and deconstruction, nullable types, pattern matching and switch expressions, iterators (yield), async and await (tasks finish at once), LINQ in method and query form, operator overloading, extension methods, ref and out, params, optional and named arguments, primary constructors and collection expressions.
+
+The library includes string and StringBuilder, Math, Console, Convert, the number types (with int.Parse, ToString formats and string.Format), decimal, BigInteger, List, Dictionary and HashSet (which list their items in the same order as .NET), SortedSet, SortedDictionary, Queue, Stack, LinkedList, PriorityQueue, Random (same numbers as .NET for the same seed), DateTime, TimeSpan, Stopwatch and Regex.
+
+Console.WriteLine prints to the terminal and Console.Error prints in red. Console.ReadLine reads a line typed at the computer. Thread.Sleep and Task.Delay wait without blocking other programs.
+
+Compile errors look like the C# compiler's, with the error code, the line and a caret under the problem, and the program does not run. An exception that is not caught prints "Unhandled exception." and its stack trace in red, like .NET.
+
+Using the computer from C#:
+Add "using CC;" and use the classes named after the computer's APIs, with the method names in PascalCase: Term, Turtle, Os, Fs, Peripheral, Redstone, Rednet, Colors, Keys, Textutils, Http, Gps, Settings, Parallel, Disk and Shell.
+
+ex:
+Term.Clear();
+Term.SetCursorPos(1, 1);
+Term.Write("Hello");
+int id = Os.GetComputerID();
+bool moved = Turtle.Forward();
+var (width, height) = Term.GetSize();
+object[] ev = Os.PullEvent("key");
+
+Functions which return several values in Lua return an object[] (or a tuple) in C#. Peripheral.Wrap("left") gives a LuaObject: call any method with Call("name", args...), which returns the results as an object[], or CallOne for just the first result.
+
+Devices:
+Each block has its own class in CC: Monitor, Holoprojector, Printer, Speaker, DiskDrive, Modem, RedstoneRelay, Computer, CommandBlock, QuantumRelay, Workbench, Inventory, FluidStorage and EnergyStorage. Monitor.Find() gives the first monitor the computer can see (next to it or through a wired modem), Monitor.FindAll() gives all of them, and Monitor.Wrap("right") gives the one on that side or with that name. Each gives null when there is none, so check before using it. The methods have the Lua names in PascalCase, in both spellings of colour (SetTextColour and SetTextColor). Two results come back as a tuple (var (w, h) = mon.GetSize()), and Name is the name events give as the side. Call("method", args...) reaches any other Lua method. Inventory.List() gives a Dictionary from slot to Item, and an Item has Name, Count and Details (the whole Lua table). Commands, Pocket and Clipboard reach the commands, pocket and clipboard APIs.
+
+ex:
+Monitor mon = Monitor.Find();
+if (mon == null) { Console.WriteLine("No monitor"); return; }
+mon.SetTextScale(0.5);
+mon.Clear();
+mon.WriteAt(1, 1, "Hello", Colors.White, Colors.Blue);
+var (width, height) = mon.GetSize();
+
+Events:
+Event.Pull() waits for the next event and gives an Event with its Name, its Values, and properties named after what it carries: monitor_touch has Side, X and Y; key has Key and Held; char has Ch (a string); mouse_click has Button, X and Y; timer has Id; modem_message has Side, Channel, ReplyChannel, Message and Distance; rednet_message has Sender, Message and Protocol. Event.Pull("monitor_touch") waits for that event only. Ctrl+T stops the program as in Lua; Event.PullRaw() gives "terminate" as an event instead, and then the program must stop itself. Os.PullEvent still gives an object[].
+
+ex:
+while (true)
+{
+    Event ev = Event.Pull();
+    if (ev.Name == "monitor_touch") mon.WriteAt(ev.X, ev.Y, "X");
+    if (ev.Name == "key" && ev.Key == Keys.Q) break;
+}
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines have classes too: SolarPanel, Capacitor, FusionReactor, QuantumProcessor, QuantumLink, ParticleCollider, FieldGenerator and ArController. Find them the same way, such as FusionReactor.Find(). Energy is in FE and comes back as a long. Tables come back as small classes: Run gives a CircuitResult (Measurements and Gates), GetAmplitudes a List of Amplitude (Re and Im), GetLastCollision a Collision (Energy, Kind, Product, Consumed and Particles), GetPartner a Partner, GetTargets a FieldTargets and GetEntities a List of FieldEntity. Their events fill more Event properties, each with Side as well: fusion_quench and field_failed have Reason, fusion_low_fuel has Fuel, quantum_message has Message, collision has Result (a Collision), and ar_viewer has Player and Wearing.
+
+ex:
+FusionReactor reactor = FusionReactor.Find();
+if (reactor == null) { Console.WriteLine("No fusion reactor"); return; }
+var (ok, error) = reactor.Ignite();
+if (!ok) { Console.WriteLine("Cannot ignite: " + error); return; }
+while (reactor.IsIgnited())
+{
+    reactor.SetFieldStrength(Math.Min(1, reactor.GetRequiredField() + 0.05));
+    Console.WriteLine($"{reactor.GetTemperature():F1} MK, {reactor.GetEnergy()} FE");
+    Os.StartTimer(1);
+    Event ev = Event.Pull();
+    if (ev.Name == "fusion_quench") Console.WriteLine("Quench: " + ev.Reason);
+}
+
+Part 2 adds power, factories and lights: Boiler, SteamTurbine, WindTurbine, HydroTurbine, FissionReactor, Rtg, BatteryBank, GridInterface, Lamp, Machine (the electric furnace, crusher and arc furnace) and Centrifuge (a Machine with a rotor). A Grid Interface next to the computer makes every machine and lamp on its cables a peripheral, so Find() reaches them through the cable too. Machine.Find() gives a Centrifuge for a centrifuge, so "is Centrifuge" works. Start and Repair give an (Ok, Reason) tuple. GetRecipe gives a Recipe (Inputs, Output, Energy and Time), a boiler's GetFuel an Item, a fission reactor's GetFuel a List of FuelRod (Slot and Burnup), and GetDevices a List of GridDevice (Name and Type). Their events: turbine_trip, reactor_alarm and reactor_scram have Reason, turbine_damaged has Damage, machine_done has Made and Reason, and centrifuge_crash has only Side.
+
+ex:
+foreach (Lamp lamp in Lamp.FindAll())
+{
+    lamp.SetBrightness(12);
+    lamp.SetOn(true);
+}
+SteamTurbine turbine = SteamTurbine.Find();
+if (turbine == null) { Console.WriteLine("No steam turbine"); return; }
+turbine.SetValve(1);
+while (true)
+{
+    if (turbine.IsTripped()) turbine.Reset();
+    double rpm = turbine.GetRotorSpeed();
+    turbine.SetLoad(Math.Clamp(turbine.GetLoad() + (rpm - 1800) / 2000, 0, 1));
+    Console.WriteLine($"{rpm:F0} RPM, {turbine.GetOutput()} FE/t");
+    Os.Sleep(0.5);
+}
+
+To call any Lua function, use Lua.Call("term.write", "hi"), which returns an object[] of the results, or Lua.Global("term") for the value itself. Strings, numbers, booleans, null, lists, dictionaries and arrays turn into Lua values and back. Tables full of functions, like peripherals and windows, become LuaObjects.
+
+Not supported: reflection, unsafe code and pointers, real threads (a started thread runs to the end at once), files through System.IO beyond File, Directory and Path on this computer, and -0.0 (it prints as 0). Strings are bytes, so a character outside ASCII counts as more than one. Generic types are shared: inside generic code, default(T) and the cells of a new T[] are null until set even when T is a value type (code using the type, such as a Stack<int>, still reads them as 0), and a generic class has one set of static fields for all its type arguments. When a foreach stops early (break or return), the finally blocks of the iterator it was reading (yield return) do not run.

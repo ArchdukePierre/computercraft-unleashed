@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "active=false,facing=north": {"model": "computercraft:block/crusher"},
+        "active=true,facing=north": {"model": "computercraft:block/crusher_active"},
+        "active=false,facing=east": {"model": "computercraft:block/crusher", "y": 90},
+        "active=true,facing=east": {"model": "computercraft:block/crusher_active", "y": 90},
+        "active=false,facing=south": {"model": "computercraft:block/crusher", "y": 180},
+        "active=true,facing=south": {"model": "computercraft:block/crusher_active", "y": 180},
+        "active=false,facing=west": {"model": "computercraft:block/crusher", "y": 270},
+        "active=true,facing=west": {"model": "computercraft:block/crusher_active", "y": 270}
+    }
+}

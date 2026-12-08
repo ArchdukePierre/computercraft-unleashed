@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "G": {
+      "item": "minecraft:light_blue_stained_glass_pane"
+    },
+    "L": {
+      "item": "computercraft:led"
+    }
+  },
+  "pattern": [
+    "IMI",
+    "GLG"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:ar_lens"
+  },
+  "show_notification": true
+}

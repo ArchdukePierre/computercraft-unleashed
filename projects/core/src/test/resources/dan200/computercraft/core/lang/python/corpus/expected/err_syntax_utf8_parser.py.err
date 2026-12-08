@@ -1,0 +1,4 @@
+  File "/err_syntax_utf8_parser.py", line 1
+    x = "café" + "naïve" $ 1
+                           ^
+SyntaxError: invalid syntax

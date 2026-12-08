@@ -1,0 +1,165 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/hashtable.h>
+#include <string>
+namespace std {
+struct __hash_select1st {
+    template <class P> const typename P::first_type& operator()(const P& p) const noexcept { return p.first; }
+};
+
+template <class K, class V, class H = hash<K>, class Eq = equal_to<K>> class unordered_map {
+public:
+    typedef K key_type;
+    typedef V mapped_type;
+    typedef pair<const K, V> value_type;
+    typedef H hasher;
+    typedef Eq key_equal;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef value_type& reference;
+    typedef const value_type& const_reference;
+    typedef _Hashtable<K, value_type, __hash_select1st, H, Eq, true> _Table;
+    typedef typename _Table::iterator iterator;
+    typedef typename _Table::const_iterator const_iterator;
+private:
+    _Table _M_h;
+public:
+    unordered_map() {}
+    explicit unordered_map(size_t n, const H& h = H(), const Eq& eq = Eq()) : _M_h(n, h, eq) {}
+    template <class It> unordered_map(It first, It last, size_t n = 0, const H& h = H(), const Eq& eq = Eq()) : _M_h(n, h, eq) { _M_h._M_insert_range(first, last); }
+    unordered_map(initializer_list<value_type> il, size_t n = 0, const H& h = H(), const Eq& eq = Eq()) : _M_h(n, h, eq) { _M_h._M_insert_range(il.begin(), il.end()); }
+    unordered_map(const unordered_map&) = default;
+    unordered_map(unordered_map&&) = default;
+    unordered_map& operator=(const unordered_map&) = default;
+    unordered_map& operator=(unordered_map&&) = default;
+    unordered_map& operator=(initializer_list<value_type> il) {
+        clear();
+        insert(il);
+        return *this;
+    }
+    iterator begin() noexcept { return _M_h.begin(); }
+    const_iterator begin() const noexcept { return _M_h.begin(); }
+    const_iterator cbegin() const noexcept { return _M_h.begin(); }
+    iterator end() noexcept { return _M_h.end(); }
+    const_iterator end() const noexcept { return _M_h.end(); }
+    const_iterator cend() const noexcept { return _M_h.end(); }
+    bool empty() const noexcept { return _M_h.empty(); }
+    size_t size() const noexcept { return _M_h.size(); }
+    size_t max_size() const noexcept { return 0x7fffffffffffffffUL / 64; }
+    V& operator[](const K& k) { return (*_M_h._M_try_emplace(k).first).second; }
+    V& operator[](K&& k) { return (*_M_h._M_try_emplace(std::move(k)).first).second; }
+    V& at(const K& k) {
+        iterator i = find(k);
+        if (i == end()) __throw_out_of_range("unordered_map::at");
+        return (*i).second;
+    }
+    const V& at(const K& k) const {
+        const_iterator i = find(k);
+        if (i == end()) __throw_out_of_range("unordered_map::at");
+        return (*i).second;
+    }
+    pair<iterator, bool> insert(const value_type& v) { return _M_h._M_insert(v); }
+    pair<iterator, bool> insert(value_type&& v) { return _M_h._M_insert(std::move(v)); }
+    template <class P, class = enable_if_t<!is_same_v<decay_t<P>, value_type>>> pair<iterator, bool> insert(P&& p) { return _M_h._M_emplace(std::forward<P>(p)); }
+    iterator insert(const_iterator, const value_type& v) { return _M_h._M_insert(v).first; }
+    template <class It> void insert(It first, It last) { _M_h._M_insert_range(first, last); }
+    void insert(initializer_list<value_type> il) { _M_h._M_insert_range(il.begin(), il.end()); }
+    template <class... A> pair<iterator, bool> emplace(A&&... a) { return _M_h._M_emplace(std::forward<A>(a)...); }
+    template <class... A> iterator emplace_hint(const_iterator, A&&... a) { return _M_h._M_emplace(std::forward<A>(a)...).first; }
+    template <class... A> pair<iterator, bool> try_emplace(const K& k, A&&... a) { return _M_h._M_try_emplace(k, std::forward<A>(a)...); }
+    template <class... A> pair<iterator, bool> try_emplace(K&& k, A&&... a) { return _M_h._M_try_emplace(std::move(k), std::forward<A>(a)...); }
+    template <class M> pair<iterator, bool> insert_or_assign(const K& k, M&& m) {
+        iterator i = find(k);
+        if (i != end()) {
+            (*i).second = std::forward<M>(m);
+            return pair<iterator, bool>(i, false);
+        }
+        return _M_h._M_try_emplace(k, std::forward<M>(m));
+    }
+    iterator erase(const_iterator pos) { return _M_h.erase(pos); }
+    iterator erase(iterator pos) { return _M_h.erase(const_iterator(pos)); }
+    iterator erase(const_iterator first, const_iterator last) { return _M_h.erase(first, last); }
+    size_t erase(const K& k) { return _M_h.erase_key(k); }
+    void clear() noexcept { _M_h.clear(); }
+    void swap(unordered_map& o) noexcept { _M_h.swap(o._M_h); }
+    iterator find(const K& k) { return _M_h.find(k); }
+    const_iterator find(const K& k) const { return _M_h.find(k); }
+    size_t count(const K& k) const { return _M_h.find(k) == _M_h.end() ? 0 : 1; }
+    bool contains(const K& k) const { return _M_h.find(k) != _M_h.end(); }
+    pair<iterator, iterator> equal_range(const K& k) { return _M_h.equal_range(k); }
+    pair<const_iterator, const_iterator> equal_range(const K& k) const { return _M_h.equal_range(k); }
+    size_t bucket_count() const noexcept { return _M_h.bucket_count(); }
+    size_t bucket(const K& k) const { return _M_h.bucket(k); }
+    size_t bucket_size(size_t n) const { return _M_h.bucket_size(n); }
+    float load_factor() const noexcept { return _M_h.load_factor(); }
+    float max_load_factor() const noexcept { return _M_h.max_load_factor(); }
+    void max_load_factor(float z) { _M_h.max_load_factor(z); }
+    void rehash(size_t n) { _M_h.rehash(n); }
+    void reserve(size_t n) { _M_h.reserve(n); }
+    hasher hash_function() const { return _M_h._M_h; }
+    key_equal key_eq() const { return _M_h._M_eq; }
+};
+template <class K, class V, class H, class Eq> bool operator==(const unordered_map<K, V, H, Eq>& a, const unordered_map<K, V, H, Eq>& b) {
+    if (a.size() != b.size()) return false;
+    for (auto& e : a) {
+        auto i = b.find(e.first);
+        if (i == b.end() || !((*i).second == e.second)) return false;
+    }
+    return true;
+}
+template <class K, class V, class H, class Eq> bool operator!=(const unordered_map<K, V, H, Eq>& a, const unordered_map<K, V, H, Eq>& b) { return !(a == b); }
+template <class K, class V, class H, class Eq> void swap(unordered_map<K, V, H, Eq>& a, unordered_map<K, V, H, Eq>& b) noexcept { a.swap(b); }
+
+template <class K, class V, class H = hash<K>, class Eq = equal_to<K>> class unordered_multimap {
+public:
+    typedef K key_type;
+    typedef V mapped_type;
+    typedef pair<const K, V> value_type;
+    typedef H hasher;
+    typedef Eq key_equal;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef _Hashtable<K, value_type, __hash_select1st, H, Eq, false> _Table;
+    typedef typename _Table::iterator iterator;
+    typedef typename _Table::const_iterator const_iterator;
+private:
+    _Table _M_h;
+public:
+    unordered_multimap() {}
+    explicit unordered_multimap(size_t n, const H& h = H(), const Eq& eq = Eq()) : _M_h(n, h, eq) {}
+    template <class It> unordered_multimap(It first, It last, size_t n = 0) : _M_h(n) { _M_h._M_insert_range(first, last); }
+    unordered_multimap(initializer_list<value_type> il, size_t n = 0) : _M_h(n) { _M_h._M_insert_range(il.begin(), il.end()); }
+    iterator begin() noexcept { return _M_h.begin(); }
+    const_iterator begin() const noexcept { return _M_h.begin(); }
+    iterator end() noexcept { return _M_h.end(); }
+    const_iterator end() const noexcept { return _M_h.end(); }
+    bool empty() const noexcept { return _M_h.empty(); }
+    size_t size() const noexcept { return _M_h.size(); }
+    iterator insert(const value_type& v) { return _M_h._M_insert(v).first; }
+    iterator insert(value_type&& v) { return _M_h._M_insert(std::move(v)).first; }
+    template <class P, class = enable_if_t<!is_same_v<decay_t<P>, value_type>>> iterator insert(P&& p) { return _M_h._M_emplace(std::forward<P>(p)).first; }
+    template <class It> void insert(It first, It last) { _M_h._M_insert_range(first, last); }
+    void insert(initializer_list<value_type> il) { _M_h._M_insert_range(il.begin(), il.end()); }
+    template <class... A> iterator emplace(A&&... a) { return _M_h._M_emplace(std::forward<A>(a)...).first; }
+    iterator erase(const_iterator pos) { return _M_h.erase(pos); }
+    iterator erase(iterator pos) { return _M_h.erase(const_iterator(pos)); }
+    iterator erase(const_iterator first, const_iterator last) { return _M_h.erase(first, last); }
+    size_t erase(const K& k) { return _M_h.erase_key(k); }
+    void clear() noexcept { _M_h.clear(); }
+    void swap(unordered_multimap& o) noexcept { _M_h.swap(o._M_h); }
+    iterator find(const K& k) { return _M_h.find(k); }
+    const_iterator find(const K& k) const { return _M_h.find(k); }
+    size_t count(const K& k) const { return _M_h.count(k); }
+    bool contains(const K& k) const { return _M_h.find(k) != _M_h.end(); }
+    pair<iterator, iterator> equal_range(const K& k) { return _M_h.equal_range(k); }
+    pair<const_iterator, const_iterator> equal_range(const K& k) const { return _M_h.equal_range(k); }
+    size_t bucket_count() const noexcept { return _M_h.bucket_count(); }
+    size_t bucket(const K& k) const { return _M_h.bucket(k); }
+    float load_factor() const noexcept { return _M_h.load_factor(); }
+    float max_load_factor() const noexcept { return _M_h.max_load_factor(); }
+    void max_load_factor(float z) { _M_h.max_load_factor(z); }
+    void rehash(size_t n) { _M_h.rehash(n); }
+    void reserve(size_t n) { _M_h.reserve(n); }
+};
+}

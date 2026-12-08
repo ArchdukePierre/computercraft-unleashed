@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,39): error CS1955: Non-invocable member 'List<int>.Capacity' cannot be used like a method.

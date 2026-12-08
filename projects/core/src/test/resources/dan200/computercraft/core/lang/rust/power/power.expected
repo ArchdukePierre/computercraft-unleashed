@@ -1,0 +1,50 @@
+> boiler_0.setBurnRate(0.5)
+boiler_0 104.5 40 0.5 2 1
+320 Some(Item { name: "minecraft:coal", count: 12 })
+> turbine_0.setValve(1)
+> turbine_0.setLoad(0.08)
+1795.5 40 1 0.08 0.99 99
+false true 3000000000 16000000
+> wind_0.setBrake(false)
+> wind_0.setPitch(35)
+13.5 1795.5 35 false 99
+0.125 false 0.25 3000000000 16000000
+7.5 24.5 2400
+> hydro_0.setGate(0.75)
+3 0.75 99 3000000000 16000000
+> reactor_0.setControlRods(0.4)
+0.4 0.9 0.0001 812.5 1600
+40 0.95 9 8 8 1 0
+[FuelRod { slot: 1, burnup: 0.25 }, FuelRod { slot: 2, burnup: 0.0 }]
+> reactor_0.scram()
+99 9 0.75 3000000000 16000000
+> battery_0.setMode(discharge)
+3000000000 16000000 0.5 120 80 discharge
+2700 1200 1200 8000000 16000000 2048 true 42
+[GridDevice { name: "lamp_0", kind: "lamp" }, GridDevice { name: "lamp_1", kind: "lamp" }]
+2 lamps, first lamp_0
+> lamp_0.setOn(true)
+> lamp_0.setBrightness(12)
+> lamp_0.setColour(16746496)
+> lamp_0.setColour(65280)
+true 12 65280 65280 true true chandelier 3
+3 machines
+centrifuge_0
+crusher_0
+furnace_0
+> crusher_0.start(16)
+(true, None)
+true Some(16) 0.5 3 24 3000000000 16000000
+Some(Recipe { inputs: [Item { name: "computercraft:lead_ore", count: 1 }], output: Item { name: "computercraft:lead_dust", count: 2 }, energy: 2400, time: 100 })
+[SlotItem { slot: 1, name: "computercraft:lead_ore", count: 30 }]
+> crusher_0.stop()
+> centrifuge_0.setSpeed(1600)
+1600 1600 0.05 false (false, Some("not_crashed"))
+> centrifuge_0.start()
+(true, None) Some(16)
+trip turbine_0 overspeed
+damaged wind_0 0.5
+alarm reactor_0 temperature
+scram reactor_0 manual
+done crusher_0 16 done
+crash centrifuge_0

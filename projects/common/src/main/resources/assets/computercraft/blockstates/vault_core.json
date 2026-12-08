@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "on=false": {
+      "model": "computercraft:block/vault_core"
+    },
+    "on=true": {
+      "model": "computercraft:block/vault_core_on"
+    }
+  }
+}

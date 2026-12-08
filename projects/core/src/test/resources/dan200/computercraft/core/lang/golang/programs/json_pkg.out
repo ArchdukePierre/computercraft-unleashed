@@ -1,0 +1,24 @@
+{"name":"Ann","age":30,"tags":["a","b"],"address":{"street":"Main \u003c1\u003e"},"meta":{"a":2,"z":1},"score":9.5} <nil>
+{
+  "empty": [],
+  "list": [
+    1,
+    2
+  ],
+  "nested": {},
+  "x": 1
+}
+<nil> Bob 41 [x] C map[k:7] 100
+<nil> [1 two map[n:<nil> three:3.5] true]
+float64 map[string]interface {} bool
+json: cannot unmarshal number into Go struct field Person.name of type string
+invalid character '}' looking for beginning of object key string
+unexpected end of JSON input
+json: cannot unmarshal number 3.5 into Go value of type int 0
+[1.5,1e+21,0.000001,1e-7,"é\n\"q\"",null,"aGk="] <nil>
+{
+ "A": 1,
+ "B": null
+}
+true false
+<nil> map[a:[1 2] b:[]]

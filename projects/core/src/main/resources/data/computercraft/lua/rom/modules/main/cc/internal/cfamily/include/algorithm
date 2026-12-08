@@ -1,0 +1,899 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stddef.h>
+#include <stdlib.h>
+#include <utility>
+#include <initializer_list>
+#include <bits/iterator_base.h>
+#include <bits/stl_algobase.h>
+#include <bits/uniform_int_dist.h>
+#include <functional>
+namespace std {
+struct __less {
+    template <class A, class B> constexpr bool operator()(const A& a, const B& b) const { return a < b; }
+};
+struct __equal {
+    template <class A, class B> constexpr bool operator()(const A& a, const B& b) const { return a == b; }
+};
+
+template <class T> constexpr pair<const T&, const T&> minmax(const T& a, const T& b) { return b < a ? pair<const T&, const T&>(b, a) : pair<const T&, const T&>(a, b); }
+template <class T> constexpr const T& clamp(const T& v, const T& lo, const T& hi) { return v < lo ? lo : hi < v ? hi : v; }
+template <class T, class C> constexpr const T& clamp(const T& v, const T& lo, const T& hi, C comp) { return comp(v, lo) ? lo : comp(hi, v) ? hi : v; }
+
+template <class It, class C> constexpr It min_element(It first, It last, C comp) {
+    if (first == last) return first;
+    It r = first;
+    while (++first != last) if (comp(*first, *r)) r = first;
+    return r;
+}
+template <class It> constexpr It min_element(It first, It last) { return std::min_element(first, last, __less()); }
+template <class It, class C> constexpr It max_element(It first, It last, C comp) {
+    if (first == last) return first;
+    It r = first;
+    while (++first != last) if (comp(*r, *first)) r = first;
+    return r;
+}
+template <class It> constexpr It max_element(It first, It last) { return std::max_element(first, last, __less()); }
+template <class It, class C> constexpr pair<It, It> minmax_element(It first, It last, C comp) {
+    It mn = first, mx = first;
+    if (first == last) return pair<It, It>(mn, mx);
+    while (++first != last) {
+        if (comp(*first, *mn)) mn = first;
+        if (!comp(*first, *mx)) mx = first;
+    }
+    return pair<It, It>(mn, mx);
+}
+template <class It> constexpr pair<It, It> minmax_element(It first, It last) { return std::minmax_element(first, last, __less()); }
+template <class T> constexpr T min(initializer_list<T> il) { return *std::min_element(il.begin(), il.end()); }
+template <class T, class C> constexpr T min(initializer_list<T> il, C comp) { return *std::min_element(il.begin(), il.end(), comp); }
+template <class T> constexpr T max(initializer_list<T> il) { return *std::max_element(il.begin(), il.end()); }
+template <class T, class C> constexpr T max(initializer_list<T> il, C comp) { return *std::max_element(il.begin(), il.end(), comp); }
+
+template <class A, class B> constexpr void iter_swap(A a, B b) {
+    using std::swap;
+    swap(*a, *b);
+}
+template <class A, class B> constexpr B swap_ranges(A first, A last, B d) {
+    for (; first != last; ++first, ++d) std::iter_swap(first, d);
+    return d;
+}
+template <class It, class F> constexpr F for_each(It first, It last, F f) {
+    for (; first != last; ++first) f(*first);
+    return f;
+}
+template <class It, class N, class F> constexpr It for_each_n(It first, N n, F f) {
+    for (; n > 0; ++first, --n) f(*first);
+    return first;
+}
+template <class It, class T> constexpr It find(It first, It last, const T& v) {
+    for (; first != last; ++first) if (*first == v) return first;
+    return last;
+}
+template <class It, class P> constexpr It find_if(It first, It last, P p) {
+    for (; first != last; ++first) if (p(*first)) return first;
+    return last;
+}
+template <class It, class P> constexpr It find_if_not(It first, It last, P p) {
+    for (; first != last; ++first) if (!p(*first)) return first;
+    return last;
+}
+template <class It, class P> constexpr bool all_of(It first, It last, P p) { return std::find_if_not(first, last, p) == last; }
+template <class It, class P> constexpr bool any_of(It first, It last, P p) { return std::find_if(first, last, p) != last; }
+template <class It, class P> constexpr bool none_of(It first, It last, P p) { return std::find_if(first, last, p) == last; }
+template <class It, class T> constexpr long count(It first, It last, const T& v) {
+    long n = 0;
+    for (; first != last; ++first) if (*first == v) ++n;
+    return n;
+}
+template <class It, class P> constexpr long count_if(It first, It last, P p) {
+    long n = 0;
+    for (; first != last; ++first) if (p(*first)) ++n;
+    return n;
+}
+template <class It, class C> constexpr It adjacent_find(It first, It last, C comp) {
+    if (first == last) return last;
+    It next = first;
+    while (++next != last) {
+        if (comp(*first, *next)) return first;
+        first = next;
+    }
+    return last;
+}
+template <class It> constexpr It adjacent_find(It first, It last) { return std::adjacent_find(first, last, __equal()); }
+template <class A, class B, class C> constexpr A find_first_of(A first, A last, B sfirst, B slast, C comp) {
+    for (; first != last; ++first)
+        for (B it = sfirst; it != slast; ++it)
+            if (comp(*first, *it)) return first;
+    return last;
+}
+template <class A, class B> constexpr A find_first_of(A first, A last, B sfirst, B slast) { return std::find_first_of(first, last, sfirst, slast, __equal()); }
+template <class A, class B, class C> constexpr A search(A first, A last, B sfirst, B slast, C comp) {
+    for (;; ++first) {
+        A it = first;
+        for (B s = sfirst;; ++it, ++s) {
+            if (s == slast) return first;
+            if (it == last) return last;
+            if (!comp(*it, *s)) break;
+        }
+    }
+}
+template <class A, class B> constexpr A search(A first, A last, B sfirst, B slast) { return std::search(first, last, sfirst, slast, __equal()); }
+template <class A, class B, class C> constexpr A find_end(A first, A last, B sfirst, B slast, C comp) {
+    if (sfirst == slast) return last;
+    A result = last;
+    for (;;) {
+        A r = std::search(first, last, sfirst, slast, comp);
+        if (r == last) return result;
+        result = r;
+        first = r;
+        ++first;
+    }
+}
+template <class A, class B> constexpr A find_end(A first, A last, B sfirst, B slast) { return std::find_end(first, last, sfirst, slast, __equal()); }
+template <class It, class N, class T> constexpr It search_n(It first, It last, N count, const T& v) {
+    if (count <= 0) return first;
+    for (; first != last; ++first) {
+        if (!(*first == v)) continue;
+        It start = first;
+        N n = 1;
+        for (;;) {
+            if (n == count) return start;
+            if (++first == last) return last;
+            if (!(*first == v)) break;
+            ++n;
+        }
+    }
+    return last;
+}
+template <class A, class B, class C> constexpr pair<A, B> mismatch(A first, A last, B d, C comp) {
+    while (first != last && comp(*first, *d)) {
+        ++first;
+        ++d;
+    }
+    return pair<A, B>(first, d);
+}
+template <class A, class B> constexpr pair<A, B> mismatch(A first, A last, B d) { return std::mismatch(first, last, d, __equal()); }
+template <class A, class B, class C> constexpr bool equal(A first, A last, B d, C comp) {
+    for (; first != last; ++first, ++d) if (!comp(*first, *d)) return false;
+    return true;
+}
+template <class A, class B> constexpr bool equal(A first, A last, B d) { return std::equal(first, last, d, __equal()); }
+template <class A, class B> constexpr bool equal(A first, A last, B dfirst, B dlast) {
+    if (std::distance(first, last) != std::distance(dfirst, dlast)) return false;
+    return std::equal(first, last, dfirst, __equal());
+}
+template <class A, class B, class C> constexpr bool lexicographical_compare(A f1, A l1, B f2, B l2, C comp) {
+    for (; f1 != l1 && f2 != l2; ++f1, ++f2) {
+        if (comp(*f1, *f2)) return true;
+        if (comp(*f2, *f1)) return false;
+    }
+    return f1 == l1 && f2 != l2;
+}
+template <class A, class B> constexpr bool lexicographical_compare(A f1, A l1, B f2, B l2) { return std::lexicographical_compare(f1, l1, f2, l2, __less()); }
+template <class A, class B> constexpr bool is_permutation(A first, A last, B d) {
+    for (A i = first; i != last; ++i) {
+        if (std::find(first, i, *i) != i) continue;
+        long n = std::count(first, last, *i);
+        B dlast = d;
+        std::advance(dlast, std::distance(first, last));
+        if (n != std::count(d, dlast, *i)) return false;
+    }
+    return true;
+}
+
+template <class It, class O> constexpr O copy(It first, It last, O d) {
+    for (; first != last; ++first, ++d) *d = *first;
+    return d;
+}
+template <class It, class N, class O> constexpr O copy_n(It first, N n, O d) {
+    for (; n > 0; --n, ++first, ++d) *d = *first;
+    return d;
+}
+template <class It, class O, class P> constexpr O copy_if(It first, It last, O d, P p) {
+    for (; first != last; ++first) {
+        if (p(*first)) {
+            *d = *first;
+            ++d;
+        }
+    }
+    return d;
+}
+template <class It, class O> constexpr O copy_backward(It first, It last, O d) {
+    while (first != last) *--d = *--last;
+    return d;
+}
+template <class It, class O> constexpr O move(It first, It last, O d) {
+    for (; first != last; ++first, ++d) *d = std::move(*first);
+    return d;
+}
+template <class It, class O> constexpr O move_backward(It first, It last, O d) {
+    while (first != last) *--d = std::move(*--last);
+    return d;
+}
+template <class It, class T> constexpr void fill(It first, It last, const T& v) {
+    for (; first != last; ++first) *first = v;
+}
+template <class It, class N, class T> constexpr It fill_n(It first, N n, const T& v) {
+    for (; n > 0; --n, ++first) *first = v;
+    return first;
+}
+template <class It, class G> constexpr void generate(It first, It last, G g) {
+    for (; first != last; ++first) *first = g();
+}
+template <class It, class N, class G> constexpr It generate_n(It first, N n, G g) {
+    for (; n > 0; --n, ++first) *first = g();
+    return first;
+}
+template <class It, class O, class F> constexpr O transform(It first, It last, O d, F f) {
+    for (; first != last; ++first, ++d) *d = f(*first);
+    return d;
+}
+template <class A, class B, class O, class F> constexpr O transform(A first, A last, B first2, O d, F f) {
+    for (; first != last; ++first, ++first2, ++d) *d = f(*first, *first2);
+    return d;
+}
+template <class It, class T> constexpr void replace(It first, It last, const T& oldv, const T& newv) {
+    for (; first != last; ++first) if (*first == oldv) *first = newv;
+}
+template <class It, class P, class T> constexpr void replace_if(It first, It last, P p, const T& newv) {
+    for (; first != last; ++first) if (p(*first)) *first = newv;
+}
+template <class It, class O, class T> constexpr O replace_copy(It first, It last, O d, const T& oldv, const T& newv) {
+    for (; first != last; ++first, ++d) *d = *first == oldv ? newv : *first;
+    return d;
+}
+template <class It, class P> constexpr It remove_if(It first, It last, P p) {
+    first = std::find_if(first, last, p);
+    if (first == last) return first;
+    It result = first;
+    ++first;
+    for (; first != last; ++first) {
+        if (!p(*first)) {
+            *result = std::move(*first);
+            ++result;
+        }
+    }
+    return result;
+}
+template <class It, class T> constexpr It remove(It first, It last, const T& v) {
+    first = std::find(first, last, v);
+    if (first == last) return first;
+    It result = first;
+    ++first;
+    for (; first != last; ++first) {
+        if (!(*first == v)) {
+            *result = std::move(*first);
+            ++result;
+        }
+    }
+    return result;
+}
+template <class It, class O, class T> constexpr O remove_copy(It first, It last, O d, const T& v) {
+    for (; first != last; ++first) {
+        if (!(*first == v)) {
+            *d = *first;
+            ++d;
+        }
+    }
+    return d;
+}
+template <class It, class O, class P> constexpr O remove_copy_if(It first, It last, O d, P p) {
+    for (; first != last; ++first) {
+        if (!p(*first)) {
+            *d = *first;
+            ++d;
+        }
+    }
+    return d;
+}
+template <class It, class C> constexpr It unique(It first, It last, C comp) {
+    first = std::adjacent_find(first, last, comp);
+    if (first == last) return last;
+    It dest = first;
+    ++first;
+    while (++first != last) if (!comp(*dest, *first)) *++dest = std::move(*first);
+    return ++dest;
+}
+template <class It> constexpr It unique(It first, It last) { return std::unique(first, last, __equal()); }
+template <class It, class O> constexpr O unique_copy(It first, It last, O d) {
+    if (first == last) return d;
+    auto v = *first;
+    *d = v;
+    ++d;
+    while (++first != last) {
+        if (!(v == *first)) {
+            v = *first;
+            *d = v;
+            ++d;
+        }
+    }
+    return d;
+}
+template <class It> constexpr void reverse(It first, It last) {
+    while (first != last && first != --last) {
+        std::iter_swap(first, last);
+        ++first;
+    }
+}
+template <class It, class O> constexpr O reverse_copy(It first, It last, O d) {
+    while (first != last) {
+        --last;
+        *d = *last;
+        ++d;
+    }
+    return d;
+}
+template <class It> constexpr It rotate(It first, It middle, It last) {
+    if (first == middle) return last;
+    if (middle == last) return first;
+    It next = middle;
+    It result = last;
+    bool set = false;
+    while (first != next) {
+        std::iter_swap(first++, next++);
+        if (next == last) {
+            if (!set) {
+                result = first;
+                set = true;
+            }
+            next = middle;
+        } else if (first == middle) {
+            middle = next;
+        }
+    }
+    return set ? result : first;
+}
+template <class It, class O> constexpr O rotate_copy(It first, It middle, It last, O d) { return std::copy(first, middle, std::copy(middle, last, d)); }
+
+template <class It, class P> constexpr bool is_partitioned(It first, It last, P p) {
+    for (; first != last; ++first) if (!p(*first)) break;
+    for (; first != last; ++first) if (p(*first)) return false;
+    return true;
+}
+template <class It, class P> constexpr It partition(It first, It last, P p) {
+    while (true) {
+        while (true) {
+            if (first == last) return first;
+            if (p(*first)) ++first;
+            else break;
+        }
+        --last;
+        while (true) {
+            if (first == last) return first;
+            if (!p(*last)) --last;
+            else break;
+        }
+        std::iter_swap(first, last);
+        ++first;
+    }
+}
+template <class It, class P> It stable_partition(It first, It last, P p) {
+    typedef typename iterator_traits<It>::value_type V;
+    V* tmp = (V*)malloc(sizeof(V) * (std::distance(first, last) + 1));
+    long nt = 0;
+    It d = first;
+    for (It i = first; i != last; ++i) {
+        if (p(*i)) {
+            *d = std::move(*i);
+            ++d;
+        } else {
+            ::new ((void*)(tmp + nt)) V(std::move(*i));
+            ++nt;
+        }
+    }
+    It mid = d;
+    for (long k = 0; k < nt; k++, ++d) {
+        *d = std::move(tmp[k]);
+        tmp[k].~V();
+    }
+    free(tmp);
+    return mid;
+}
+template <class It, class P> constexpr It partition_point(It first, It last, P p) {
+    long len = std::distance(first, last);
+    while (len > 0) {
+        long half = len / 2;
+        It mid = first;
+        std::advance(mid, half);
+        if (p(*mid)) {
+            first = mid;
+            ++first;
+            len = len - half - 1;
+        } else {
+            len = half;
+        }
+    }
+    return first;
+}
+template <class It, class A, class B, class P> constexpr pair<A, B> partition_copy(It first, It last, A t, B f, P p) {
+    for (; first != last; ++first) {
+        if (p(*first)) {
+            *t = *first;
+            ++t;
+        } else {
+            *f = *first;
+            ++f;
+        }
+    }
+    return pair<A, B>(t, f);
+}
+
+template <class It, class T, class C> constexpr void __push_heap(It first, long hole, long top, T value, C& comp) {
+    long parent = (hole - 1) / 2;
+    while (hole > top && comp(*(first + parent), value)) {
+        *(first + hole) = std::move(*(first + parent));
+        hole = parent;
+        parent = (hole - 1) / 2;
+    }
+    *(first + hole) = std::move(value);
+}
+template <class It, class T, class C> constexpr void __adjust_heap(It first, long hole, long len, T value, C& comp) {
+    const long top = hole;
+    long second = hole;
+    while (second < (len - 1) / 2) {
+        second = 2 * (second + 1);
+        if (comp(*(first + second), *(first + (second - 1)))) second--;
+        *(first + hole) = std::move(*(first + second));
+        hole = second;
+    }
+    if ((len & 1) == 0 && second == (len - 2) / 2) {
+        second = 2 * (second + 1);
+        *(first + hole) = std::move(*(first + (second - 1)));
+        hole = second - 1;
+    }
+    std::__push_heap(first, hole, top, std::move(value), comp);
+}
+template <class It, class C> constexpr void __pop_heap(It first, It last, It result, C& comp) {
+    auto value = std::move(*result);
+    *result = std::move(*first);
+    std::__adjust_heap(first, 0L, (long)(last - first), std::move(value), comp);
+}
+template <class It, class C> constexpr void make_heap(It first, It last, C comp) {
+    if (last - first < 2) return;
+    const long len = last - first;
+    long parent = (len - 2) / 2;
+    while (true) {
+        auto value = std::move(*(first + parent));
+        std::__adjust_heap(first, parent, len, std::move(value), comp);
+        if (parent == 0) return;
+        parent--;
+    }
+}
+template <class It> constexpr void make_heap(It first, It last) { std::make_heap(first, last, __less()); }
+template <class It, class C> constexpr void push_heap(It first, It last, C comp) {
+    auto value = std::move(*(last - 1));
+    std::__push_heap(first, (long)((last - first) - 1), 0L, std::move(value), comp);
+}
+template <class It> constexpr void push_heap(It first, It last) { std::push_heap(first, last, __less()); }
+template <class It, class C> constexpr void pop_heap(It first, It last, C comp) {
+    if (last - first > 1) {
+        --last;
+        std::__pop_heap(first, last, last, comp);
+    }
+}
+template <class It> constexpr void pop_heap(It first, It last) { std::pop_heap(first, last, __less()); }
+template <class It, class C> constexpr void sort_heap(It first, It last, C comp) {
+    while (last - first > 1) {
+        --last;
+        std::__pop_heap(first, last, last, comp);
+    }
+}
+template <class It> constexpr void sort_heap(It first, It last) { std::sort_heap(first, last, __less()); }
+template <class It, class C> constexpr It is_heap_until(It first, It last, C comp) {
+    long n = last - first;
+    for (long child = 1; child < n; ++child) {
+        if (comp(*(first + (child - 1) / 2), *(first + child))) return first + child;
+    }
+    return last;
+}
+template <class It> constexpr It is_heap_until(It first, It last) { return std::is_heap_until(first, last, __less()); }
+template <class It, class C> constexpr bool is_heap(It first, It last, C comp) { return std::is_heap_until(first, last, comp) == last; }
+template <class It> constexpr bool is_heap(It first, It last) { return std::is_heap_until(first, last, __less()) == last; }
+template <class It, class C> constexpr void __heap_select(It first, It middle, It last, C& comp) {
+    std::make_heap(first, middle, comp);
+    for (It i = middle; i < last; ++i) if (comp(*i, *first)) std::__pop_heap(first, middle, i, comp);
+}
+template <class It, class C> constexpr void partial_sort(It first, It middle, It last, C comp) {
+    std::__heap_select(first, middle, last, comp);
+    std::sort_heap(first, middle, comp);
+}
+template <class It> constexpr void partial_sort(It first, It middle, It last) { std::partial_sort(first, middle, last, __less()); }
+template <class It, class O, class C> constexpr O partial_sort_copy(It first, It last, O rfirst, O rlast, C comp) {
+    if (rfirst == rlast) return rlast;
+    O rreal = rfirst;
+    while (first != last && rreal != rlast) {
+        *rreal = *first;
+        ++rreal;
+        ++first;
+    }
+    std::make_heap(rfirst, rreal, comp);
+    while (first != last) {
+        if (comp(*first, *rfirst)) std::__adjust_heap(rfirst, 0L, (long)(rreal - rfirst), *first, comp);
+        ++first;
+    }
+    std::sort_heap(rfirst, rreal, comp);
+    return rreal;
+}
+template <class It, class O> constexpr O partial_sort_copy(It first, It last, O rfirst, O rlast) { return std::partial_sort_copy(first, last, rfirst, rlast, __less()); }
+
+inline constexpr long __lg(long n) { return 63 - __builtin_clzl((unsigned long)n); }
+template <class It, class C> constexpr void __unguarded_linear_insert(It last, C& comp) {
+    auto val = std::move(*last);
+    It next = last;
+    --next;
+    while (comp(val, *next)) {
+        *last = std::move(*next);
+        last = next;
+        --next;
+    }
+    *last = std::move(val);
+}
+template <class It, class C> constexpr void __insertion_sort(It first, It last, C& comp) {
+    if (first == last) return;
+    for (It i = first + 1; i != last; ++i) {
+        if (comp(*i, *first)) {
+            auto val = std::move(*i);
+            std::move_backward(first, i, i + 1);
+            *first = std::move(val);
+        } else {
+            std::__unguarded_linear_insert(i, comp);
+        }
+    }
+}
+template <class It, class C> constexpr void __final_insertion_sort(It first, It last, C& comp) {
+    if (last - first > 16) {
+        std::__insertion_sort(first, first + 16, comp);
+        for (It i = first + 16; i != last; ++i) std::__unguarded_linear_insert(i, comp);
+    } else {
+        std::__insertion_sort(first, last, comp);
+    }
+}
+template <class It, class C> constexpr void __move_median_to_first(It result, It a, It b, It c, C& comp) {
+    if (comp(*a, *b)) {
+        if (comp(*b, *c)) std::iter_swap(result, b);
+        else if (comp(*a, *c)) std::iter_swap(result, c);
+        else std::iter_swap(result, a);
+    } else if (comp(*a, *c)) {
+        std::iter_swap(result, a);
+    } else if (comp(*b, *c)) {
+        std::iter_swap(result, c);
+    } else {
+        std::iter_swap(result, b);
+    }
+}
+template <class It, class C> constexpr It __unguarded_partition(It first, It last, It pivot, C& comp) {
+    while (true) {
+        while (comp(*first, *pivot)) ++first;
+        --last;
+        while (comp(*pivot, *last)) --last;
+        if (!(first < last)) return first;
+        std::iter_swap(first, last);
+        ++first;
+    }
+}
+template <class It, class C> constexpr It __unguarded_partition_pivot(It first, It last, C& comp) {
+    It mid = first + (last - first) / 2;
+    std::__move_median_to_first(first, first + 1, mid, last - 1, comp);
+    return std::__unguarded_partition(first + 1, last, first, comp);
+}
+template <class It, class C> constexpr void __introsort_loop(It first, It last, long depth, C& comp) {
+    while (last - first > 16) {
+        if (depth == 0) {
+            std::__heap_select(first, last, last, comp);
+            std::sort_heap(first, last, comp);
+            return;
+        }
+        --depth;
+        It cut = std::__unguarded_partition_pivot(first, last, comp);
+        std::__introsort_loop(cut, last, depth, comp);
+        last = cut;
+    }
+}
+template <class It, class C> constexpr void sort(It first, It last, C comp) {
+    if (first != last) {
+        std::__introsort_loop(first, last, std::__lg(last - first) * 2, comp);
+        std::__final_insertion_sort(first, last, comp);
+    }
+}
+template <class It> constexpr void sort(It first, It last) {
+    __less c;
+    std::sort(first, last, c);
+}
+template <class It, class C> constexpr void __introselect(It first, It nth, It last, long depth, C& comp) {
+    while (last - first > 3) {
+        if (depth == 0) {
+            std::__heap_select(first, nth + 1, last, comp);
+            std::iter_swap(first, nth);
+            return;
+        }
+        --depth;
+        It cut = std::__unguarded_partition_pivot(first, last, comp);
+        if (cut <= nth) first = cut;
+        else last = cut;
+    }
+    std::__insertion_sort(first, last, comp);
+}
+template <class It, class C> constexpr void nth_element(It first, It nth, It last, C comp) {
+    if (first == last || nth == last) return;
+    std::__introselect(first, nth, last, std::__lg(last - first) * 2, comp);
+}
+template <class It> constexpr void nth_element(It first, It nth, It last) { std::nth_element(first, nth, last, __less()); }
+template <class It, class C> void __merge_sort(It first, It last, typename iterator_traits<It>::value_type* buf, C& comp) {
+    long n = last - first;
+    if (n < 2) return;
+    It mid = first + n / 2;
+    std::__merge_sort(first, mid, buf, comp);
+    std::__merge_sort(mid, last, buf, comp);
+    typedef typename iterator_traits<It>::value_type V;
+    long k = 0;
+    It a = first, b = mid;
+    while (a != mid && b != last) {
+        if (comp(*b, *a)) ::new ((void*)(buf + k++)) V(std::move(*b++));
+        else ::new ((void*)(buf + k++)) V(std::move(*a++));
+    }
+    while (a != mid) ::new ((void*)(buf + k++)) V(std::move(*a++));
+    while (b != last) ::new ((void*)(buf + k++)) V(std::move(*b++));
+    for (long i = 0; i < k; i++) {
+        *(first + i) = std::move(buf[i]);
+        buf[i].~V();
+    }
+}
+template <class It, class C> void stable_sort(It first, It last, C comp) {
+    typedef typename iterator_traits<It>::value_type V;
+    long n = last - first;
+    if (n < 2) return;
+    V* buf = (V*)malloc(sizeof(V) * n);
+    std::__merge_sort(first, last, buf, comp);
+    free(buf);
+}
+template <class It> void stable_sort(It first, It last) {
+    __less c;
+    std::stable_sort(first, last, c);
+}
+template <class It, class C> constexpr It is_sorted_until(It first, It last, C comp) {
+    if (first == last) return last;
+    It next = first;
+    for (++next; next != last; first = next, ++next) if (comp(*next, *first)) return next;
+    return last;
+}
+template <class It> constexpr It is_sorted_until(It first, It last) { return std::is_sorted_until(first, last, __less()); }
+template <class It, class C> constexpr bool is_sorted(It first, It last, C comp) { return std::is_sorted_until(first, last, comp) == last; }
+template <class It> constexpr bool is_sorted(It first, It last) { return std::is_sorted_until(first, last, __less()) == last; }
+
+template <class It, class T, class C> constexpr It lower_bound(It first, It last, const T& v, C comp) {
+    long len = std::distance(first, last);
+    while (len > 0) {
+        long half = len >> 1;
+        It mid = first;
+        std::advance(mid, half);
+        if (comp(*mid, v)) {
+            first = mid;
+            ++first;
+            len = len - half - 1;
+        } else {
+            len = half;
+        }
+    }
+    return first;
+}
+template <class It, class T> constexpr It lower_bound(It first, It last, const T& v) { return std::lower_bound(first, last, v, __less()); }
+template <class It, class T, class C> constexpr It upper_bound(It first, It last, const T& v, C comp) {
+    long len = std::distance(first, last);
+    while (len > 0) {
+        long half = len >> 1;
+        It mid = first;
+        std::advance(mid, half);
+        if (comp(v, *mid)) {
+            len = half;
+        } else {
+            first = mid;
+            ++first;
+            len = len - half - 1;
+        }
+    }
+    return first;
+}
+template <class It, class T> constexpr It upper_bound(It first, It last, const T& v) { return std::upper_bound(first, last, v, __less()); }
+template <class It, class T, class C> constexpr pair<It, It> equal_range(It first, It last, const T& v, C comp) {
+    return pair<It, It>(std::lower_bound(first, last, v, comp), std::upper_bound(first, last, v, comp));
+}
+template <class It, class T> constexpr pair<It, It> equal_range(It first, It last, const T& v) { return std::equal_range(first, last, v, __less()); }
+template <class It, class T, class C> constexpr bool binary_search(It first, It last, const T& v, C comp) {
+    It i = std::lower_bound(first, last, v, comp);
+    return i != last && !comp(v, *i);
+}
+template <class It, class T> constexpr bool binary_search(It first, It last, const T& v) { return std::binary_search(first, last, v, __less()); }
+
+template <class A, class B, class O, class C> constexpr O merge(A f1, A l1, B f2, B l2, O d, C comp) {
+    while (f1 != l1 && f2 != l2) {
+        if (comp(*f2, *f1)) {
+            *d = *f2;
+            ++f2;
+        } else {
+            *d = *f1;
+            ++f1;
+        }
+        ++d;
+    }
+    return std::copy(f2, l2, std::copy(f1, l1, d));
+}
+template <class A, class B, class O> constexpr O merge(A f1, A l1, B f2, B l2, O d) { return std::merge(f1, l1, f2, l2, d, __less()); }
+template <class It> void inplace_merge(It first, It middle, It last) {
+    typedef typename iterator_traits<It>::value_type V;
+    long n = last - first;
+    V* buf = (V*)malloc(sizeof(V) * (n + 1));
+    long k = 0;
+    It a = first, b = middle;
+    while (a != middle && b != last) {
+        if (*b < *a) ::new ((void*)(buf + k++)) V(std::move(*b++));
+        else ::new ((void*)(buf + k++)) V(std::move(*a++));
+    }
+    while (a != middle) ::new ((void*)(buf + k++)) V(std::move(*a++));
+    while (b != last) ::new ((void*)(buf + k++)) V(std::move(*b++));
+    for (long i = 0; i < k; i++) {
+        *(first + i) = std::move(buf[i]);
+        buf[i].~V();
+    }
+    free(buf);
+}
+template <class A, class B> constexpr bool includes(A f1, A l1, B f2, B l2) {
+    for (; f2 != l2; ++f1) {
+        if (f1 == l1 || *f2 < *f1) return false;
+        if (!(*f1 < *f2)) ++f2;
+    }
+    return true;
+}
+template <class A, class B, class O> constexpr O set_union(A f1, A l1, B f2, B l2, O d) {
+    for (; f1 != l1; ++d) {
+        if (f2 == l2) return std::copy(f1, l1, d);
+        if (*f2 < *f1) {
+            *d = *f2;
+            ++f2;
+        } else {
+            *d = *f1;
+            if (!(*f1 < *f2)) ++f2;
+            ++f1;
+        }
+    }
+    return std::copy(f2, l2, d);
+}
+template <class A, class B, class O> constexpr O set_intersection(A f1, A l1, B f2, B l2, O d) {
+    while (f1 != l1 && f2 != l2) {
+        if (*f1 < *f2) {
+            ++f1;
+        } else {
+            if (!(*f2 < *f1)) {
+                *d = *f1;
+                ++d;
+                ++f1;
+            }
+            ++f2;
+        }
+    }
+    return d;
+}
+template <class A, class B, class O> constexpr O set_difference(A f1, A l1, B f2, B l2, O d) {
+    while (f1 != l1) {
+        if (f2 == l2) return std::copy(f1, l1, d);
+        if (*f1 < *f2) {
+            *d = *f1;
+            ++d;
+            ++f1;
+        } else {
+            if (!(*f2 < *f1)) ++f1;
+            ++f2;
+        }
+    }
+    return d;
+}
+template <class A, class B, class O> constexpr O set_symmetric_difference(A f1, A l1, B f2, B l2, O d) {
+    while (f1 != l1) {
+        if (f2 == l2) return std::copy(f1, l1, d);
+        if (*f1 < *f2) {
+            *d = *f1;
+            ++d;
+            ++f1;
+        } else {
+            if (*f2 < *f1) {
+                *d = *f2;
+                ++d;
+            } else {
+                ++f1;
+            }
+            ++f2;
+        }
+    }
+    return std::copy(f2, l2, d);
+}
+
+template <class It, class C> constexpr bool next_permutation(It first, It last, C comp) {
+    if (first == last) return false;
+    It i = first;
+    ++i;
+    if (i == last) return false;
+    i = last;
+    --i;
+    for (;;) {
+        It ii = i;
+        --i;
+        if (comp(*i, *ii)) {
+            It j = last;
+            while (!comp(*i, *--j)) {}
+            std::iter_swap(i, j);
+            std::reverse(ii, last);
+            return true;
+        }
+        if (i == first) {
+            std::reverse(first, last);
+            return false;
+        }
+    }
+}
+template <class It> constexpr bool next_permutation(It first, It last) { return std::next_permutation(first, last, __less()); }
+template <class It, class C> constexpr bool prev_permutation(It first, It last, C comp) {
+    if (first == last) return false;
+    It i = first;
+    ++i;
+    if (i == last) return false;
+    i = last;
+    --i;
+    for (;;) {
+        It ii = i;
+        --i;
+        if (comp(*ii, *i)) {
+            It j = last;
+            while (!comp(*--j, *i)) {}
+            std::iter_swap(i, j);
+            std::reverse(ii, last);
+            return true;
+        }
+        if (i == first) {
+            std::reverse(first, last);
+            return false;
+        }
+    }
+}
+template <class It> constexpr bool prev_permutation(It first, It last) { return std::prev_permutation(first, last, __less()); }
+
+template <class I, class G> pair<I, I> __gen_two_uniform_ints(I b0, I b1, G& g) {
+    I x = uniform_int_distribution<I>(0, (b0 * b1) - 1)(g);
+    return pair<I, I>(x / b1, x % b1);
+}
+template <class It, class G> void shuffle(It first, It last, G&& g) {
+    if (first == last) return;
+    typedef unsigned long uc;
+    const uc urngrange = (uc)g.max() - (uc)g.min();
+    const uc urange = (uc)(last - first);
+    if (urngrange / urange >= urange) {
+        It i = first + 1;
+        if ((urange % 2) == 0) {
+            uniform_int_distribution<uc> d(0, 1);
+            std::iter_swap(i++, first + d(g));
+        }
+        while (i != last) {
+            const uc swap_range = (uc)(i - first) + 1;
+            const pair<uc, uc> pp = std::__gen_two_uniform_ints(swap_range, swap_range + 1, g);
+            std::iter_swap(i++, first + pp.first);
+            std::iter_swap(i++, first + pp.second);
+        }
+        return;
+    }
+    uniform_int_distribution<uc> d;
+    for (It i = first + 1; i != last; ++i) std::iter_swap(i, first + d(g, typename uniform_int_distribution<uc>::param_type(0, i - first)));
+}
+template <class It> void random_shuffle(It first, It last) {
+    if (first == last) return;
+    for (It i = first + 1; i != last; ++i) {
+        It j = first + rand() % ((i - first) + 1);
+        if (i != j) std::iter_swap(i, j);
+    }
+}
+template <class It, class R> void random_shuffle(It first, It last, R&& r) {
+    if (first == last) return;
+    for (It i = first + 1; i != last; ++i) {
+        It j = first + r((i - first) + 1);
+        if (i != j) std::iter_swap(i, j);
+    }
+}
+}

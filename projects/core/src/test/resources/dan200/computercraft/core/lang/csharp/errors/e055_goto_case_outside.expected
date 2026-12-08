@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(8,21): error CS0153: A goto case is only valid inside a switch statement

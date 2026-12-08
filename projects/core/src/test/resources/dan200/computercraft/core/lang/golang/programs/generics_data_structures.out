@@ -1,0 +1,12 @@
+[c b a] 3
+[[1 2]]
+[1 2]
+#1,#22 AB,CD
+[1 2] [1 -2]
+[x y]
+42
+recovered: strconv.ParseBool: parsing "maybe": invalid syntax
+1 true -1 false
+3.75 2
+[{1 one} {2 two}] [{First:true Second:e}]
+{nested {7 true}} main.Pair[int,bool]

@@ -1,0 +1,2 @@
+5:10: cannot convert x (variable of type string) to type int
+6:10: cannot convert "7" (untyped string constant) to type int

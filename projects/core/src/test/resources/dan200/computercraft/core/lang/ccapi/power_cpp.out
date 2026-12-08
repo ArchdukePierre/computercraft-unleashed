@@ -1,0 +1,48 @@
+> boiler_0.setBurnRate(0.5)
+boiler_0 412.5 46 0.5 2 1 1 minecraft:coal 12 640
+0 1
+> turbine_0.setValve(0.8)
+> turbine_0.setLoad(0.65)
+> turbine_0.reset()
+1795.5 400 0.8 0.65 0.98 980 0 1 5000 100000
+> wind_0.setPitch(45)
+> wind_0.setBrake(true)
+12.5 18.5 45 1 64 0.25 0 0.1 5000 100000
+7.5 24.5 3000000000 7.5 24.5 3000000000
+> hydro_0.setGate(1)
+3 1 32 5000 100000
+> fission_0.setControlRods(0.5)
+> fission_0.scram()
+0.5 0.42 -0.0012 905.5 1600 540 0.15
+9 2 1 0.25 5 0.5 26 8 0.75 0.05
+rtg_0 30 3 0.8 5000 100000
+> battery_0.setMode(charge)
+8000000 16000000 0.5 1200 900 charge
+2 lamp_0 lamp boiler_0 boiler 2400 1800 1800 2500000000 4800000000 2048 1 37
+> lamp_0.setBrightness(12)
+> lamp_0.setOn(true)
+> lamp_1.setBrightness(12)
+> lamp_1.setOn(true)
+> lamp_0.setColour(16755200)
+> lamp_0.setColour(65535)
+2 lamp_0 lamp_1 0 1 12 65535 65535 1 1 chandelier 4
+3 furnace_0 crusher_0 centrifuge_0 1 0
+> furnace_0.start(16)
+1 1 1 15 0.25 1 16 5000 100000
+1 minecraft:iron_ore 1 minecraft:iron_ingot 1 1600 100 2 1 minecraft:iron_ore 15
+> furnace_0.stop()
+> crusher_0.start(nil)
+0 No input 0 0 0 0
+> centrifuge_0.setSpeed(1500)
+> centrifuge_0.start(2)
+1 1450.5 1500 0.05 0 1 1 0.5 0 48
+computercraft:uranium_ingot 2 computercraft:enriched_uranium 96000 2000 1 computercraft:uranium_ingot 4 5000 100000
+> centrifuge_0.repair()
+> centrifuge_0.stop()
+0 Not crashed
+turbine_trip turbine_0 overspeed
+damaged wind_0 0.25
+reactor_alarm fission_0 temperature
+reactor_scram fission_0 manual
+done furnace_0 12 no_input
+crash centrifuge_0 0 0

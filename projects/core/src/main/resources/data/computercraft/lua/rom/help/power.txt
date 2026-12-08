@@ -1,0 +1,22 @@
+Power cables carry energy and data. Every cable touching another is one grid, and everything touching a grid is on it: generators, storage, machines and lamps. A grid can move as much energy each tick as its weakest cable carries: 2,048 FE for Copper Cable, 131,072 FE for Superconducting Cable.
+
+Each tick a grid pays for its lamps first, then its machines, and charges its storage with what is left. When the generators fall short, storage covers the gap. When even that is not enough, every lamp on the grid goes dark together, and comes back a second after the power does.
+
+A lamp takes power from a cable touching it, or from a cable touching the block it is mounted on. Run the cable on top of the ceiling and the chandelier hanging under it is powered. Light panels pass power to the panels next to them.
+
+Grid Interface: put it next to a computer. Every machine and lamp on its grid becomes one of the computer's peripherals, named like wired modem peripherals ("lamp_0", "boiler_3"). peripheral.find, peripheral.wrap and every language's find() reach them through the cable. peripheral.getType() returns "grid_interface".
+getDevices() - every device, with its name and type
+getSupply(), getDemand(), getTransfer() - FE per tick in the last tick
+getStored(), getStorageCapacity() - the grid's storage
+getLimit() - FE per tick the cables carry
+isPowered() - whether the lamps have power
+getCableCount()
+
+A grid whose interface a running computer uses keeps its chunks loaded (up to 16), so a far wind farm keeps feeding the base.
+
+Turn every lamp on a grid on:
+  for _, lamp in ipairs({ peripheral.find("lamp") }) do
+    lamp.setOn(true)
+  end
+
+The "grid" program lists what is on a grid and how it is doing.

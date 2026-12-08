@@ -1,0 +1,10 @@
+[9] 10
+ababab
+x-y-z
+2 [b c]
+[1 2 3] map[string]interface {} map[a:1 b:true] float64 2.5 <nil> str
+3.141592653589793
+HI table
+rec:7
+18432 true e 32768
+recovered: custom failure

@@ -1,0 +1,40 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <deque>
+namespace std {
+template <class T, class C = deque<T>> class stack {
+public:
+    typedef C container_type;
+    typedef typename C::value_type value_type;
+    typedef typename C::size_type size_type;
+    typedef typename C::reference reference;
+    typedef typename C::const_reference const_reference;
+protected:
+    C c;
+public:
+    stack() : c() {}
+    explicit stack(const C& cont) : c(cont) {}
+    explicit stack(C&& cont) : c(std::move(cont)) {}
+    template <class It> stack(It first, It last) : c(first, last) {}
+    bool empty() const { return c.empty(); }
+    size_t size() const { return c.size(); }
+    reference top() { return c.back(); }
+    const_reference top() const { return c.back(); }
+    void push(const value_type& v) { c.push_back(v); }
+    void push(value_type&& v) { c.push_back(std::move(v)); }
+    template <class... A> decltype(auto) emplace(A&&... a) { return c.emplace_back(std::forward<A>(a)...); }
+    void pop() { c.pop_back(); }
+    void swap(stack& o) noexcept {
+        using std::swap;
+        swap(c, o.c);
+    }
+    friend bool operator==(const stack& a, const stack& b) { return a.c == b.c; }
+    friend bool operator!=(const stack& a, const stack& b) { return !(a.c == b.c); }
+    friend bool operator<(const stack& a, const stack& b) { return a.c < b.c; }
+    friend bool operator>(const stack& a, const stack& b) { return b.c < a.c; }
+    friend bool operator<=(const stack& a, const stack& b) { return !(b.c < a.c); }
+    friend bool operator>=(const stack& a, const stack& b) { return !(a.c < b.c); }
+};
+template <class T, class C> void swap(stack<T, C>& a, stack<T, C>& b) noexcept { a.swap(b); }
+}

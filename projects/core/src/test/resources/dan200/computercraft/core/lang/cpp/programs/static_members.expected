@@ -1,0 +1,5 @@
+widget limit=3
+alive=3 total=3 c=3
+alive=3 total=4 d=4
+alive=2
+100 101 102

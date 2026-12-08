@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(2,16): error CS0535: 'Square' does not implement interface member 'IShape.Area()'

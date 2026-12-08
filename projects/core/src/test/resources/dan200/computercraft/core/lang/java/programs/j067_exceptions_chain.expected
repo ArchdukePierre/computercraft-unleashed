@@ -1,0 +1,16 @@
+12
+bad number 7 java.lang.NumberFormatException For input string: "1x"
+finally ran: try catch return finally
+try catch return
+open a
+open bad
+body
+close bad
+close a
+body failed suppressed=1 close failed bad
+multi ClassCastException
+Index 2 out of bounds for length 2
+Index 0 out of bounds for length 0
+no such element
+java.lang.IllegalArgumentException: outer | java.lang.ArithmeticException: inner | null
+--- stderr ---

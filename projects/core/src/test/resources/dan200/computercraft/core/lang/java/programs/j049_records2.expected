@@ -1,0 +1,15 @@
+Point[x=3, y=4] 3 5.0 Point[x=2, y=2] Point[x=0, y=0]
+true false true
+Point[x=4, y=5]
+negative: -1,2
+[Range[lo=5, hi=7], Range[lo=1, hi=4], Range[lo=0, hi=10]]
+Named[name=count, value=42] Named[name=list, value=[a]] 84
+Line[from=Point[x=0, y=0], to=Point[x=3, y=4]] 5.0
+$123.45 $0.07
+2
+{Point[x=1, y=5]=a, Point[x=2, y=0]=c, Point[x=2, y=1]=b}
+[x, y] 1.5 true
+from 0,0 to Point[x=3, y=4]
+Local[s=loc, n=1]
+33 3007 5
+--- stderr ---

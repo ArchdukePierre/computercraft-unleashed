@@ -1,0 +1,1 @@
+3:23: cannot assign to a variable captured by copy in a non-mutable lambda

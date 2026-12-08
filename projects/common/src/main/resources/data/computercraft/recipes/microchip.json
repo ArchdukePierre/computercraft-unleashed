@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "G": {
+      "item": "minecraft:gold_nugget"
+    },
+    "W": {
+      "item": "computercraft:silicon_wafer"
+    },
+    "C": {
+      "item": "computercraft:copper_wire"
+    }
+  },
+  "pattern": [
+    " R ",
+    "GWG",
+    " C "
+  ],
+  "result": {
+    "count": 2,
+    "item": "computercraft:microchip"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "minecraft:copper_block"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "RCR",
+    "BKB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:capacitor_bank"
+  },
+  "show_notification": true
+}

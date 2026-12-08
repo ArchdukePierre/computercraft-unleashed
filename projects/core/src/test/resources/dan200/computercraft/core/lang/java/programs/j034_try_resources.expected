@@ -1,0 +1,16 @@
+open A
+open B
+use A
+use B
+close B
+close A
+open C
+use C
+close C
+caught failed using C
+finally
+body failed suppressed=1 close failed
+open D
+use D
+close D
+--- stderr ---

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "computercraft:block/auto_sorter"
+    },
+    "active=true": {
+      "model": "computercraft:block/auto_sorter_active"
+    }
+  }
+}

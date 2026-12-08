@@ -1,0 +1,22 @@
+[Num(3.0), Op('+'), Num(4.0), Op('*'), LParen, Num(2.0), Op('-'), Num(1.5), RParen, Op('/'), Num(2.0)]
+4
+-20
+[Low, Mid, High] 5
+[  high]
+[   low]
+[   mid]
+16
+big circle
+circle r=2.5
+square 2
+rect w=3
+Some(None) None
+Ok(7) Some(7) 7
+[3, 5]
+Some((3, 'c'))
+Some(0)
+-1
+Ok(2)
+Some(6)
+Some(6) None
+9

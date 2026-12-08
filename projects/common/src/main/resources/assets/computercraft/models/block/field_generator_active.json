@@ -1,0 +1,279 @@
+{
+    "parent": "block/block",
+    "computercraft:emissive_texture": "orb",
+    "textures": {
+        "particle": "computercraft:block/field_generator_side",
+        "side": "computercraft:block/field_generator_side",
+        "top": "computercraft:block/field_generator_top",
+        "bottom": "computercraft:block/field_generator_bottom",
+        "orb": "computercraft:block/field_generator_orb_active"
+    },
+    "elements": [
+        {
+            "name": "base",
+            "from": [1, 0, 1],
+            "to": [15, 3, 15],
+            "faces": {
+                "down": {"uv": [1, 1, 15, 15], "texture": "#bottom", "cullface": "down"},
+                "up": {"uv": [1, 1, 15, 15], "texture": "#bottom"},
+                "north": {"uv": [1, 13, 15, 16], "texture": "#side"},
+                "south": {"uv": [1, 13, 15, 16], "texture": "#side"},
+                "west": {"uv": [1, 13, 15, 16], "texture": "#side"},
+                "east": {"uv": [1, 13, 15, 16], "texture": "#side"}
+            }
+        },
+        {
+            "name": "neck",
+            "from": [5, 3, 5],
+            "to": [11, 5, 11],
+            "faces": {
+                "north": {"uv": [5, 11, 11, 13], "texture": "#side"},
+                "south": {"uv": [5, 11, 11, 13], "texture": "#side"},
+                "west": {"uv": [5, 11, 11, 13], "texture": "#side"},
+                "east": {"uv": [5, 11, 11, 13], "texture": "#side"}
+            }
+        },
+        {
+            "name": "dish",
+            "from": [2, 5, 3],
+            "to": [14, 5.5, 13],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#side"},
+                "up": {"uv": [2, 3, 14, 13], "texture": "#top"},
+                "north": {"uv": [0, 0, 1, 1], "texture": "#side"},
+                "south": {"uv": [2, 0, 3, 1], "texture": "#side"},
+                "west": {"uv": [0, 0, 1, 1], "texture": "#side"},
+                "east": {"uv": [2, 0, 3, 1], "texture": "#side"}
+            }
+        },
+        {
+            "name": "dish",
+            "from": [3, 5, 2],
+            "to": [13, 5.5, 14],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#side"},
+                "up": {"uv": [3, 2, 13, 14], "texture": "#top"},
+                "north": {"uv": [0, 0, 1, 1], "texture": "#side"},
+                "south": {"uv": [2, 0, 3, 1], "texture": "#side"},
+                "west": {"uv": [0, 0, 1, 1], "texture": "#side"},
+                "east": {"uv": [2, 0, 3, 1], "texture": "#side"}
+            }
+        },
+        {
+            "name": "orb_core",
+            "from": [5, 8, 5],
+            "to": [11, 14, 11],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "orb_y",
+            "from": [6, 7, 6],
+            "to": [10, 15, 10],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [4, 4, 8, 8], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "orb_x",
+            "from": [4, 9, 6],
+            "to": [12, 13, 10],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "orb_z",
+            "from": [6, 9, 4],
+            "to": [10, 13, 12],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [5, 10, 2],
+            "to": [11, 11, 3],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [5, 10, 13],
+            "to": [11, 11, 14],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [2, 10, 5],
+            "to": [3, 11, 11],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [13, 10, 5],
+            "to": [14, 11, 11],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [3, 10, 3],
+            "to": [5, 11, 4],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [3, 10, 4],
+            "to": [4, 11, 5],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [11, 10, 3],
+            "to": [13, 11, 4],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [12, 10, 4],
+            "to": [13, 11, 5],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [3, 10, 12],
+            "to": [5, 11, 13],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [3, 10, 11],
+            "to": [4, 11, 12],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [11, 10, 12],
+            "to": [13, 11, 13],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "field_ring",
+            "from": [12, 10, 11],
+            "to": [13, 11, 12],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#orb", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0.5, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

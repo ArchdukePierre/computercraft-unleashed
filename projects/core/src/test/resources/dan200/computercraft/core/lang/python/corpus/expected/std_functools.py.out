@@ -1,0 +1,12 @@
+354224848179261915075 CacheInfo(hits=98, misses=101, maxsize=None, currsize=101) fib
+[0, 1, 4, 0, 1, 4] CacheInfo(hits=3, misses=3, maxsize=128, currsize=3)
+CacheInfo(hits=0, misses=0, maxsize=128, currsize=0)
+10 <class 'int'> () {'base': 2}
+27 True
+120 10
+reduce() of empty iterable with no initial value
+4 g g doc g
+True True False True
+[3, 2, 1]
+42 42 1
+int list obj int

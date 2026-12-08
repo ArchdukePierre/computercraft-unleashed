@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "lit=false": {"model": "computercraft:block/ceiling_lamp"},
+        "lit=true": {"model": "computercraft:block/ceiling_lamp_lit"}
+    }
+}

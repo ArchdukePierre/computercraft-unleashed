@@ -1,0 +1,3 @@
+COMPILE ERROR
+Program.cs(35,54): error CS0178: Invalid rank specifier: expected ',' or ']'
+Program.cs(35,80): error CS0178: Invalid rank specifier: expected ',' or ']'

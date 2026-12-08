@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "on=false": {"model": "computercraft:block/quantum_relay"},
+        "on=true": {"model": "computercraft:block/quantum_relay_on"}
+    }
+}

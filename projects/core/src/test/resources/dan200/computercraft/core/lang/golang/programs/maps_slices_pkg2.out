@@ -1,0 +1,11 @@
+[{Bob 25} {Al 25} {Ann 30} {Cy 30}]
+[{Ann 30} {Cy 30} {Al 25} {Bob 25}]
+2 true
+{Ann 30}
+true
+[1 2 3 4]
+1 true
+map[b:2]
+map[x:7 y:8]
+-1 false 5 z
+1 [2 5 8]

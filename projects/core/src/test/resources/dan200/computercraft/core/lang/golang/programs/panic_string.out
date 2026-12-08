@@ -1,0 +1,7 @@
+start
+panic: bad value 42
+
+goroutine 1 [running]:
+main.main()
+	/test.go:7 +0x1d
+exit status 2

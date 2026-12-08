@@ -1,0 +1,1199 @@
+{
+    "parent": "block/block",
+    "render_type": "minecraft:cutout",
+    "computercraft:emissive_texture": "flame",
+    "textures": {
+        "particle": "computercraft:block/light_bulb_parts",
+        "parts": "computercraft:block/light_bulb_parts",
+        "chain": "computercraft:block/chandelier_chain",
+        "flame": "computercraft:block/chandelier_flame_lit"
+    },
+    "elements": [
+        {
+            "name": "rose",
+            "from": [5.5, 15, 7],
+            "to": [10.5, 16, 9],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [3, 1, 4, 2], "texture": "#parts", "cullface": "up"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "rose",
+            "from": [7, 15, 5.5],
+            "to": [9, 16, 10.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [3, 1, 4, 2], "texture": "#parts", "cullface": "up"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "chain",
+            "from": [6.5, 11, 8],
+            "to": [9.5, 15, 8],
+            "rotation": {"origin": [8, 13, 8], "axis": "y", "angle": 45},
+            "faces": {"north": {"uv": [0, 0, 3, 4], "texture": "#chain"}, "south": {"uv": [0, 0, 3, 4], "texture": "#chain"}}
+        },
+        {
+            "name": "chain",
+            "from": [8, 11, 6.5],
+            "to": [8, 15, 9.5],
+            "rotation": {"origin": [8, 13, 8], "axis": "y", "angle": 45},
+            "faces": {"west": {"uv": [3, 0, 6, 4], "texture": "#chain"}, "east": {"uv": [3, 0, 6, 4], "texture": "#chain"}}
+        },
+        {
+            "name": "loop",
+            "from": [7.25, 10.5, 7.25],
+            "to": [8.75, 11, 8.75],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "stem",
+            "from": [7.5, 8.5, 7.5],
+            "to": [8.5, 10.5, 8.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "urn",
+            "from": [6.5, 9, 7.5],
+            "to": [9.5, 10, 8.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "urn",
+            "from": [7.5, 9, 6.5],
+            "to": [8.5, 10, 9.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "body",
+            "from": [6, 6.5, 7],
+            "to": [10, 8.5, 9],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "body",
+            "from": [7, 6.5, 6],
+            "to": [9, 8.5, 10],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "finial",
+            "from": [7, 5.5, 7.5],
+            "to": [9, 6.5, 8.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "finial",
+            "from": [7.5, 5.5, 7],
+            "to": [8.5, 6.5, 9],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "finial_tip",
+            "from": [7.5, 4.5, 7.5],
+            "to": [8.5, 5.5, 8.5],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "crystal",
+            "from": [7.6, 2, 7.6],
+            "to": [8.4, 4.5, 8.4],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring",
+            "from": [5, 7, 3.5],
+            "to": [11, 7.5, 4],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring",
+            "from": [5, 7, 12],
+            "to": [11, 7.5, 12.5],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring",
+            "from": [3.5, 7, 5],
+            "to": [4, 7.5, 11],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring",
+            "from": [12, 7, 5],
+            "to": [12.5, 7.5, 11],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring_corner",
+            "from": [4, 7, 4],
+            "to": [5, 7.5, 5],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring_corner",
+            "from": [4, 7, 11],
+            "to": [5, 7.5, 12],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring_corner",
+            "from": [11, 7, 4],
+            "to": [12, 7.5, 5],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "ring_corner",
+            "from": [11, 7, 11],
+            "to": [12, 7.5, 12],
+            "faces": {
+                "down": {"uv": [2, 1, 3, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [3, 1, 4, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [8, 7, 7.75],
+            "to": [14, 7.5, 8.25],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [10.6, 6.85, 7.6],
+            "to": [11.4, 7.65, 8.4],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [13, 7.5, 7],
+            "to": [15, 8, 9],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [13.5, 8, 7.5],
+            "to": [14.5, 10, 8.5],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [13.5, 10, 7.5],
+            "to": [14.5, 11.5, 8.5],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [13.75, 11.5, 7.75],
+            "to": [14.25, 12, 8.25],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [14.45, 6.5, 7.85],
+            "to": [14.75, 7.75, 8.15],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [14.2, 5, 7.6],
+            "to": [15, 6.5, 8.4],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [7.75, 7, 8],
+            "to": [8.25, 7.5, 14],
+            "rotation": {"origin": [8, 7.25, 8], "axis": "y", "angle": 22.5},
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [8.7481, 6.85, 10.3716],
+            "to": [9.5481, 7.65, 11.1716],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [9.2961, 7.5, 12.5433],
+            "to": [11.2961, 8, 14.5433],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [9.7961, 8, 13.0433],
+            "to": [10.7961, 10, 14.0433],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [9.7961, 10, 13.0433],
+            "to": [10.7961, 11.5, 14.0433],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [10.0461, 11.5, 13.2933],
+            "to": [10.5461, 12, 13.7933],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [10.3757, 6.5, 13.9476],
+            "to": [10.6757, 7.75, 14.2476],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [10.1257, 5, 13.6976],
+            "to": [10.9257, 6.5, 14.4976],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [7.75, 7, 8],
+            "to": [8.25, 7.5, 14],
+            "rotation": {"origin": [8, 7.25, 8], "axis": "y", "angle": -22.5},
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [6.4519, 6.85, 10.3716],
+            "to": [7.2519, 7.65, 11.1716],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [4.7039, 7.5, 12.5433],
+            "to": [6.7039, 8, 14.5433],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [5.2039, 8, 13.0433],
+            "to": [6.2039, 10, 14.0433],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [5.2039, 10, 13.0433],
+            "to": [6.2039, 11.5, 14.0433],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [5.4539, 11.5, 13.2933],
+            "to": [5.9539, 12, 13.7933],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [5.3243, 6.5, 13.9476],
+            "to": [5.6243, 7.75, 14.2476],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [5.0743, 5, 13.6976],
+            "to": [5.8743, 6.5, 14.4976],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [2, 7, 7.75],
+            "to": [8, 7.5, 8.25],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [4.6, 6.85, 7.6],
+            "to": [5.4, 7.65, 8.4],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [1, 7.5, 7],
+            "to": [3, 8, 9],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [1.5, 8, 7.5],
+            "to": [2.5, 10, 8.5],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [1.5, 10, 7.5],
+            "to": [2.5, 11.5, 8.5],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [1.75, 11.5, 7.75],
+            "to": [2.25, 12, 8.25],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [1.25, 6.5, 7.85],
+            "to": [1.55, 7.75, 8.15],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [1, 5, 7.6],
+            "to": [1.8, 6.5, 8.4],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [7.75, 7, 2],
+            "to": [8.25, 7.5, 8],
+            "rotation": {"origin": [8, 7.25, 8], "axis": "y", "angle": 22.5},
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [6.4519, 6.85, 4.8284],
+            "to": [7.2519, 7.65, 5.6284],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [4.7039, 7.5, 1.4567],
+            "to": [6.7039, 8, 3.4567],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [5.2039, 8, 1.9567],
+            "to": [6.2039, 10, 2.9567],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [5.2039, 10, 1.9567],
+            "to": [6.2039, 11.5, 2.9567],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [5.4539, 11.5, 2.2067],
+            "to": [5.9539, 12, 2.7067],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [5.3243, 6.5, 1.7524],
+            "to": [5.6243, 7.75, 2.0524],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [5.0743, 5, 1.5024],
+            "to": [5.8743, 6.5, 2.3024],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "arm",
+            "from": [7.75, 7, 2],
+            "to": [8.25, 7.5, 8],
+            "rotation": {"origin": [8, 7.25, 8], "axis": "y", "angle": -22.5},
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "bead",
+            "from": [8.7481, 6.85, 4.8284],
+            "to": [9.5481, 7.65, 5.6284],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "cup",
+            "from": [9.2961, 7.5, 1.4567],
+            "to": [11.2961, 8, 3.4567],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "candle",
+            "from": [9.7961, 8, 1.9567],
+            "to": [10.7961, 10, 2.9567],
+            "faces": {
+                "north": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "south": {"uv": [1, 3, 2, 4], "texture": "#parts"},
+                "west": {"uv": [0, 3, 1, 4], "texture": "#parts"},
+                "east": {"uv": [2, 3, 3, 4], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "flame",
+            "from": [9.7961, 10, 1.9567],
+            "to": [10.7961, 11.5, 2.9567],
+            "faces": {
+                "up": {
+                    "uv": [1, 0, 2, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [0, 0, 1, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [1, 0, 2, 1.5],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "flame_tip",
+            "from": [10.0461, 11.5, 2.2067],
+            "to": [10.5461, 12, 2.7067],
+            "faces": {
+                "up": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "north": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "south": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "west": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                },
+                "east": {
+                    "uv": [2, 0, 3, 1],
+                    "texture": "#flame",
+                    "tintindex": 0,
+                    "forge_data": {"block_light": 15, "sky_light": 15}
+                }
+            }
+        },
+        {
+            "name": "drop_wire",
+            "from": [10.3757, 6.5, 1.7524],
+            "to": [10.6757, 7.75, 2.0524],
+            "faces": {
+                "down": {"uv": [1, 1, 2, 2], "texture": "#parts"},
+                "up": {"uv": [5, 1, 6, 2], "texture": "#parts"},
+                "north": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "south": {"uv": [3, 1, 4, 2], "texture": "#parts"},
+                "west": {"uv": [4, 1, 5, 2], "texture": "#parts"},
+                "east": {"uv": [2, 1, 3, 2], "texture": "#parts"}
+            }
+        },
+        {
+            "name": "drop",
+            "from": [10.1257, 5, 1.5024],
+            "to": [10.9257, 6.5, 2.3024],
+            "faces": {
+                "down": {"uv": [4, 4, 5, 5], "texture": "#parts"},
+                "up": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "north": {"uv": [0, 4, 1, 5], "texture": "#parts"},
+                "south": {"uv": [2, 4, 3, 5], "texture": "#parts"},
+                "west": {"uv": [1, 4, 2, 5], "texture": "#parts"},
+                "east": {"uv": [3, 4, 4, 5], "texture": "#parts"}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, -0.6, 0], "scale": [0.62, 0.62, 0.62]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

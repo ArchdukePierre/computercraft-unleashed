@@ -1,0 +1,6 @@
+COMPILE ERROR
+Main.java:3: error: cannot infer type for local variable x
+        var x = null;
+            ^
+  (variable initializer is 'null')
+1 error

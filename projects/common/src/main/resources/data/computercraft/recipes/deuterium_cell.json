@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "W": {
+      "item": "minecraft:water_bucket"
+    }
+  },
+  "pattern": [
+    "NGN",
+    "GWG",
+    "NGN"
+  ],
+  "result": {
+    "count": 4,
+    "item": "computercraft:deuterium_cell"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "computercraft:computer_advanced"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "SMS",
+    "DCD",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:particle_collider"
+  },
+  "show_notification": true
+}

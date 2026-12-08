@@ -1,0 +1,1 @@
+3:9: assigning to 'int' from incompatible type 'const char[5]'

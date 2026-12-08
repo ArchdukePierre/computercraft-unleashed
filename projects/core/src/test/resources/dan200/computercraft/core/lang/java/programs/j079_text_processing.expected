@@ -1,0 +1,8 @@
+4   Indented line|4
+{a=2, e=7, i=4, o=4, u=2}
+indented brown jumps quick last
+[{name=ann, age=30, city=oslo}, {name=bob, age=25, city=rome}]
+true 21
+a,b:c 3 [2024, 01, 15]
+PNG a-b 3 _camel_case_string
+--- stderr ---

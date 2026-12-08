@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/core_scopes.py", line 61, in <module>
+    class Scoped:
+  File "/core_scopes.py", line 64, in Scoped
+    items = [a * i for i in range(3)]
+  File "/core_scopes.py", line 64, in <listcomp>
+    items = [a * i for i in range(3)]
+NameError: name 'a' is not defined

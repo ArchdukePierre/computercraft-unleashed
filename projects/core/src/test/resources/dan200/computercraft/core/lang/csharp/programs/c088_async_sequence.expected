@@ -1,0 +1,9 @@
+1,4,9,16,25
+cleanup
+ok
+cleanup
+failed: too slow
+113
+3 9
+True
+--- stderr ---

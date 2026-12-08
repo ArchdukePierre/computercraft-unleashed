@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "computercraft:block/auto_sorter_side_active",
+    "top": "computercraft:block/auto_sorter_top",
+    "bottom": "computercraft:block/auto_sorter_bottom"
+  }
+}

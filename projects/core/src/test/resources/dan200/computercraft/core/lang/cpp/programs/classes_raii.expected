@@ -1,0 +1,17 @@
+ctor 1
+ctor 2
+inner 2
+dtor 2
+ctor 3
+copy 103
+byValue 103
+dtor 103
+byRef 3
+circle 3.0
+shape 4.0
+~Circle
+~Shape
+~Shape
+a.id = 42
+dtor 3
+dtor 42

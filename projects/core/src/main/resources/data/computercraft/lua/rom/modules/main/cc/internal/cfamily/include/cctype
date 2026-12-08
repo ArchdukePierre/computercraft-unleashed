@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ctype.h>
+namespace std {
+using ::isalnum;
+using ::isalpha;
+using ::isascii;
+using ::isblank;
+using ::iscntrl;
+using ::isdigit;
+using ::isgraph;
+using ::islower;
+using ::isprint;
+using ::ispunct;
+using ::isspace;
+using ::isupper;
+using ::isxdigit;
+using ::toascii;
+using ::tolower;
+using ::toupper;
+}

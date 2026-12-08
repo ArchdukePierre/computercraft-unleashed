@@ -1,0 +1,24 @@
+Computers run programs written in other languages as well as Lua: Python, Ruby, Rust, Go, Java, C#, C and C++.
+
+Type the file's name to run it, the same way you run a Lua program:
+  hello.py
+  main.rs one two
+
+Or use the language's own program:
+  python hello.py
+  ruby hello.rb
+  rust main.rs
+  golang main.go
+  java Main.java
+  csharp Program.cs
+  c hello.c
+  cpp hello.cpp
+Go's program is called golang because turtles already have a go program.
+
+The program is checked first. Mistakes are shown with the line and a marker under the place, and the program runs once they are fixed. Errors while it runs also name the line.
+
+A program can run for as long as it needs. About once a second it pauses for a moment so the computer is not stopped for running too long, and any events that came meanwhile are kept for it. Press Ctrl+T to stop it.
+
+Quill, the code editor, colours these languages and shows mistakes as you type. Press F5 to run the file.
+
+Each language reaches the computer (the terminal, turtles, redstone, peripherals, rednet) in its own way. The help page of each language shows how, and lists what works and what does not: help python, help ruby, help rust, help golang, help java, help csharp, help c, help cpp.

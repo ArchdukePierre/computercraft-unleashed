@@ -1,0 +1,10 @@
+#1 arrives  1 waits  0 leaves   5
+#2 arrives  3 waits  2 leaves   9
+#3 arrives  4 waits  5 leaves  12
+#4 arrives  7 waits  5 leaves  17
+#5 arrives  9 waits  8 leaves  21
+#6 arrives 11 waits 10 leaves  25
+#7 arrives 12 waits 13 leaves  28
+#8 arrives 15 waits 13 leaves  30
+average wait 7.000
+--- stderr ---

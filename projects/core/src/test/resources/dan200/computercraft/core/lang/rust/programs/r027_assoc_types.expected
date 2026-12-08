@@ -1,0 +1,10 @@
+2 items, first Some("x")
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+Some(1597)
+[4, 3, 2, 1]
+18
+dog+dog
+[6, 8, 10, 12]
+a => ["apple", "avocado"]
+b => ["banana", "blueberry"]
+c => ["cherry"]

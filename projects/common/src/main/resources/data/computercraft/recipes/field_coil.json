@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "W": {
+      "item": "computercraft:superconductor_cable"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "WWW",
+    "WRW",
+    "WWW"
+  ],
+  "result": {
+    "count": 4,
+    "item": "computercraft:field_coil"
+  },
+  "show_notification": true
+}

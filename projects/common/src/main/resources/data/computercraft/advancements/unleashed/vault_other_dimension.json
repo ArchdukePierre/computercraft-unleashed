@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/vault",
+  "display": {
+    "icon": {
+      "item": "computercraft:vault_link"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.vault_other_dimension.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.vault_other_dimension.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "vault_other_dimension": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "vault_other_dimension"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

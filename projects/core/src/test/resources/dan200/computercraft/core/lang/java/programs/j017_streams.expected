@@ -1,0 +1,36 @@
+[2, 8, 4, 6]
+[1, 4, 9, 16, 25, 36, 49, 64, 81]
+45
+45
+9
+9
+[0, 1, 2, 3, 4]
+30
+2.0
+[a, bb, ccc]
+Ann/Bob/Cid/Dee
+{Rome=1, London=1, Paris=2}
+{34=[Person[name=Ann, age=34, city=Paris]], 41=[Person[name=Cid, age=41, city=Paris]], 25=[Person[name=Bob, age=25, city=London], Person[name=Dee, age=25, city=Rome]]}
+{false=[Person[name=Bob, age=25, city=London], Person[name=Dee, age=25, city=Rome]], true=[Person[name=Ann, age=34, city=Paris], Person[name=Cid, age=41, city=Paris]]}
+31.25
+[Bob, Dee, Ann, Cid]
+true true
+{Ann=34, Bob=25, Dee=25, Cid=41}
+Cid
+[1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
+[x, y, z]
+[c, b, a]
+[10, 20, 30, 40, 50, 60]
+peek one
+3
+peek two
+3
+peek three
+5
+[5, 6, 7]
+125
+31.25
+4.0
+2.3333333333333335
+0,3,6,9
+--- stderr ---

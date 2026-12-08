@@ -1,0 +1,8 @@
+sum=17 max=12
+name=[Ada Lovelace] d=3.75 word=hello b=true
+8 10 12 
+true stop true
+line: 'first line here' words=3
+line: '' words=0
+line: '  last   line' words=2
+--- stderr ---

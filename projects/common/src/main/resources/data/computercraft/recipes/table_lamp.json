@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "W": {
+      "item": "minecraft:white_wool"
+    },
+    "B": {
+      "item": "computercraft:light_bulb"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    " W ",
+    "WBW",
+    " G "
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:table_lamp"
+  },
+  "show_notification": true
+}

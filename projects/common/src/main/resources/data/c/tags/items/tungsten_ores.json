@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:tungsten_ore",
+    "computercraft:deepslate_tungsten_ore"
+  ]
+}

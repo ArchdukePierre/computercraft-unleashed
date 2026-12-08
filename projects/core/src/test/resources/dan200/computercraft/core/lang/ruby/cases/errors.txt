@@ -1,0 +1,455 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Exceptions, error output, pattern matching, enumerators.
+
+#=== begin rescue else ensure
+def risky(x)
+  begin
+    raise ArgumentError, "bad" if x == 1
+    raise TypeError if x == 2
+    puts "ok #{x}"
+  rescue ArgumentError => e
+    puts "arg: #{e.message}"
+  rescue TypeError, NameError => e
+    puts "type: #{e.class} #{e.message}"
+  else
+    puts "no error"
+  ensure
+    puts "ensure #{x}"
+  end
+end
+risky(0)
+risky(1)
+risky(2)
+#---
+ok 0
+no error
+ensure 0
+arg: bad
+ensure 1
+type: TypeError TypeError
+ensure 2
+
+#=== rescue values and retry
+v = Integer("x") rescue "fallback"
+p v
+attempts = 0
+begin
+  attempts += 1
+  raise "fail" if attempts < 3
+  puts "succeeded after #{attempts}"
+rescue
+  retry
+end
+x = begin
+  1 / 0
+rescue ZeroDivisionError => e
+  e.message
+end
+p x
+def m
+  yield
+rescue => e
+  "method rescue: #{e.message}"
+else
+  "fine"
+ensure
+  puts "method ensure"
+end
+p m { raise "boom" }
+p m { 1 }
+r = [1, 2].map do |i|
+  raise "odd" if i.odd?
+  i
+rescue => e
+  e.message
+end
+p r
+#---
+"fallback"
+succeeded after 3
+"divided by 0"
+method ensure
+"method rescue: boom"
+method ensure
+"fine"
+["odd", 2]
+
+#=== raise forms and custom exceptions
+class AppError < StandardError
+  def initialize(msg = "app failed")
+    super
+  end
+end
+class DetailedError < AppError
+  attr_reader :code
+  def initialize(code)
+    @code = code
+    super("code #{code}")
+  end
+end
+begin
+  raise AppError
+rescue AppError => e
+  p e, e.message, e.class.superclass
+end
+begin
+  raise DetailedError.new(42)
+rescue AppError => e
+  p e.message, e.code, e.is_a?(StandardError)
+end
+begin
+  raise "plain"
+rescue => e
+  p e.class, e.inspect
+end
+begin
+  raise RuntimeError.new("made")
+rescue RuntimeError => e
+  p e.message
+end
+e = KeyError.new("k")
+p e, e.full_message.class
+begin
+  begin
+    raise "inner"
+  rescue => e
+    raise ArgumentError, "outer"
+  end
+rescue => e
+  p e.message, e.cause.message
+end
+begin
+  begin
+    raise "again"
+  rescue
+    raise
+  end
+rescue => e
+  p e.message
+end
+p StandardError.new.message, RuntimeError.new.inspect
+p ZeroDivisionError.ancestors.take(3)
+p [ArgumentError, TypeError, NameError, NoMethodError, KeyError, StopIteration, FrozenError].map(&:superclass)
+#---
+#<AppError: app failed>
+"app failed"
+StandardError
+"code 42"
+42
+true
+RuntimeError
+"#<RuntimeError: plain>"
+"made"
+#<KeyError: k>
+String
+"outer"
+"inner"
+"again"
+"StandardError"
+"RuntimeError"
+[ZeroDivisionError, StandardError, Exception]
+[StandardError, StandardError, StandardError, NameError, IndexError, IndexError, RuntimeError]
+
+#=== ensure runs on return and break
+def f
+  [1, 2, 3].each do |x|
+    begin
+      return x if x == 2
+    ensure
+      puts "ensure #{x}"
+    end
+  end
+end
+p f
+def g
+  begin
+    return "from body"
+  ensure
+    puts "cleanup"
+  end
+end
+p g
+i = 0
+while i < 5
+  begin
+    i += 1
+    next if i == 2
+    break if i == 4
+    puts "loop #{i}"
+  ensure
+    puts "e#{i}"
+  end
+end
+#---
+ensure 1
+ensure 2
+2
+cleanup
+"from body"
+loop 1
+e1
+e2
+loop 3
+e3
+e4
+
+#=== catch and throw
+r = catch(:done) do
+  10.times do |i|
+    throw :done, i if i == 3
+  end
+  :never
+end
+p r
+p catch { |tag| throw tag }
+begin
+  throw :nope
+rescue UncaughtThrowError => e
+  p e.message
+end
+#---
+3
+nil
+"uncaught throw :nope"
+
+#=== common error messages
+def try
+  yield
+rescue => e
+  puts "#{e.class}: #{e.message}"
+end
+try { 1 / 0 }
+try { Integer("12a") }
+try { Float("x") }
+try { [1].fetch(5) }
+try { { a: 1 }.fetch(:b) }
+try { nil + 1 }
+try { 1 + nil }
+try { 1 + "a" }
+try { "a" + 1 }
+try { :sym.unknown }
+try { [1, 2].first(-1) }
+try { raise IndexError }
+try { "abc".freeze << "d" }
+try { Object.new.foo }
+try { BasicObject.new.inspect }
+try { 5.upto }
+try { [3, "a"].sort }
+try { loop { raise StopIteration }; puts "loop ended" }
+try { raise IOError, "closed" }
+#---
+ZeroDivisionError: divided by 0
+ArgumentError: invalid value for Integer(): "12a"
+ArgumentError: invalid value for Float(): "x"
+IndexError: index 5 outside of array bounds: -1...1
+KeyError: key not found: :b
+NoMethodError: undefined method '+' for nil
+TypeError: nil can't be coerced into Integer
+TypeError: String can't be coerced into Integer
+TypeError: no implicit conversion of Integer into String
+NoMethodError: undefined method 'unknown' for an instance of Symbol
+ArgumentError: negative array size
+IndexError: IndexError
+FrozenError: can't modify frozen String: "abc"
+NoMethodError: undefined method 'foo' for an instance of Object
+NoMethodError: undefined method 'inspect' for an instance of BasicObject
+ArgumentError: wrong number of arguments (given 0, expected 1)
+ArgumentError: comparison of Integer with String failed
+loop ended
+IOError: closed
+
+#=== uncaught exception output
+def divide(a, b)
+  a / b
+end
+puts "before"
+divide(1, 0)
+puts "never"
+#---
+before
+/test.rb:2:in 'Object#divide': divided by 0 (ZeroDivisionError)
+	from /test.rb:5:in '<main>'
+
+#=== uncaught custom error with backtrace through blocks
+class Thing
+  def run
+    [1].each { |x| fail_now(x) }
+  end
+
+  def fail_now(x)
+    raise ArgumentError, "bad #{x}"
+  end
+end
+Thing.new.run
+#---
+/test.rb:7:in 'Thing#fail_now': bad 1 (ArgumentError)
+	from /test.rb:3:in 'block in Thing#run'
+	from /test.rb:3:in 'Thing#run'
+	from /test.rb:10:in '<main>'
+
+#=== exit and at_exit
+at_exit { puts "bye" }
+at_exit { puts "last registered runs first" }
+puts "main"
+exit
+puts "not reached"
+#---
+main
+last registered runs first
+bye
+
+#=== abort and rescue SystemExit
+begin
+  exit(2)
+rescue SystemExit => e
+  p e.status, e.success?
+end
+begin
+  exit
+rescue => e
+  p "plain rescue does not catch exit"
+end
+puts "unreachable"
+#---
+2
+false
+
+#=== pattern matching
+def describe(v)
+  case v
+  in Integer => n if n > 100 then "big #{n}"
+  in Integer | Float => n then "number #{n}"
+  in String => s unless s.empty? then "string #{s}"
+  in "" then "empty string"
+  in [] then "empty array"
+  in [x] then "one #{x}"
+  in [Integer => a, *rest] then "starts with #{a}, rest #{rest}"
+  in { name: String => name, age: Integer => age } then "#{name} is #{age}"
+  in { type: :circle, radius: } then "circle #{radius}"
+  in [*, :needle, *post] then "found needle before #{post}"
+  in nil then "nil"
+  else "other"
+  end
+end
+puts describe(500), describe(5), describe(2.5), describe("hi"), describe("")
+puts describe([]), describe([:a]), describe([1, 2, 3]), describe({ name: "Al", age: 3 })
+puts describe({ type: :circle, radius: 2 }), describe([:x, :needle, :y]), describe(nil), describe(:sym)
+config = { db: { user: "admin", port: 5432 } }
+case config
+in { db: { user:, port: } }
+  puts "#{user}:#{port}"
+end
+pin = 5
+case 5
+in ^pin then puts "pinned"
+end
+case [1, [2, 3]]
+in [a, [b, c]]
+  puts a + b + c
+end
+data = { status: "ok", items: [1, 2] }
+if data in { status: "ok", items: [_, *] }
+  puts "matched with in"
+end
+data => { items: }
+p items
+begin
+  5 => String
+rescue NoMatchingPatternError => e
+  puts "no match: #{e.message}"
+end
+case { a: 1, b: 2 }
+in { a: 1, **rest } then p rest
+end
+case { a: 1 }
+in { a: 1, **nil } then puts "exactly a"
+end
+result = case 7
+         in 0..5 then "low"
+         in 6.. then "high"
+         end
+puts result
+#---
+big 500
+number 5
+number 2.5
+string hi
+empty string
+empty array
+one a
+starts with 1, rest [2, 3]
+Al is 3
+circle 2
+found needle before [:y]
+nil
+other
+admin:5432
+pinned
+6
+matched with in
+[1, 2]
+no match: 5
+{b: 2}
+exactly a
+high
+
+#=== enumerators
+e = [1, 2, 3].each
+p e.next, e.next, e.next
+begin
+  e.next
+rescue StopIteration
+  puts "done"
+end
+e.rewind
+p e.next
+fib = Enumerator.new do |y|
+  a, b = 0, 1
+  loop do
+    y << a
+    a, b = b, a + b
+  end
+end
+p fib.take(10)
+p fib.lazy.select(&:even?).first(4)
+p fib.each_with_index.first(2)
+gen = Enumerator.new { |y| y.yield 1; y.yield 2; y << 3 }
+p gen.to_a, gen.map { _1 * 2 }, gen.size
+p [4, 5].each_with_index.to_a
+p %w[a b c].each.with_index(1).map { |s, i| "#{i}:#{s}" }
+p [1, 2, 3].map.with_index { |x, i| x * i }
+p 3.times.map { _1 * 10 }
+p (1..3).each_with_object([]).each { |x, acc| acc << x }
+ext = [10, 20].each
+loop do
+  p ext.next
+end
+p ext.size
+words = %w[x y z].each_with_index
+p words.next
+p "abc".each_char.to_a
+#---
+1
+2
+3
+done
+1
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+[0, 2, 8, 34]
+[[0, 0], [1, 1]]
+[1, 2, 3]
+[2, 4, 6]
+nil
+[[4, 0], [5, 1]]
+["1:a", "2:b", "3:c"]
+[0, 2, 6]
+[0, 10, 20]
+[1, 2, 3]
+10
+20
+2
+["x", 0]
+["a", "b", "c"]

@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/grid",
+  "display": {
+    "icon": {
+      "item": "computercraft:light_bulb"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.lamp.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.lamp.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "lamp": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "lamp"
+      }
+    }
+  }
+}

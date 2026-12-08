@@ -1,0 +1,8 @@
+The Holoprojector is a peripheral that draws a terminal as a floating, see-through screen above the block, facing the way it was placed. When connected, peripheral.getType() returns "holoprojector". It has every method a monitor has, so it works with term.redirect().
+
+Extra methods:
+setSize( width, height ) - from 1x1 up to 82x40 characters
+setScale( scale ) - from 0.25 to 4, default 1
+getScale()
+setOpacity( opacity ) - from 0.1 to 1, default 0.85
+getOpacity()

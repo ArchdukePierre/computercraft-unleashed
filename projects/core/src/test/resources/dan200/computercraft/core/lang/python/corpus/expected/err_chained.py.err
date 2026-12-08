@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/err_chained.py", line 4, in load
+    return data[key]
+KeyError: 'b'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/err_chained.py", line 9, in <module>
+    load("b")
+  File "/err_chained.py", line 6, in load
+    raise ValueError(f"missing {key}")
+ValueError: missing b

@@ -1,0 +1,32 @@
+solar_0 42 15 true 1000
+0.5 [SideOutput { side: "north", on: true }, SideOutput { side: "south", on: false }]
+> cap_0.setOutput(front, true)
+(false, Some("Needs field coils on all four sides"))
+> reactor.setHeating(0.75)
+140.5 10000000
+> qpu.h(0)
+> qpu.cnot(0, 1)
+[0.5, 0.0, 0.0, 0.5]
+[Amplitude { re: 0.5, im: 0.0 }, Amplitude { re: 0.0, im: 0.0 }, Amplitude { re: 0.0, im: 0.0 }, Amplitude { re: 0.5, im: 0.0 }]
+> qpu.run(h 0; cnot 0 1; measure; measure 0)
+CircuitResult { measurements: ["11", "0"], gates: 4 }
+11 173
+Some(LinkPartner { x: 1, y: 64, z: -3, dimension: "minecraft:the_nether" })
+[SlotItem { slot: 1, name: "minecraft:diamond", count: 5 }]
+> link.transferItems()
+> link.send(ping)
+(5, None) true
+(true, None)
+Some(CollisionResult { energy: 30.0, kind: "exotic", product: Some("computercraft:exotic_matter"), consumed: true, particles: [Particle { name: "exotic", px: 1.5, py: -2.0, pz: 0.5, energy: 4.0 }] })
+> field.setMode(repel)
+FieldTargets { items: true, mobs: true, players: false }
+[FieldEntity { name: "Zombie", kind: "minecraft:zombie", x: 1.0, y: 0.0, z: 2.0, distance: 2.25 }]
+> ar.addText(10, 20, Reactor, 16733525)
+> ar.setValue(1, 0.5)
+> ar.move(1, 1, 2)
+1 (480, 270)
+quench reactor unstable
+quantum_message QuantumMessage { side: "link", message: Str("hello") }
+collision Collision { side: "collider" }
+ar_viewer ArViewer { side: "ar", player: "Steve", wearing: true }
+fusion_low_fuel FusionLowFuel { side: "reactor", fuel: 150 }

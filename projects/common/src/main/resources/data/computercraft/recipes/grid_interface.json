@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "W": {
+      "item": "computercraft:copper_wire"
+    },
+    "C": {
+      "item": "computercraft:copper_cable"
+    },
+    "M": {
+      "item": "computercraft:wired_modem"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "BWB",
+    "CMC",
+    "BKB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:grid_interface"
+  },
+  "show_notification": true
+}

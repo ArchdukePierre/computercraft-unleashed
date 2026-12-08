@@ -1,0 +1,18 @@
+hello world 42! 15
+"hello " <nil> "world 42!"
+true -1 true
+["a" "b" "" "c"]
+MIXED pad
+key value=x true
+body true
+file.go false
+3 5 3 4
+[a b c] [x y z]
+&lt;a &amp; b&gt;
+Hello Wide World true
+abc aa b
+[a b,c,d] [a, b, c] 1
+false true true
+bAnAnA true -1
+[0][1][2]é 11
+4 line 8

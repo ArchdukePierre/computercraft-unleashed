@@ -1,0 +1,257 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Terminate and timeouts, the Lua bridge, program globals, and odds and ends.
+
+#=== terminate is not rescued but ensure runs
+begin
+  Lua.eval("error('Terminated', 0)")
+rescue => e
+  puts "caught #{e.class}"
+ensure
+  puts "ensure ran"
+end
+puts "not reached"
+#---
+ensure ran
+Terminated
+
+#=== terminate passes rescue StandardError in blocks and methods
+def work
+  yield
+rescue StandardError
+  puts "wrongly rescued"
+end
+[1].each do
+  begin
+    work { Lua.eval("error('Terminated', 0)") }
+  ensure
+    puts "inner ensure"
+  end
+end
+x = [1, 2].map { |v| v rescue 0 }
+#---
+inner ensure
+Terminated
+
+#=== terminate passes a rescue modifier and loop
+loop do
+  Lua.eval("error('Terminated', 0)") rescue puts "wrongly rescued"
+end
+#---
+Terminated
+
+#=== too long without yielding is not rescued
+begin
+  Lua.eval("error('Too long without yielding', 0)")
+rescue
+  puts "wrongly rescued"
+end
+#---
+Too long without yielding
+
+#=== rescue Exception sees an interrupt
+begin
+  Lua.eval("error('Terminated', 0)")
+rescue Exception => e
+  p e.class, e.message, e.is_a?(SignalException), e.is_a?(StandardError)
+end
+#---
+Interrupt
+"Terminated"
+true
+false
+
+#=== lua values both ways
+p Lua.eval("return 1 + 2"), Lua.eval("return 'a', 'b'"), Lua.eval("return {1, 2, 3}"), Lua.eval("return {x = 1}")
+p Lua.eval("local t = ... return #t, t[1]", [10, 20]), Lua.eval("local t = ... return t.a + t.b", {a: 1, b: 2})
+p Lua.eval("return nil"), Lua.eval("return 2.5"), Lua.eval("return true"), Lua.eval("return 'x' .. ...", "y")
+f = Lua.eval("return function(a, b) return a * b end")
+p f.call(6, 7), f.(2, 3), f.class
+p Lua.eval("local f = ... return f(5)", ->(x) { x * 2 })
+p Lua.eval("local f = ... return f(1, 2)", proc { |a, b| [b, a] })
+p Lua["string"].rep("ab", 3), Lua.call("string.rep", "xy", 2), Lua["math"]["pi"].round(2)
+Lua.eval("api = { getValue = function() return 42 end, set_thing = function(x) return x end, flag = true }")
+p Lua["api"].get_value, Lua["api"].set_thing("s"), Lua["api"].respond_to?(:get_value), Lua["api"].flag
+begin
+  Lua.eval("error('boom')")
+rescue LuaError => e
+  p e.class, e.message
+end
+begin
+  Lua["api"].missing_thing
+rescue NoMethodError => e
+  puts "no such function"
+end
+#---
+3
+["a", "b"]
+[1, 2, 3]
+{"x" => 1}
+[2, 10]
+3
+nil
+2.5
+true
+"xy"
+42
+6
+LuaFunction
+10
+[2, 1]
+"ababab"
+"xyxy"
+3.14
+42
+"s"
+true
+true
+LuaError
+"boom"
+no such function
+
+#=== computer APIs with snake_case names
+Lua.eval("colors = { red = 16384, blue = 2048, combine = function(...) local n = 0 for _, c in ipairs({...}) do n = n + c end return n end }")
+Lua.eval("os.getComputerID = function() return 7 end")
+Lua.eval("term = { getSize = function() return 51, 19 end, isColour = function() return true end }")
+p Colors::RED, Colors::BLUE, Colors.combine(Colors::RED, Colors::BLUE)
+p Os.get_computer_id
+w, h = Term.get_size
+p w, h, Term.is_colour, Term.colour?
+p Term
+Lua.eval("turtle = { forward = function() return false, 'Movement obstructed' end, back = function() return true end }")
+p Turtle.forward, Turtle.back, Lua.call("turtle.forward")
+puts "blocked" unless Turtle.forward
+ok, reason = Lua.call("turtle.forward")
+puts reason unless ok
+#---
+16384
+2048
+18432
+7
+51
+19
+true
+true
+Term
+false
+true
+[false, "Movement obstructed"]
+blocked
+Movement obstructed
+
+#=== program globals
+p ARGV, $0, __FILE__, __method__, __dir__, $PROGRAM_NAME
+def where = __method__
+p where, __LINE__
+p defined?(Shell), defined?(Nope), self.to_s, self.class
+#---
+[]
+"/test.rb"
+"/test.rb"
+nil
+"/"
+"/test.rb"
+:where
+3
+nil
+nil
+"main"
+Object
+
+#=== integers stay exact past 2 to the 53
+p 2**53, 2**53 + 1 == 2**53, 9007199254740991.to_s, 123456789 * 1000
+p 10**15, 10**16, 255.to_s(2).length, (2**31).to_s(16), -2**31
+p 7 & 3, 7 | 8, 5 ^ 1, ~5, 1 << 10, 1024 >> 3, -16 >> 2, 0xff.to_s(2)
+#---
+9007199254740992
+false
+"9007199254740991"
+123456789000
+1000000000000000
+10000000000000000
+8
+"80000000"
+-2147483648
+3
+15
+4
+-6
+1024
+128
+-4
+"11111111"
+
+#=== object identity and methods
+class Dog
+  def initialize(name) = @name = name
+  def bark(times = 1) = "Woof! " * times
+  def to_s = "Dog(#{@name})"
+end
+d = Dog.new("Rex")
+m = d.method(:bark)
+p m.arity, m.call(2), m.owner, m.name, d.respond_to?(:bark), d.public_methods.include?(:bark)
+p d.instance_variables, d.instance_variable_get(:@name), Dog.instance_methods(false).sort
+p [1, 2, 3].map(&d.method(:bark)).length, d.frozen?, d.dup.to_s, d.object_id == d.object_id
+um = Dog.instance_method(:bark)
+p um.bind(d).call, Dog.method_defined?(:bark), Dog.private_method_defined?(:initialize)
+p 5.method(:+).call(3), [3, 1].method(:sort).to_proc.call, "%s and %s".method(:%).call(["a", "b"])
+#---
+-1
+"Woof! Woof! "
+Dog
+:bark
+true
+true
+[:@name]
+"Rex"
+[:bark, :to_s]
+3
+false
+"Dog(Rex)"
+true
+"Woof! "
+true
+true
+8
+[1, 3]
+"a and b"
+
+#=== data and struct
+Point = Struct.new(:x, :y) do
+  def dist = Math.sqrt(x * x + y * y)
+end
+pt = Point.new(3, 4)
+p pt, pt.dist, pt.to_a, pt == Point.new(3, 4), pt.x
+pt.x = 6
+p pt.to_h, Point.members
+Coord = Data.define(:lat, :lng) do
+  def to_s = "(#{lat}, #{lng})"
+end
+c = Coord.new(lat: 1, lng: 2)
+p c, c.lat, c.with(lng: 5).to_s, c == Coord.new(1, 2)
+begin
+  c.instance_variable_set(:@lat, 3)
+rescue => e
+  p e.class
+end
+begin
+  Coord.new(1)
+rescue ArgumentError => e
+  p e.message
+end
+#---
+#<struct Point x=3, y=4>
+5.0
+[3, 4]
+true
+3
+{x: 6, y: 4}
+[:x, :y]
+#<data Coord lat=1, lng=2>
+1
+"(1, 5)"
+true
+FrozenError
+"missing keyword: :lng"

@@ -1,0 +1,17 @@
+Optional[42] Optional.empty 7
+10 -1
+false true
+4
+got 9
+nothing
+true anon alt
+No value present
+missing name
+NPE
+OptionalInt[3] OptionalDouble.empty 3 1.5 OptionalLong[9]
+true true 1
+[a, c]
+default nil true true
+value is required
+33759 0 -1
+--- stderr ---

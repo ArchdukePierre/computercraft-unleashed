@@ -1,0 +1,43 @@
+origin
+on y axis at 5
+on x axis at 3
+diagonal 2
+some point
+big circle at 1,1
+circle r=1 at Point(x=0, y=0)
+unknown
+'go north' -> going north
+'go north east' -> too many directions ['north', 'east']
+'pick up sword' -> taking sword
+'take shield' -> taking shield
+'drop a b c' -> dropping 3 items
+'drop' -> dropping 0 items
+'quit' -> bye
+'exit' -> bye
+'' -> nothing
+'dance' -> unknown word dance
+'sing a song' -> unknown command
+None
+True
+False
+zero
+zero
+minus one
+greeting
+one and a half
+number 7
+number 2.5
+string 'x'
+tuple 1 2
+tuple 1 2
+dict with b=9
+node ['x', 'y']
+nested [3, 3]
+nested []
+other set
+['ok', 'ok', 'redirect 302', 'client error', 'server error 503', '?']
+traffic red
+1 a True
+first 1
+captured 5
+5

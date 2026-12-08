@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "computercraft:tungsten_ingot"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "computercraft:tungsten_filament"
+  }
+}

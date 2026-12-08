@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/quantum_teleport",
+  "display": {
+    "icon": {
+      "item": "computercraft:quantum_teleporter"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.quantum_teleport_dimension.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.quantum_teleport_dimension.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quantum_teleport_dimension": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "quantum_teleport_dimension"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

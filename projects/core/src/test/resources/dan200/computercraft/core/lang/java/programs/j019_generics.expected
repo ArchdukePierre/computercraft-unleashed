@@ -1,0 +1,12 @@
+true 5
+9
+zoo
+[c, b, a]
+6.5
+y
+x
+{a=[1, 2]}
+[1.0, 2.5] 3.5
+true false true
+30
+--- stderr ---

@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(2,7): error CS0534: 'Dog' does not implement inherited abstract member 'Animal.Sound()'

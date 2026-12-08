@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:6: error: incompatible types: List<Integer> cannot be converted to List<Number>
+        List<Number> nums = ints;
+                            ^
+1 error

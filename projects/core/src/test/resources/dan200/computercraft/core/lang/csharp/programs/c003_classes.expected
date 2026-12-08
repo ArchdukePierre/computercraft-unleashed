@@ -1,0 +1,9 @@
+circle with area 7.07
+rect with area 7.00 [2x3.5]
+circle with area 0.79
+Total: 14.854
+Shape(rect)
+35
+True
+False
+--- stderr ---

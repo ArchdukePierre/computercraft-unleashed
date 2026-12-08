@@ -1,0 +1,9 @@
+Circle(0.8)
+Square(1.0)
+Circle(3.1)
+Square(9.0)
+Square(9.0)
+c b a 
+cb
+Circle(0.8) .. Square(9.0)
+--- stderr ---

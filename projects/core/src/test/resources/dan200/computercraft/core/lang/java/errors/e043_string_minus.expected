@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:4: error: bad operand types for binary operator '-'
+        String t = s - "b";
+                     ^
+  first type:  String
+  second type: String
+1 error

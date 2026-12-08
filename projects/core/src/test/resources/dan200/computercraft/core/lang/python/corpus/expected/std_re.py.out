@@ -1,0 +1,40 @@
+('12', '345') a
+['Hello', 'world', 'It', 's', '2024'] [('a', '1'), ('b', '2'), ('c', '3')]
+site at joe, web at ann ('bAnAnA', 3)
+['a', 'b', 'c', 'd'] ['1', '-', '2', '-', '3'] ['', 'a', '', 'b', 'c', ''] ['', 'a', ' ', 'b', '']
+-a-b--d- ['', '12', '', ''] [(0, 0), (1, 2), (2, 3), (3, 3), (4, 4)]
+Jane Doe {'first': 'Jane', 'last': 'Doe'} (5, 8) 0 8 2 last <re.Match object; span=(0, 8), match='Jane Doe'>
+re.compile('a', re.IGNORECASE|re.MULTILINE) 32 re.IGNORECASE re.IGNORECASE|re.DOTALL \d+
+(a|)* (0, 2) ('',)
+(a*)* (0, 2) ('',)
+(a*)+ (0, 0) ('',)
+(a|b)*?c (0, 3) ('b',)
+(?:(a)|b)* (0, 2) ('a',)
+(a){2,3} (0, 3) ('a',)
+(a?){3} (0, 1) ('',)
+(|a){2} (0, 0) ('',)
+x* (0, 2) ()
+HeLLo ['one', 'two', 'three'] a
+a
+b color <re.Match object; span=(0, 3), match='123'> None
+example ['hi', 'yo'] ['12', '67']
+aa bb <a> <bc>
+a\.b\*c\?d\(e\) ABC123 ['a.b@c.d']
+a2b4c6 aaaa aa
+a <a> <a><b>
+['12'] word
+'(' -> missing ), unterminated subpattern at position 0
+')' -> unbalanced parenthesis at position 0
+'*a' -> nothing to repeat at position 0
+'a**' -> multiple repeat at position 2
+'[abc' -> unterminated character set at position 0
+'\\q' -> bad escape \q at position 0
+'(?P<1x>a)' -> bad character in group name '1x' at position 4
+'(a)\\2' -> invalid group reference 2 at position 4
+'a{3,2}' -> min repeat greater than max repeat at position 2
+'(?<=a+)b' -> look-behind requires fixed-width pattern
+None True ('a', None) ('a', '-')
+['22', '333'] <re.Match object; span=(3, 5), match='12'> # # 3 ['a', 'b2c']
+[a][] True foo
+['Hello', 'World', 'Foo', 'Bar'] a b c (0, 0)
+abab 3.14 $42

@@ -1,0 +1,33 @@
+right (57, 38)
+1
+> right.setTextScale(0.5)
+> right.setCursorPos(2, 3)
+> right.setTextColour(1)
+> right.setBackgroundColour(32768)
+> right.write(hi)
+ff8000
+true
+true
+(25, 21)
+> left.setPageTitle(Menu)
+slot 1 minecraft:dirt x5
+slot 3 minecraft:stone x64
+Some(Item { name: "minecraft:stone", count: 64 })
+None
+> chest_0.pushItems(left, 1, nil, 2)
+7
+[Fluid { name: "minecraft:water", amount: 1000 }]
+RelayStats { to_wireless: 3, to_wired: 4, dropped: 1, enabled: true }
+> top.transmit(5, 6, hello)
+> top.callRemote(chest_0, size)
+[Str("a"), Number(2.0)]
+> back.playNote(harp, 1)
+true
+true
+touch right 3 4
+key Key { key: 65, held: false }
+char Char { ch: 'a' }
+modem_message ModemMessage { side: "top", channel: 5, reply_channel: 6, message: Str("hi"), distance: Some(12.5) }
+peripheral_detach PeripheralDetach { side: "left" }
+weird Other { name: "weird", values: [Number(1.0), Str("x")] }
+Terminate

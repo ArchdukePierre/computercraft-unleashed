@@ -1,0 +1,16 @@
+ctor alpha
+copy alpha
+move alpha
+a='' b='alpha' c='alpha'
+ctor delta
+copy alpha
+dtor delta
+copy-assign alpha
+ctor echo
+move-assign echo
+dtor alpha
+d='echo'
+dtor echo
+dtor alpha
+dtor alpha
+dtor (empty)

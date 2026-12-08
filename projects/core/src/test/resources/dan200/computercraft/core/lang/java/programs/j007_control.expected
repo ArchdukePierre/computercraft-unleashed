@@ -1,0 +1,29 @@
+1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz
+while 0
+while 1
+while 2
+do 3
+do 2
+0,0
+0,1
+1,0
+1,1
+22
+10 10 10 10 10 
+10
+true
+--- stderr ---

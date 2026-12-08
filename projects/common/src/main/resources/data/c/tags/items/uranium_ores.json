@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:uranium_ore",
+    "computercraft:deepslate_uranium_ore"
+  ]
+}

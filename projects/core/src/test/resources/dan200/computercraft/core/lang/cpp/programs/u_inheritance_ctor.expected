@@ -1,0 +1,22 @@
+Base(mid)
+Mid(7)
+Leaf hello, then Mid hello 7
+Leaf hello, then Mid hello 7
+~Leaf
+~Mid 7
+~Base mid
+--
+Base(mid)
+Mid(1)
+Mid() delegated
+Mid hello 1
+~Mid 1
+~Base mid
+--
+Base(mid)
+Mid(1)
+Mid() delegated
+Base hello mid
+~Leaf
+~Mid 1
+~Base mid

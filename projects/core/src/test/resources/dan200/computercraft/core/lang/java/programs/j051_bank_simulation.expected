@@ -1,0 +1,11 @@
+ok Savings#1000[850.00]
+ok Checking#1001[-250.00]
+Insufficient funds in 1002 short by 50.00
+error: Deposit must be positive
+Savings#1000[853.54]
+Checking#1001[-275.00]
+Savings#1002[50.08]
+[open 200.00, withdraw 450.00, fee 25.00]
+total 628.63
+history is read-only
+--- stderr ---

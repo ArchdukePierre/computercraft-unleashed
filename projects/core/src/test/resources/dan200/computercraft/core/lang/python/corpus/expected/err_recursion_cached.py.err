@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/err_recursion_cached.py", line 10, in <module>
+    print(deep(900))
+  File "/err_recursion_cached.py", line 6, in deep
+    return 0 if n == 0 else 1 + deep(n - 1)
+  File "/err_recursion_cached.py", line 6, in deep
+    return 0 if n == 0 else 1 + deep(n - 1)
+  File "/err_recursion_cached.py", line 6, in deep
+    return 0 if n == 0 else 1 + deep(n - 1)
+  [Previous line repeated 496 more times]
+RecursionError: maximum recursion depth exceeded

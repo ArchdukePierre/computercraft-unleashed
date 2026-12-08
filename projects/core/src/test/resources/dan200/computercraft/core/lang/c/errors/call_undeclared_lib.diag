@@ -1,0 +1,1 @@
+2:5: call to undeclared library function 'printf' with type 'int (const char *, ...)'; ISO C99 and later do not support implicit function declarations

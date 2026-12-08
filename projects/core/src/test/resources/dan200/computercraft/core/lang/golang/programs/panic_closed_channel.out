@@ -1,0 +1,6 @@
+panic: close of closed channel
+
+goroutine 1 [running]:
+main.main()
+	/test.go:6 +0x1d
+exit status 2

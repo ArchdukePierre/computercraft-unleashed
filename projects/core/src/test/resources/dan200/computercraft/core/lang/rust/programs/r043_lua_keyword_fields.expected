@@ -1,0 +1,10 @@
+Span { start: 1, end: 5 } Span { start: 1, end: 15 } false
+1 15
+Span { start: 1, end: 99 } Span { start: 0, end: 0 }
+98
+Kw { and: 1, or: 2, not: true, then: "x", elseif: 3, function: 1.5, local: 7, nil: None, repeat: 4, until: 5, goto: 'g', in: 6, do: 7, while: 8, for: 9, if: 10, else: 11, return: 12, break: 13, true: 14, false: 15 }
+16
+2..8
+[Span { start: 1, end: 2 }, Span { start: 3, end: 4 }]
+true
+15

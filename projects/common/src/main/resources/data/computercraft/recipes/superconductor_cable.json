@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "computercraft:lithium_ingot"
+    },
+    "C": {
+      "item": "computercraft:copper_cable"
+    },
+    "E": {
+      "item": "computercraft:exotic_matter"
+    }
+  },
+  "pattern": [
+    "LLL",
+    "CEC",
+    "LLL"
+  ],
+  "result": {
+    "count": 8,
+    "item": "computercraft:superconductor_cable"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "minecraft:stone"
+    }
+  ],
+  "output": {
+    "item": "minecraft:cobblestone",
+    "count": 1
+  },
+  "energy": 600,
+  "time": 30
+}

@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,34): error CS7036: There is no argument given that corresponds to the required parameter 'b' of 'Program.Add(int, int)'

@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "facing=north,glow=0": {"model": "computercraft:block/fission_reactor"},
+        "facing=north,glow=1": {"model": "computercraft:block/fission_reactor_glow_1"},
+        "facing=north,glow=2": {"model": "computercraft:block/fission_reactor_glow_2"},
+        "facing=north,glow=3": {"model": "computercraft:block/fission_reactor_glow_3"},
+        "facing=east,glow=0": {"model": "computercraft:block/fission_reactor", "y": 90},
+        "facing=east,glow=1": {"model": "computercraft:block/fission_reactor_glow_1", "y": 90},
+        "facing=east,glow=2": {"model": "computercraft:block/fission_reactor_glow_2", "y": 90},
+        "facing=east,glow=3": {"model": "computercraft:block/fission_reactor_glow_3", "y": 90},
+        "facing=south,glow=0": {"model": "computercraft:block/fission_reactor", "y": 180},
+        "facing=south,glow=1": {"model": "computercraft:block/fission_reactor_glow_1", "y": 180},
+        "facing=south,glow=2": {"model": "computercraft:block/fission_reactor_glow_2", "y": 180},
+        "facing=south,glow=3": {"model": "computercraft:block/fission_reactor_glow_3", "y": 180},
+        "facing=west,glow=0": {"model": "computercraft:block/fission_reactor", "y": 270},
+        "facing=west,glow=1": {"model": "computercraft:block/fission_reactor_glow_1", "y": 270},
+        "facing=west,glow=2": {"model": "computercraft:block/fission_reactor_glow_2", "y": 270},
+        "facing=west,glow=3": {"model": "computercraft:block/fission_reactor_glow_3", "y": 270}
+    }
+}

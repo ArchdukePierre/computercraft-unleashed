@@ -1,0 +1,12 @@
+12 12
+dlroW ,olleH
+"A man, a plan, a canal: Panama" -> 1
+"racecar" -> 1
+"hello" -> 0
+"" -> 1
+"No 'x' in Nixon" -> 1
+abcdefghi 1 0 1
+defghi|/c|efghi
+3 5
+= value;x
+[truncat]

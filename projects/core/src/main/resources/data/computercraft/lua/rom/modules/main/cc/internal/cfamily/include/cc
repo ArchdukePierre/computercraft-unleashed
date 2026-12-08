@@ -1,0 +1,2423 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+// The computer's APIs for C++ programs: <cc.h> with strings, vectors and optionals. See "help cpp".
+#pragma once
+#include <cc.h>
+#include <string>
+#include <vector>
+#include <optional>
+#include <utility>
+#include <array>
+namespace cc {
+namespace colors {
+inline constexpr int white = COLOR_WHITE;
+inline constexpr int orange = COLOR_ORANGE;
+inline constexpr int magenta = COLOR_MAGENTA;
+inline constexpr int light_blue = COLOR_LIGHT_BLUE;
+inline constexpr int yellow = COLOR_YELLOW;
+inline constexpr int lime = COLOR_LIME;
+inline constexpr int pink = COLOR_PINK;
+inline constexpr int gray = COLOR_GRAY;
+inline constexpr int light_gray = COLOR_LIGHT_GRAY;
+inline constexpr int cyan = COLOR_CYAN;
+inline constexpr int purple = COLOR_PURPLE;
+inline constexpr int blue = COLOR_BLUE;
+inline constexpr int brown = COLOR_BROWN;
+inline constexpr int green = COLOR_GREEN;
+inline constexpr int red = COLOR_RED;
+inline constexpr int black = COLOR_BLACK;
+}
+
+struct value {
+    cc_value v;
+    value() : v(::cc_nil()) {}
+    value(cc_value x) : v(x) {}
+    static value of(double n) { return value(::cc_number(n)); }
+    static value of(bool b) { return value(::cc_bool(b)); }
+    static value of(const std::string& s) { return value(::cc_string(s.c_str())); }
+    static value of(const char* s) { return value(::cc_string(s)); }
+    cc_type type() const { return v.type; }
+    bool is_nil() const { return v.type == CC_NIL; }
+    double number() const { return v.type == CC_NUMBER ? v.n : 0; }
+    int integer() const { return v.type == CC_NUMBER ? (int)v.n : 0; }
+    bool boolean() const { return v.type == CC_BOOL ? v.b : v.type != CC_NIL; }
+    std::string string() const { return v.type == CC_STRING && v.s ? std::string(v.s) : std::string(); }
+    value operator[](const std::string& key) const { return value(::cc_get_field(v, key.c_str())); }
+    value operator[](int index) const { return value(::cc_get_index(v, index)); }
+    int length() const { return ::cc_len(v); }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::cc_method_call(v, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+};
+inline std::vector<value> lua_call(const std::string& function, const std::vector<value>& args = {}, int max_results = 8) {
+    std::vector<cc_value> in;
+    for (auto& a : args) in.push_back(a.v);
+    std::vector<cc_value> out(max_results);
+    int n = ::cc_lua_call(function.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+    std::vector<value> r;
+    for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+    return r;
+}
+inline std::vector<value> lua_eval(const std::string& code, int max_results = 8) {
+    std::vector<cc_value> out(max_results);
+    int n = ::cc_lua_eval(code.c_str(), out.data(), max_results);
+    std::vector<value> r;
+    for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+    return r;
+}
+
+namespace term {
+inline void write(const std::string& s) { ::term_write(s.c_str()); }
+inline void blit(const std::string& text, const std::string& fg, const std::string& bg) { ::term_blit(text.c_str(), fg.c_str(), bg.c_str()); }
+inline void clear() { ::term_clear(); }
+inline void clear_line() { ::term_clear_line(); }
+inline void set_cursor_pos(int x, int y) { ::term_set_cursor_pos(x, y); }
+inline std::pair<int, int> get_cursor_pos() {
+    int x = 0, y = 0;
+    ::term_get_cursor_pos(&x, &y);
+    return {x, y};
+}
+inline std::pair<int, int> get_size() {
+    int w = 0, h = 0;
+    ::term_get_size(&w, &h);
+    return {w, h};
+}
+inline void set_cursor_blink(bool b) { ::term_set_cursor_blink(b); }
+inline bool get_cursor_blink() { return ::term_get_cursor_blink(); }
+inline void set_text_color(int c) { ::term_set_text_color(c); }
+inline void set_background_color(int c) { ::term_set_background_color(c); }
+inline int get_text_color() { return ::term_get_text_color(); }
+inline int get_background_color() { return ::term_get_background_color(); }
+inline bool is_color() { return ::term_is_color(); }
+inline void scroll(int n) { ::term_scroll(n); }
+inline void set_palette_color(int c, double r, double g, double b) { ::term_set_palette_color(c, r, g, b); }
+}
+
+struct particle {
+    std::string name;
+    double px, py, pz, energy;
+};
+struct collision {
+    double energy = 0;
+    std::string kind;
+    std::string product;
+    bool consumed = false;
+    std::vector<particle> particles;
+};
+inline collision make_collision(const cc_collision& c) {
+    collision r;
+    r.energy = c.energy;
+    r.kind = c.kind;
+    r.product = c.product;
+    r.consumed = c.consumed;
+    for (int i = 0; i < c.particle_count && i < 16; i++) {
+        const cc_particle& p = c.particles[i];
+        r.particles.push_back(particle{std::string(p.name), p.px, p.py, p.pz, p.energy});
+    }
+    return r;
+}
+struct event {
+    std::string name;
+    std::vector<value> args;
+    std::string side;
+    int x = 0, y = 0;
+    int key = 0;
+    bool held = false;
+    char ch = 0;
+    std::string text;
+    int button = 0, direction = 0;
+    int id = 0;
+    int sender = 0;
+    value message;
+    std::string protocol;
+    int channel = 0, reply_channel = 0;
+    std::optional<double> distance;
+    bool success = false;
+    std::string reason;
+    long long fuel = 0;
+    std::optional<collision> result;
+    std::string player;
+    bool wearing = false;
+    double damage = 0;
+    int made = 0;
+    std::vector<value> values;
+    double number(size_t i) const { return i < args.size() ? args[i].number() : 0; }
+    int integer(size_t i) const { return i < args.size() ? args[i].integer() : 0; }
+    std::string string(size_t i) const { return i < args.size() ? args[i].string() : std::string(); }
+    bool boolean(size_t i) const { return i < args.size() && args[i].boolean(); }
+};
+inline event make_event(const cc_event& e) {
+    event r;
+    r.name = e.name;
+    for (int i = 0; i < e.argc && i < 12; i++) r.args.push_back(value(e.argv[i]));
+    r.side = e.side;
+    r.x = e.x;
+    r.y = e.y;
+    r.key = e.key;
+    r.held = e.held;
+    r.ch = e.ch;
+    r.text = e.text;
+    r.button = e.button;
+    r.direction = e.direction;
+    r.id = e.id;
+    r.sender = e.sender;
+    r.message = value(e.message);
+    r.protocol = e.protocol;
+    r.channel = e.channel;
+    r.reply_channel = e.reply_channel;
+    if (e.has_distance) r.distance = e.distance;
+    r.success = e.success;
+    r.reason = e.reason;
+    r.fuel = e.fuel;
+    if (r.name == "collision") r.result = make_collision(e.result);
+    r.player = e.player;
+    r.wearing = e.wearing;
+    r.damage = e.damage;
+    r.made = e.made;
+    if (r.name == "task_complete") {
+        for (size_t i = 2; i < r.args.size(); i++) r.values.push_back(r.args[i]);
+    } else {
+        r.values = r.args;
+    }
+    return r;
+}
+inline event pull_event(const std::string& filter = "") { return make_event(::os_wait_event(filter.empty() ? nullptr : filter.c_str())); }
+inline event pull_event_raw(const std::string& filter = "") { return make_event(::os_wait_event_raw(filter.empty() ? nullptr : filter.c_str())); }
+
+namespace os {
+inline int get_computer_id() { return ::os_get_computer_id(); }
+inline std::optional<std::string> get_computer_label() {
+    char buf[256];
+    if (!::os_get_computer_label(buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline void set_computer_label(const std::string& s) { ::os_set_computer_label(s.c_str()); }
+inline double clock() { return ::os_clock(); }
+inline double time() { return ::os_time(); }
+inline int day() { return ::os_day(); }
+inline long long epoch() { return ::os_epoch(); }
+inline void sleep(double seconds) { ::os_sleep(seconds); }
+inline int start_timer(double seconds) { return ::os_start_timer(seconds); }
+inline void cancel_timer(int id) { ::os_cancel_timer(id); }
+inline int set_alarm(double t) { return ::os_set_alarm(t); }
+inline void cancel_alarm(int id) { ::os_cancel_alarm(id); }
+inline void queue_event(const std::string& name) { ::os_queue_event(name.c_str()); }
+inline void shutdown() { ::os_shutdown(); }
+inline void reboot() { ::os_reboot(); }
+inline std::string version() { return ::os_version(); }
+inline event pull_event(const std::string& filter = "") { return cc::pull_event(filter); }
+inline event pull_event_raw(const std::string& filter = "") { return cc::pull_event_raw(filter); }
+}
+
+namespace keys {
+inline std::string get_name(int code) {
+    const char* s = ::keys_get_name(code);
+    return s ? std::string(s) : std::string();
+}
+}
+
+namespace redstone {
+inline void set_output(const std::string& side, bool on) { ::redstone_set_output(side.c_str(), on); }
+inline bool get_output(const std::string& side) { return ::redstone_get_output(side.c_str()); }
+inline bool get_input(const std::string& side) { return ::redstone_get_input(side.c_str()); }
+inline void set_analog_output(const std::string& side, int s) { ::redstone_set_analog_output(side.c_str(), s); }
+inline int get_analog_output(const std::string& side) { return ::redstone_get_analog_output(side.c_str()); }
+inline int get_analog_input(const std::string& side) { return ::redstone_get_analog_input(side.c_str()); }
+inline void set_bundled_output(const std::string& side, int colors) { ::redstone_set_bundled_output(side.c_str(), colors); }
+inline int get_bundled_output(const std::string& side) { return ::redstone_get_bundled_output(side.c_str()); }
+inline int get_bundled_input(const std::string& side) { return ::redstone_get_bundled_input(side.c_str()); }
+inline bool test_bundled_input(const std::string& side, int color) { return ::redstone_test_bundled_input(side.c_str(), color); }
+}
+
+namespace peripheral {
+inline bool is_present(const std::string& side) { return ::peripheral_is_present(side.c_str()); }
+inline std::optional<std::string> get_type(const std::string& side) {
+    char buf[128];
+    if (!::peripheral_get_type(side.c_str(), buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline value wrap(const std::string& side) { return value(::peripheral_wrap(side.c_str())); }
+inline value find(const std::string& type) { return value(::peripheral_find(type.c_str())); }
+inline std::vector<std::string> get_names() {
+    char names[64][32];
+    int n = ::peripheral_get_names(names, 64);
+    std::vector<std::string> r;
+    for (int i = 0; i < n && i < 64; i++) r.push_back(names[i]);
+    return r;
+}
+}
+
+namespace rednet {
+inline void open(const std::string& side) { ::rednet_open(side.c_str()); }
+inline void close(const std::string& side) { ::rednet_close(side.c_str()); }
+inline bool is_open(const std::string& side) { return ::rednet_is_open(side.c_str()); }
+inline bool send(int id, const std::string& msg, const std::string& protocol = "") { return ::rednet_send(id, msg.c_str(), protocol.empty() ? nullptr : protocol.c_str()); }
+inline void broadcast(const std::string& msg, const std::string& protocol = "") { ::rednet_broadcast(msg.c_str(), protocol.empty() ? nullptr : protocol.c_str()); }
+inline std::optional<std::pair<int, std::string>> receive(const std::string& protocol = "", double timeout = 0) {
+    std::vector<char> buf(4096);
+    int id = ::rednet_receive(protocol.empty() ? nullptr : protocol.c_str(), timeout, buf.data(), buf.size());
+    if (id < 0) return std::nullopt;
+    return std::make_pair(id, std::string(buf.data()));
+}
+inline void host(const std::string& protocol, const std::string& hostname) { ::rednet_host(protocol.c_str(), hostname.c_str()); }
+inline int lookup(const std::string& protocol, const std::string& hostname = "") { return ::rednet_lookup(protocol.c_str(), hostname.empty() ? nullptr : hostname.c_str()); }
+}
+
+namespace turtle {
+inline bool forward() { return ::turtle_forward(); }
+inline bool back() { return ::turtle_back(); }
+inline bool up() { return ::turtle_up(); }
+inline bool down() { return ::turtle_down(); }
+inline bool turn_left() { return ::turtle_turn_left(); }
+inline bool turn_right() { return ::turtle_turn_right(); }
+inline bool dig() { return ::turtle_dig(); }
+inline bool dig_up() { return ::turtle_dig_up(); }
+inline bool dig_down() { return ::turtle_dig_down(); }
+inline bool place() { return ::turtle_place(); }
+inline bool place_up() { return ::turtle_place_up(); }
+inline bool place_down() { return ::turtle_place_down(); }
+inline bool detect() { return ::turtle_detect(); }
+inline bool detect_up() { return ::turtle_detect_up(); }
+inline bool detect_down() { return ::turtle_detect_down(); }
+inline bool compare() { return ::turtle_compare(); }
+inline bool compare_up() { return ::turtle_compare_up(); }
+inline bool compare_down() { return ::turtle_compare_down(); }
+inline bool attack() { return ::turtle_attack(); }
+inline bool attack_up() { return ::turtle_attack_up(); }
+inline bool attack_down() { return ::turtle_attack_down(); }
+inline bool drop(int count = 64) { return ::turtle_drop(count); }
+inline bool drop_up(int count = 64) { return ::turtle_drop_up(count); }
+inline bool drop_down(int count = 64) { return ::turtle_drop_down(count); }
+inline bool suck(int count = 64) { return ::turtle_suck(count); }
+inline bool suck_up(int count = 64) { return ::turtle_suck_up(count); }
+inline bool suck_down(int count = 64) { return ::turtle_suck_down(count); }
+inline bool equip_left() { return ::turtle_equip_left(); }
+inline bool equip_right() { return ::turtle_equip_right(); }
+inline bool select(int slot) { return ::turtle_select(slot); }
+inline int get_selected_slot() { return ::turtle_get_selected_slot(); }
+inline int get_item_count(int slot) { return ::turtle_get_item_count(slot); }
+inline int get_item_space(int slot) { return ::turtle_get_item_space(slot); }
+inline std::optional<std::string> get_item_name(int slot) {
+    char buf[128];
+    if (!::turtle_get_item_name(slot, buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline bool transfer_to(int slot, int count = 64) { return ::turtle_transfer_to(slot, count); }
+inline int get_fuel_level() { return ::turtle_get_fuel_level(); }
+inline int get_fuel_limit() { return ::turtle_get_fuel_limit(); }
+inline bool refuel(int count = 64) { return ::turtle_refuel(count); }
+inline bool craft(int limit = 64) { return ::turtle_craft(limit); }
+inline std::optional<std::string> inspect() {
+    char buf[128];
+    if (!::turtle_inspect(buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline std::optional<std::string> inspect_up() {
+    char buf[128];
+    if (!::turtle_inspect_up(buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline std::optional<std::string> inspect_down() {
+    char buf[128];
+    if (!::turtle_inspect_down(buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+}
+
+namespace fs {
+inline bool exists(const std::string& p) { return ::fs_exists(p.c_str()); }
+inline bool is_dir(const std::string& p) { return ::fs_is_dir(p.c_str()); }
+inline bool is_read_only(const std::string& p) { return ::fs_is_read_only(p.c_str()); }
+inline bool make_dir(const std::string& p) { return ::fs_make_dir(p.c_str()); }
+inline bool remove(const std::string& p) { return ::fs_delete(p.c_str()); }
+inline bool copy(const std::string& a, const std::string& b) { return ::fs_copy(a.c_str(), b.c_str()); }
+inline bool move(const std::string& a, const std::string& b) { return ::fs_move(a.c_str(), b.c_str()); }
+inline long long get_size(const std::string& p) { return ::fs_get_size(p.c_str()); }
+inline long long get_free_space(const std::string& p) { return ::fs_get_free_space(p.c_str()); }
+inline std::vector<std::string> list(const std::string& p) {
+    std::vector<std::string> r;
+    static char names[256][64];
+    int n = ::fs_list(p.c_str(), names, 256);
+    for (int i = 0; i < n && i < 256; i++) r.push_back(names[i]);
+    return r;
+}
+}
+
+namespace gps {
+inline std::optional<std::array<double, 3>> locate(double timeout = 2) {
+    double x, y, z;
+    if (!::gps_locate(timeout, &x, &y, &z)) return std::nullopt;
+    return std::array<double, 3>{x, y, z};
+}
+}
+
+namespace shell {
+inline bool run(const std::string& command) { return ::shell_run(command.c_str()); }
+inline std::string dir() { return ::shell_dir(); }
+}
+
+struct item {
+    int slot;
+    std::string name;
+    int count;
+    value detail;
+};
+struct fluid {
+    std::string name;
+    int amount;
+};
+class monitor {
+    cc_monitor h_;
+
+public:
+    monitor() { h_.name[0] = 0; }
+    explicit monitor(const cc_monitor& h) : h_(h) {}
+    static monitor find() {
+        monitor d;
+        ::monitor_find(&d.h_);
+        return d;
+    }
+    static std::vector<monitor> find_all() {
+        std::vector<cc_monitor> hs(64);
+        int n = ::monitor_find_all(hs.data(), 64);
+        std::vector<monitor> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(monitor(hs[i]));
+        return r;
+    }
+    static monitor wrap(const std::string& name) {
+        monitor d;
+        ::monitor_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const monitor* operator->() const { return this; }
+    const monitor& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_monitor* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::monitor_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void write(const std::string& text) const { ::monitor_write(&h_, text.c_str()); }
+    void blit(const std::string& text, const std::string& fg, const std::string& bg) const { ::monitor_blit(&h_, text.c_str(), fg.c_str(), bg.c_str()); }
+    void clear() const { ::monitor_clear(&h_); }
+    void clear_line() const { ::monitor_clear_line(&h_); }
+    void scroll(int lines) const { ::monitor_scroll(&h_, lines); }
+    void set_cursor_pos(int x, int y) const { ::monitor_set_cursor_pos(&h_, x, y); }
+    std::pair<int, int> get_cursor_pos() const {
+        int x = 0, y = 0;
+        ::monitor_get_cursor_pos(&h_, &x, &y);
+        return {x, y};
+    }
+    void set_cursor_blink(bool on) const { ::monitor_set_cursor_blink(&h_, on); }
+    bool get_cursor_blink() const { return ::monitor_get_cursor_blink(&h_); }
+    std::pair<int, int> get_size() const {
+        int w = 0, h = 0;
+        ::monitor_get_size(&h_, &w, &h);
+        return {w, h};
+    }
+    void set_text_color(int c) const { ::monitor_set_text_color(&h_, c); }
+    void set_text_colour(int c) const { ::monitor_set_text_color(&h_, c); }
+    int get_text_color() const { return ::monitor_get_text_color(&h_); }
+    int get_text_colour() const { return ::monitor_get_text_color(&h_); }
+    void set_background_color(int c) const { ::monitor_set_background_color(&h_, c); }
+    void set_background_colour(int c) const { ::monitor_set_background_color(&h_, c); }
+    int get_background_color() const { return ::monitor_get_background_color(&h_); }
+    int get_background_colour() const { return ::monitor_get_background_color(&h_); }
+    bool is_color() const { return ::monitor_is_color(&h_); }
+    bool is_colour() const { return ::monitor_is_color(&h_); }
+    void set_palette_color(int c, int rgb) const { ::monitor_set_palette_color(&h_, c, rgb); }
+    void set_palette_colour(int c, int rgb) const { ::monitor_set_palette_color(&h_, c, rgb); }
+    int get_palette_color(int c) const { return ::monitor_get_palette_color(&h_, c); }
+    int get_palette_colour(int c) const { return ::monitor_get_palette_color(&h_, c); }
+    void write_at(int x, int y, const std::string& text, int fg = 0, int bg = 0) const { ::monitor_write_at(&h_, x, y, text.c_str(), fg, bg); }
+    void set_text_scale(double scale) const { ::monitor_set_text_scale(&h_, scale); }
+    double get_text_scale() const { return ::monitor_get_text_scale(&h_); }
+};
+class holoprojector {
+    cc_holoprojector h_;
+
+public:
+    holoprojector() { h_.name[0] = 0; }
+    explicit holoprojector(const cc_holoprojector& h) : h_(h) {}
+    static holoprojector find() {
+        holoprojector d;
+        ::holoprojector_find(&d.h_);
+        return d;
+    }
+    static std::vector<holoprojector> find_all() {
+        std::vector<cc_holoprojector> hs(64);
+        int n = ::holoprojector_find_all(hs.data(), 64);
+        std::vector<holoprojector> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(holoprojector(hs[i]));
+        return r;
+    }
+    static holoprojector wrap(const std::string& name) {
+        holoprojector d;
+        ::holoprojector_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const holoprojector* operator->() const { return this; }
+    const holoprojector& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_holoprojector* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::holoprojector_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void write(const std::string& text) const { ::holoprojector_write(&h_, text.c_str()); }
+    void blit(const std::string& text, const std::string& fg, const std::string& bg) const { ::holoprojector_blit(&h_, text.c_str(), fg.c_str(), bg.c_str()); }
+    void clear() const { ::holoprojector_clear(&h_); }
+    void clear_line() const { ::holoprojector_clear_line(&h_); }
+    void scroll(int lines) const { ::holoprojector_scroll(&h_, lines); }
+    void set_cursor_pos(int x, int y) const { ::holoprojector_set_cursor_pos(&h_, x, y); }
+    std::pair<int, int> get_cursor_pos() const {
+        int x = 0, y = 0;
+        ::holoprojector_get_cursor_pos(&h_, &x, &y);
+        return {x, y};
+    }
+    void set_cursor_blink(bool on) const { ::holoprojector_set_cursor_blink(&h_, on); }
+    bool get_cursor_blink() const { return ::holoprojector_get_cursor_blink(&h_); }
+    std::pair<int, int> get_size() const {
+        int w = 0, h = 0;
+        ::holoprojector_get_size(&h_, &w, &h);
+        return {w, h};
+    }
+    void set_text_color(int c) const { ::holoprojector_set_text_color(&h_, c); }
+    void set_text_colour(int c) const { ::holoprojector_set_text_color(&h_, c); }
+    int get_text_color() const { return ::holoprojector_get_text_color(&h_); }
+    int get_text_colour() const { return ::holoprojector_get_text_color(&h_); }
+    void set_background_color(int c) const { ::holoprojector_set_background_color(&h_, c); }
+    void set_background_colour(int c) const { ::holoprojector_set_background_color(&h_, c); }
+    int get_background_color() const { return ::holoprojector_get_background_color(&h_); }
+    int get_background_colour() const { return ::holoprojector_get_background_color(&h_); }
+    bool is_color() const { return ::holoprojector_is_color(&h_); }
+    bool is_colour() const { return ::holoprojector_is_color(&h_); }
+    void set_palette_color(int c, int rgb) const { ::holoprojector_set_palette_color(&h_, c, rgb); }
+    void set_palette_colour(int c, int rgb) const { ::holoprojector_set_palette_color(&h_, c, rgb); }
+    int get_palette_color(int c) const { return ::holoprojector_get_palette_color(&h_, c); }
+    int get_palette_colour(int c) const { return ::holoprojector_get_palette_color(&h_, c); }
+    void write_at(int x, int y, const std::string& text, int fg = 0, int bg = 0) const { ::holoprojector_write_at(&h_, x, y, text.c_str(), fg, bg); }
+    void set_size(int width, int height) const { ::holoprojector_set_size(&h_, width, height); }
+    void set_scale(double scale) const { ::holoprojector_set_scale(&h_, scale); }
+    double get_scale() const { return ::holoprojector_get_scale(&h_); }
+    void set_opacity(double opacity) const { ::holoprojector_set_opacity(&h_, opacity); }
+    double get_opacity() const { return ::holoprojector_get_opacity(&h_); }
+};
+class printer {
+    cc_printer h_;
+
+public:
+    printer() { h_.name[0] = 0; }
+    explicit printer(const cc_printer& h) : h_(h) {}
+    static printer find() {
+        printer d;
+        ::printer_find(&d.h_);
+        return d;
+    }
+    static std::vector<printer> find_all() {
+        std::vector<cc_printer> hs(64);
+        int n = ::printer_find_all(hs.data(), 64);
+        std::vector<printer> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(printer(hs[i]));
+        return r;
+    }
+    static printer wrap(const std::string& name) {
+        printer d;
+        ::printer_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const printer* operator->() const { return this; }
+    const printer& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_printer* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::printer_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    bool new_page() const { return ::printer_new_page(&h_); }
+    bool end_page() const { return ::printer_end_page(&h_); }
+    void write(const std::string& text) const { ::printer_write(&h_, text.c_str()); }
+    void set_cursor_pos(int x, int y) const { ::printer_set_cursor_pos(&h_, x, y); }
+    std::pair<int, int> get_cursor_pos() const {
+        int x = 0, y = 0;
+        ::printer_get_cursor_pos(&h_, &x, &y);
+        return {x, y};
+    }
+    std::pair<int, int> get_page_size() const {
+        int w = 0, h = 0;
+        ::printer_get_page_size(&h_, &w, &h);
+        return {w, h};
+    }
+    void set_page_title(const std::string& title = "") const { ::printer_set_page_title(&h_, title.empty() ? nullptr : title.c_str()); }
+    int get_ink_level() const { return ::printer_get_ink_level(&h_); }
+    int get_paper_level() const { return ::printer_get_paper_level(&h_); }
+};
+class speaker {
+    cc_speaker h_;
+
+public:
+    speaker() { h_.name[0] = 0; }
+    explicit speaker(const cc_speaker& h) : h_(h) {}
+    static speaker find() {
+        speaker d;
+        ::speaker_find(&d.h_);
+        return d;
+    }
+    static std::vector<speaker> find_all() {
+        std::vector<cc_speaker> hs(64);
+        int n = ::speaker_find_all(hs.data(), 64);
+        std::vector<speaker> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(speaker(hs[i]));
+        return r;
+    }
+    static speaker wrap(const std::string& name) {
+        speaker d;
+        ::speaker_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const speaker* operator->() const { return this; }
+    const speaker& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_speaker* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::speaker_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    bool play_note(const std::string& instrument, double volume = 1, double pitch = 1) const { return ::speaker_play_note(&h_, instrument.c_str(), volume, pitch); }
+    bool play_sound(const std::string& name, double volume = 1, double pitch = 1) const { return ::speaker_play_sound(&h_, name.c_str(), volume, pitch); }
+    bool play_audio(const std::vector<int>& samples, double volume = 1) const { return ::speaker_play_audio(&h_, samples.data(), (int)samples.size(), volume); }
+    void stop() const { ::speaker_stop(&h_); }
+};
+class drive {
+    cc_drive h_;
+
+public:
+    drive() { h_.name[0] = 0; }
+    explicit drive(const cc_drive& h) : h_(h) {}
+    static drive find() {
+        drive d;
+        ::drive_find(&d.h_);
+        return d;
+    }
+    static std::vector<drive> find_all() {
+        std::vector<cc_drive> hs(64);
+        int n = ::drive_find_all(hs.data(), 64);
+        std::vector<drive> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(drive(hs[i]));
+        return r;
+    }
+    static drive wrap(const std::string& name) {
+        drive d;
+        ::drive_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const drive* operator->() const { return this; }
+    const drive& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_drive* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::drive_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    bool is_disk_present() const { return ::drive_is_disk_present(&h_); }
+    std::optional<std::string> get_disk_label() const {
+        char buf[256];
+        if (!::drive_get_disk_label(&h_, buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+    void set_disk_label(const std::string& label = "") const { ::drive_set_disk_label(&h_, label.empty() ? nullptr : label.c_str()); }
+    bool has_data() const { return ::drive_has_data(&h_); }
+    std::optional<std::string> get_mount_path() const {
+        char buf[256];
+        if (!::drive_get_mount_path(&h_, buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+    bool has_audio() const { return ::drive_has_audio(&h_); }
+    std::optional<std::string> get_audio_title() const {
+        char buf[256];
+        if (!::drive_get_audio_title(&h_, buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+    void play_audio() const { ::drive_play_audio(&h_); }
+    void stop_audio() const { ::drive_stop_audio(&h_); }
+    void eject_disk() const { ::drive_eject_disk(&h_); }
+    int get_disk_id() const { return ::drive_get_disk_id(&h_); }
+};
+class modem {
+    cc_modem h_;
+
+public:
+    modem() { h_.name[0] = 0; }
+    explicit modem(const cc_modem& h) : h_(h) {}
+    static modem find() {
+        modem d;
+        ::modem_find(&d.h_);
+        return d;
+    }
+    static std::vector<modem> find_all() {
+        std::vector<cc_modem> hs(64);
+        int n = ::modem_find_all(hs.data(), 64);
+        std::vector<modem> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(modem(hs[i]));
+        return r;
+    }
+    static modem wrap(const std::string& name) {
+        modem d;
+        ::modem_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const modem* operator->() const { return this; }
+    const modem& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_modem* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::modem_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void open(int channel) const { ::modem_open(&h_, channel); }
+    bool is_open(int channel) const { return ::modem_is_open(&h_, channel); }
+    void close(int channel) const { ::modem_close(&h_, channel); }
+    void close_all() const { ::modem_close_all(&h_); }
+    void transmit(int channel, int reply_channel, const std::string& message) const { ::modem_transmit(&h_, channel, reply_channel, message.c_str()); }
+    void transmit(int channel, int reply_channel, const value& message) const { ::modem_transmit_value(&h_, channel, reply_channel, message.v); }
+    bool is_wireless() const { return ::modem_is_wireless(&h_); }
+    std::vector<std::string> get_names_remote() const {
+        static char names[128][64];
+        int n = ::modem_get_names_remote(&h_, names, 128);
+        std::vector<std::string> r;
+        for (int i = 0; i < n && i < 128; i++) r.push_back(names[i]);
+        return r;
+    }
+    bool is_present_remote(const std::string& name) const { return ::modem_is_present_remote(&h_, name.c_str()); }
+    std::optional<std::string> get_type_remote(const std::string& name) const {
+        char buf[128];
+        if (!::modem_get_type_remote(&h_, name.c_str(), buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+    bool has_type_remote(const std::string& name, const std::string& type) const { return ::modem_has_type_remote(&h_, name.c_str(), type.c_str()); }
+    std::optional<std::vector<std::string>> get_methods_remote(const std::string& name) const {
+        static char names[128][64];
+        int n = ::modem_get_methods_remote(&h_, name.c_str(), names, 128);
+        if (n < 0) return std::nullopt;
+        std::vector<std::string> r;
+        for (int i = 0; i < n && i < 128; i++) r.push_back(names[i]);
+        return r;
+    }
+    std::vector<value> call_remote(const std::string& name, const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::modem_call_remote(&h_, name.c_str(), method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::optional<std::string> get_name_local() const {
+        char buf[128];
+        if (!::modem_get_name_local(&h_, buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+};
+class redstone_relay {
+    cc_redstone_relay h_;
+
+public:
+    redstone_relay() { h_.name[0] = 0; }
+    explicit redstone_relay(const cc_redstone_relay& h) : h_(h) {}
+    static redstone_relay find() {
+        redstone_relay d;
+        ::redstone_relay_find(&d.h_);
+        return d;
+    }
+    static std::vector<redstone_relay> find_all() {
+        std::vector<cc_redstone_relay> hs(64);
+        int n = ::redstone_relay_find_all(hs.data(), 64);
+        std::vector<redstone_relay> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(redstone_relay(hs[i]));
+        return r;
+    }
+    static redstone_relay wrap(const std::string& name) {
+        redstone_relay d;
+        ::redstone_relay_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const redstone_relay* operator->() const { return this; }
+    const redstone_relay& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_redstone_relay* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::redstone_relay_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void set_output(const std::string& side, bool on) const { ::redstone_relay_set_output(&h_, side.c_str(), on); }
+    bool get_output(const std::string& side) const { return ::redstone_relay_get_output(&h_, side.c_str()); }
+    bool get_input(const std::string& side) const { return ::redstone_relay_get_input(&h_, side.c_str()); }
+    void set_analog_output(const std::string& side, int strength) const { ::redstone_relay_set_analog_output(&h_, side.c_str(), strength); }
+    int get_analog_output(const std::string& side) const { return ::redstone_relay_get_analog_output(&h_, side.c_str()); }
+    int get_analog_input(const std::string& side) const { return ::redstone_relay_get_analog_input(&h_, side.c_str()); }
+    void set_bundled_output(const std::string& side, int colors) const { ::redstone_relay_set_bundled_output(&h_, side.c_str(), colors); }
+    int get_bundled_output(const std::string& side) const { return ::redstone_relay_get_bundled_output(&h_, side.c_str()); }
+    int get_bundled_input(const std::string& side) const { return ::redstone_relay_get_bundled_input(&h_, side.c_str()); }
+    bool test_bundled_input(const std::string& side, int color) const { return ::redstone_relay_test_bundled_input(&h_, side.c_str(), color); }
+};
+class computer {
+    cc_computer h_;
+
+public:
+    computer() { h_.name[0] = 0; }
+    explicit computer(const cc_computer& h) : h_(h) {}
+    static computer find() {
+        computer d;
+        ::computer_find(&d.h_);
+        return d;
+    }
+    static std::vector<computer> find_all() {
+        std::vector<cc_computer> hs(64);
+        int n = ::computer_find_all(hs.data(), 64);
+        std::vector<computer> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(computer(hs[i]));
+        return r;
+    }
+    static computer wrap(const std::string& name) {
+        computer d;
+        ::computer_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const computer* operator->() const { return this; }
+    const computer& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_computer* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::computer_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void turn_on() const { ::computer_turn_on(&h_); }
+    void shutdown() const { ::computer_shutdown(&h_); }
+    void reboot() const { ::computer_reboot(&h_); }
+    int get_id() const { return ::computer_get_id(&h_); }
+    bool is_on() const { return ::computer_is_on(&h_); }
+    std::optional<std::string> get_label() const {
+        char buf[256];
+        if (!::computer_get_label(&h_, buf, sizeof buf)) return std::nullopt;
+        return std::string(buf);
+    }
+};
+class command_block {
+    cc_command_block h_;
+
+public:
+    command_block() { h_.name[0] = 0; }
+    explicit command_block(const cc_command_block& h) : h_(h) {}
+    static command_block find() {
+        command_block d;
+        ::command_block_find(&d.h_);
+        return d;
+    }
+    static std::vector<command_block> find_all() {
+        std::vector<cc_command_block> hs(64);
+        int n = ::command_block_find_all(hs.data(), 64);
+        std::vector<command_block> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(command_block(hs[i]));
+        return r;
+    }
+    static command_block wrap(const std::string& name) {
+        command_block d;
+        ::command_block_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const command_block* operator->() const { return this; }
+    const command_block& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_command_block* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::command_block_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::string get_command() const {
+        char buf[1024];
+        if (!::command_block_get_command(&h_, buf, sizeof buf)) return std::string();
+        return std::string(buf);
+    }
+    void set_command(const std::string& command) const { ::command_block_set_command(&h_, command.c_str()); }
+    std::pair<bool, std::string> run_command() const {
+        char buf[512];
+        bool ok = ::command_block_run_command(&h_, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+};
+class quantum_relay {
+    cc_quantum_relay h_;
+
+public:
+    quantum_relay() { h_.name[0] = 0; }
+    explicit quantum_relay(const cc_quantum_relay& h) : h_(h) {}
+    static quantum_relay find() {
+        quantum_relay d;
+        ::quantum_relay_find(&d.h_);
+        return d;
+    }
+    static std::vector<quantum_relay> find_all() {
+        std::vector<cc_quantum_relay> hs(64);
+        int n = ::quantum_relay_find_all(hs.data(), 64);
+        std::vector<quantum_relay> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(quantum_relay(hs[i]));
+        return r;
+    }
+    static quantum_relay wrap(const std::string& name) {
+        quantum_relay d;
+        ::quantum_relay_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const quantum_relay* operator->() const { return this; }
+    const quantum_relay& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_quantum_relay* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::quantum_relay_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    bool is_enabled() const { return ::quantum_relay_is_enabled(&h_); }
+    void set_enabled(bool on) const { ::quantum_relay_set_enabled(&h_, on); }
+    value get_stats() const { return value(::quantum_relay_get_stats(&h_)); }
+};
+class workbench {
+    cc_workbench h_;
+
+public:
+    workbench() { h_.name[0] = 0; }
+    explicit workbench(const cc_workbench& h) : h_(h) {}
+    static workbench find() {
+        workbench d;
+        ::workbench_find(&d.h_);
+        return d;
+    }
+    static std::vector<workbench> find_all() {
+        std::vector<cc_workbench> hs(64);
+        int n = ::workbench_find_all(hs.data(), 64);
+        std::vector<workbench> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(workbench(hs[i]));
+        return r;
+    }
+    static workbench wrap(const std::string& name) {
+        workbench d;
+        ::workbench_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const workbench* operator->() const { return this; }
+    const workbench& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_workbench* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::workbench_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::pair<bool, std::string> craft(int count = 0) const {
+        char buf[512];
+        bool ok = ::workbench_craft(&h_, count, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+};
+class inventory {
+    cc_inventory h_;
+
+public:
+    inventory() { h_.name[0] = 0; }
+    explicit inventory(const cc_inventory& h) : h_(h) {}
+    static inventory find() {
+        inventory d;
+        ::inventory_find(&d.h_);
+        return d;
+    }
+    static std::vector<inventory> find_all() {
+        std::vector<cc_inventory> hs(64);
+        int n = ::inventory_find_all(hs.data(), 64);
+        std::vector<inventory> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(inventory(hs[i]));
+        return r;
+    }
+    static inventory wrap(const std::string& name) {
+        inventory d;
+        ::inventory_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const inventory* operator->() const { return this; }
+    const inventory& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_inventory* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::inventory_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    int size() const { return ::inventory_size(&h_); }
+    std::vector<item> list() const {
+        std::vector<cc_item> raw(256);
+        int n = ::inventory_list(&h_, raw.data(), 256);
+        std::vector<item> r;
+        for (int i = 0; i < n && i < 256; i++) r.push_back(item{raw[i].slot, std::string(raw[i].name), raw[i].count, value(raw[i].detail)});
+        return r;
+    }
+    std::optional<item> get_item_detail(int slot) const {
+        cc_item raw;
+        if (!::inventory_get_item_detail(&h_, slot, &raw)) return std::nullopt;
+        return item{raw.slot, std::string(raw.name), raw.count, value(raw.detail)};
+    }
+    int get_item_limit(int slot) const { return ::inventory_get_item_limit(&h_, slot); }
+    int push_items(const std::string& to_name, int from_slot, int limit = 0, int to_slot = 0) const { return ::inventory_push_items(&h_, to_name.c_str(), from_slot, limit, to_slot); }
+    int pull_items(const std::string& from_name, int from_slot, int limit = 0, int to_slot = 0) const { return ::inventory_pull_items(&h_, from_name.c_str(), from_slot, limit, to_slot); }
+};
+class fluid_storage {
+    cc_fluid_storage h_;
+
+public:
+    fluid_storage() { h_.name[0] = 0; }
+    explicit fluid_storage(const cc_fluid_storage& h) : h_(h) {}
+    static fluid_storage find() {
+        fluid_storage d;
+        ::fluid_storage_find(&d.h_);
+        return d;
+    }
+    static std::vector<fluid_storage> find_all() {
+        std::vector<cc_fluid_storage> hs(64);
+        int n = ::fluid_storage_find_all(hs.data(), 64);
+        std::vector<fluid_storage> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(fluid_storage(hs[i]));
+        return r;
+    }
+    static fluid_storage wrap(const std::string& name) {
+        fluid_storage d;
+        ::fluid_storage_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const fluid_storage* operator->() const { return this; }
+    const fluid_storage& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_fluid_storage* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::fluid_storage_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::vector<fluid> tanks() const {
+        std::vector<cc_fluid> raw(64);
+        int n = ::fluid_storage_tanks(&h_, raw.data(), 64);
+        std::vector<fluid> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(fluid{std::string(raw[i].name), raw[i].amount});
+        return r;
+    }
+    int push_fluid(const std::string& to_name, int limit = 0, const std::string& fluid_name = "") const { return ::fluid_storage_push_fluid(&h_, to_name.c_str(), limit, fluid_name.empty() ? nullptr : fluid_name.c_str()); }
+    int pull_fluid(const std::string& from_name, int limit = 0, const std::string& fluid_name = "") const { return ::fluid_storage_pull_fluid(&h_, from_name.c_str(), limit, fluid_name.empty() ? nullptr : fluid_name.c_str()); }
+};
+class energy_storage {
+    cc_energy_storage h_;
+
+public:
+    energy_storage() { h_.name[0] = 0; }
+    explicit energy_storage(const cc_energy_storage& h) : h_(h) {}
+    static energy_storage find() {
+        energy_storage d;
+        ::energy_storage_find(&d.h_);
+        return d;
+    }
+    static std::vector<energy_storage> find_all() {
+        std::vector<cc_energy_storage> hs(64);
+        int n = ::energy_storage_find_all(hs.data(), 64);
+        std::vector<energy_storage> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(energy_storage(hs[i]));
+        return r;
+    }
+    static energy_storage wrap(const std::string& name) {
+        energy_storage d;
+        ::energy_storage_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const energy_storage* operator->() const { return this; }
+    const energy_storage& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_energy_storage* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::energy_storage_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    long long get_energy() const { return ::energy_storage_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::energy_storage_get_energy_capacity(&h_); }
+};
+struct amplitude {
+    double re, im;
+};
+struct circuit_result {
+    std::vector<std::string> measurements;
+    int gates = 0;
+};
+struct partner {
+    int x, y, z;
+    std::string dimension;
+};
+struct entity {
+    std::string name, type;
+    double x, y, z, distance;
+};
+struct field_targets {
+    bool items, mobs, players;
+};
+class solar_panel {
+    cc_solar_panel h_;
+
+public:
+    solar_panel() { h_.name[0] = 0; }
+    explicit solar_panel(const cc_solar_panel& h) : h_(h) {}
+    static solar_panel find() {
+        solar_panel d;
+        ::solar_panel_find(&d.h_);
+        return d;
+    }
+    static std::vector<solar_panel> find_all() {
+        std::vector<cc_solar_panel> hs(64);
+        int n = ::solar_panel_find_all(hs.data(), 64);
+        std::vector<solar_panel> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(solar_panel(hs[i]));
+        return r;
+    }
+    static solar_panel wrap(const std::string& name) {
+        solar_panel d;
+        ::solar_panel_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const solar_panel* operator->() const { return this; }
+    const solar_panel& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_solar_panel* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::solar_panel_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    int get_output() const { return ::solar_panel_get_output(&h_); }
+    int get_light() const { return ::solar_panel_get_light(&h_); }
+    bool can_see_sky() const { return ::solar_panel_can_see_sky(&h_); }
+    long long get_energy() const { return ::solar_panel_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::solar_panel_get_energy_capacity(&h_); }
+};
+class capacitor {
+    cc_capacitor h_;
+
+public:
+    capacitor() { h_.name[0] = 0; }
+    explicit capacitor(const cc_capacitor& h) : h_(h) {}
+    static capacitor find() {
+        capacitor d;
+        ::capacitor_find(&d.h_);
+        return d;
+    }
+    static std::vector<capacitor> find_all() {
+        std::vector<cc_capacitor> hs(64);
+        int n = ::capacitor_find_all(hs.data(), 64);
+        std::vector<capacitor> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(capacitor(hs[i]));
+        return r;
+    }
+    static capacitor wrap(const std::string& name) {
+        capacitor d;
+        ::capacitor_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const capacitor* operator->() const { return this; }
+    const capacitor& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_capacitor* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::capacitor_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    long long get_energy() const { return ::capacitor_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::capacitor_get_energy_capacity(&h_); }
+    double get_fill() const { return ::capacitor_get_fill(&h_); }
+    long long get_input_rate() const { return ::capacitor_get_input_rate(&h_); }
+    long long get_output_rate() const { return ::capacitor_get_output_rate(&h_); }
+    void set_output(const std::string& side, bool on) const { ::capacitor_set_output(&h_, side.c_str(), on); }
+    bool get_output(const std::string& side) const { return ::capacitor_get_output(&h_, side.c_str()); }
+    cc_capacitor_outputs get_outputs() const {
+        cc_capacitor_outputs o;
+        ::capacitor_get_outputs(&h_, &o);
+        return o;
+    }
+};
+class fusion_reactor {
+    cc_fusion_reactor h_;
+
+public:
+    fusion_reactor() { h_.name[0] = 0; }
+    explicit fusion_reactor(const cc_fusion_reactor& h) : h_(h) {}
+    static fusion_reactor find() {
+        fusion_reactor d;
+        ::fusion_reactor_find(&d.h_);
+        return d;
+    }
+    static std::vector<fusion_reactor> find_all() {
+        std::vector<cc_fusion_reactor> hs(64);
+        int n = ::fusion_reactor_find_all(hs.data(), 64);
+        std::vector<fusion_reactor> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(fusion_reactor(hs[i]));
+        return r;
+    }
+    static fusion_reactor wrap(const std::string& name) {
+        fusion_reactor d;
+        ::fusion_reactor_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const fusion_reactor* operator->() const { return this; }
+    const fusion_reactor& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_fusion_reactor* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::fusion_reactor_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::pair<bool, std::string> ignite() const {
+        char buf[256];
+        bool ok = ::fusion_reactor_ignite(&h_, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    void scram() const { ::fusion_reactor_scram(&h_); }
+    bool is_ignited() const { return ::fusion_reactor_is_ignited(&h_); }
+    double get_temperature() const { return ::fusion_reactor_get_temperature(&h_); }
+    double get_density() const { return ::fusion_reactor_get_density(&h_); }
+    double get_field_strength() const { return ::fusion_reactor_get_field_strength(&h_); }
+    double get_field_target() const { return ::fusion_reactor_get_field_target(&h_); }
+    void set_field_strength(double value) const { ::fusion_reactor_set_field_strength(&h_, value); }
+    double get_required_field() const { return ::fusion_reactor_get_required_field(&h_); }
+    double get_stability() const { return ::fusion_reactor_get_stability(&h_); }
+    double get_heating() const { return ::fusion_reactor_get_heating(&h_); }
+    void set_heating(double value) const { ::fusion_reactor_set_heating(&h_, value); }
+    double get_injection_rate() const { return ::fusion_reactor_get_injection_rate(&h_); }
+    void set_injection_rate(double value) const { ::fusion_reactor_set_injection_rate(&h_, value); }
+    double get_reaction_rate() const { return ::fusion_reactor_get_reaction_rate(&h_); }
+    double get_power_output() const { return ::fusion_reactor_get_power_output(&h_); }
+    double get_net_output() const { return ::fusion_reactor_get_net_output(&h_); }
+    long long get_energy() const { return ::fusion_reactor_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::fusion_reactor_get_energy_capacity(&h_); }
+    long long get_fuel() const { return ::fusion_reactor_get_fuel(&h_); }
+    int get_coils() const { return ::fusion_reactor_get_coils(&h_); }
+};
+class quantum_processor {
+    cc_quantum_processor h_;
+
+public:
+    quantum_processor() { h_.name[0] = 0; }
+    explicit quantum_processor(const cc_quantum_processor& h) : h_(h) {}
+    static quantum_processor find() {
+        quantum_processor d;
+        ::quantum_processor_find(&d.h_);
+        return d;
+    }
+    static std::vector<quantum_processor> find_all() {
+        std::vector<cc_quantum_processor> hs(64);
+        int n = ::quantum_processor_find_all(hs.data(), 64);
+        std::vector<quantum_processor> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(quantum_processor(hs[i]));
+        return r;
+    }
+    static quantum_processor wrap(const std::string& name) {
+        quantum_processor d;
+        ::quantum_processor_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const quantum_processor* operator->() const { return this; }
+    const quantum_processor& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_quantum_processor* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::quantum_processor_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void reset(int qubits) const { ::quantum_processor_reset(&h_, qubits); }
+    int get_qubits() const { return ::quantum_processor_get_qubits(&h_); }
+    void h(int q) const { ::quantum_processor_h(&h_, q); }
+    void x(int q) const { ::quantum_processor_x(&h_, q); }
+    void y(int q) const { ::quantum_processor_y(&h_, q); }
+    void z(int q) const { ::quantum_processor_z(&h_, q); }
+    void s(int q) const { ::quantum_processor_s(&h_, q); }
+    void t(int q) const { ::quantum_processor_t(&h_, q); }
+    void rx(int q, double angle) const { ::quantum_processor_rx(&h_, q, angle); }
+    void ry(int q, double angle) const { ::quantum_processor_ry(&h_, q, angle); }
+    void rz(int q, double angle) const { ::quantum_processor_rz(&h_, q, angle); }
+    void cnot(int control, int target) const { ::quantum_processor_cnot(&h_, control, target); }
+    void cz(int a, int b) const { ::quantum_processor_cz(&h_, a, b); }
+    void swap(int a, int b) const { ::quantum_processor_swap(&h_, a, b); }
+    void toffoli(int a, int b, int target) const { ::quantum_processor_toffoli(&h_, a, b, target); }
+    int measure(int q) const { return ::quantum_processor_measure(&h_, q); }
+    std::string measure_all() const {
+        char buf[32];
+        if (!::quantum_processor_measure_all(&h_, buf, sizeof buf)) return std::string();
+        return std::string(buf);
+    }
+    double get_probability(int q) const { return ::quantum_processor_get_probability(&h_, q); }
+    std::vector<double> get_probabilities() const {
+        std::vector<double> r(4096);
+        int n = ::quantum_processor_get_probabilities(&h_, r.data(), 4096);
+        r.resize(n < 4096 ? n : 4096);
+        return r;
+    }
+    std::vector<amplitude> get_amplitudes() const {
+        std::vector<cc_amplitude> raw(4096);
+        int n = ::quantum_processor_get_amplitudes(&h_, raw.data(), 4096);
+        std::vector<amplitude> r;
+        for (int i = 0; i < n && i < 4096; i++) r.push_back(amplitude{raw[i].re, raw[i].im});
+        return r;
+    }
+    circuit_result run(const std::string& circuit) const {
+        static cc_circuit_result raw;
+        ::quantum_processor_run(&h_, circuit.c_str(), &raw);
+        circuit_result r;
+        r.gates = raw.gates;
+        for (int i = 0; i < raw.count && i < 64; i++) r.measurements.push_back(std::string(raw.measurements[i]));
+        return r;
+    }
+    int random(int bits) const { return ::quantum_processor_random(&h_, bits); }
+    long long get_energy() const { return ::quantum_processor_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::quantum_processor_get_energy_capacity(&h_); }
+};
+class quantum_link {
+    cc_quantum_link h_;
+
+public:
+    quantum_link() { h_.name[0] = 0; }
+    explicit quantum_link(const cc_quantum_link& h) : h_(h) {}
+    static quantum_link find() {
+        quantum_link d;
+        ::quantum_link_find(&d.h_);
+        return d;
+    }
+    static std::vector<quantum_link> find_all() {
+        std::vector<cc_quantum_link> hs(64);
+        int n = ::quantum_link_find_all(hs.data(), 64);
+        std::vector<quantum_link> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(quantum_link(hs[i]));
+        return r;
+    }
+    static quantum_link wrap(const std::string& name) {
+        quantum_link d;
+        ::quantum_link_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const quantum_link* operator->() const { return this; }
+    const quantum_link& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_quantum_link* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::quantum_link_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    bool is_linked() const { return ::quantum_link_is_linked(&h_); }
+    std::optional<partner> get_partner() const {
+        cc_partner p;
+        if (!::quantum_link_get_partner(&h_, &p)) return std::nullopt;
+        return partner{p.x, p.y, p.z, std::string(p.dimension)};
+    }
+    bool send(const std::string& message) const { return ::quantum_link_send(&h_, message.c_str()); }
+    bool send(const value& message) const { return ::quantum_link_send_value(&h_, message.v); }
+    std::pair<int, std::string> transfer_items(int limit = 0) const {
+        char buf[256];
+        int n = ::quantum_link_transfer_items(&h_, limit, buf, sizeof buf);
+        return {n, std::string(buf)};
+    }
+    long long transfer_energy(long long amount) const { return ::quantum_link_transfer_energy(&h_, amount); }
+    std::vector<item> get_items() const {
+        std::vector<cc_item> raw(64);
+        int n = ::quantum_link_get_items(&h_, raw.data(), 64);
+        std::vector<item> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(item{raw[i].slot, std::string(raw[i].name), raw[i].count, value(raw[i].detail)});
+        return r;
+    }
+    long long get_energy() const { return ::quantum_link_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::quantum_link_get_energy_capacity(&h_); }
+};
+class particle_collider {
+    cc_particle_collider h_;
+
+public:
+    particle_collider() { h_.name[0] = 0; }
+    explicit particle_collider(const cc_particle_collider& h) : h_(h) {}
+    static particle_collider find() {
+        particle_collider d;
+        ::particle_collider_find(&d.h_);
+        return d;
+    }
+    static std::vector<particle_collider> find_all() {
+        std::vector<cc_particle_collider> hs(64);
+        int n = ::particle_collider_find_all(hs.data(), 64);
+        std::vector<particle_collider> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(particle_collider(hs[i]));
+        return r;
+    }
+    static particle_collider wrap(const std::string& name) {
+        particle_collider d;
+        ::particle_collider_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const particle_collider* operator->() const { return this; }
+    const particle_collider& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_particle_collider* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::particle_collider_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::pair<bool, std::string> is_ring_complete() const {
+        char buf[256];
+        bool ok = ::particle_collider_is_ring_complete(&h_, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    int get_ring_length() const { return ::particle_collider_get_ring_length(&h_); }
+    double get_max_energy() const { return ::particle_collider_get_max_energy(&h_); }
+    double get_beam_energy() const { return ::particle_collider_get_beam_energy(&h_); }
+    void set_beam_energy(double tev) const { ::particle_collider_set_beam_energy(&h_, tev); }
+    long long get_collision_cost() const { return ::particle_collider_get_collision_cost(&h_); }
+    bool is_busy() const { return ::particle_collider_is_busy(&h_); }
+    std::pair<bool, std::string> collide() const {
+        char buf[256];
+        bool ok = ::particle_collider_collide(&h_, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    std::optional<collision> get_last_collision() const {
+        static cc_collision raw;
+        if (!::particle_collider_get_last_collision(&h_, &raw)) return std::nullopt;
+        return make_collision(raw);
+    }
+    long long get_energy() const { return ::particle_collider_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::particle_collider_get_energy_capacity(&h_); }
+};
+class field_generator {
+    cc_field_generator h_;
+
+public:
+    field_generator() { h_.name[0] = 0; }
+    explicit field_generator(const cc_field_generator& h) : h_(h) {}
+    static field_generator find() {
+        field_generator d;
+        ::field_generator_find(&d.h_);
+        return d;
+    }
+    static std::vector<field_generator> find_all() {
+        std::vector<cc_field_generator> hs(64);
+        int n = ::field_generator_find_all(hs.data(), 64);
+        std::vector<field_generator> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(field_generator(hs[i]));
+        return r;
+    }
+    static field_generator wrap(const std::string& name) {
+        field_generator d;
+        ::field_generator_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const field_generator* operator->() const { return this; }
+    const field_generator& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_field_generator* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::field_generator_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void set_mode(const std::string& mode) const { ::field_generator_set_mode(&h_, mode.c_str()); }
+    std::string get_mode() const {
+        char buf[64];
+        if (!::field_generator_get_mode(&h_, buf, sizeof buf)) return std::string();
+        return std::string(buf);
+    }
+    void set_radius(int blocks) const { ::field_generator_set_radius(&h_, blocks); }
+    int get_radius() const { return ::field_generator_get_radius(&h_); }
+    void set_strength(double value) const { ::field_generator_set_strength(&h_, value); }
+    double get_strength() const { return ::field_generator_get_strength(&h_); }
+    void set_targets(bool items, bool mobs, bool players) const { ::field_generator_set_targets(&h_, items, mobs, players); }
+    field_targets get_targets() const {
+        bool i = false, m = false, p = false;
+        ::field_generator_get_targets(&h_, &i, &m, &p);
+        return field_targets{i, m, p};
+    }
+    bool is_active() const { return ::field_generator_is_active(&h_); }
+    long long get_cost() const { return ::field_generator_get_cost(&h_); }
+    std::vector<entity> get_entities() const {
+        std::vector<cc_entity> raw(128);
+        int n = ::field_generator_get_entities(&h_, raw.data(), 128);
+        std::vector<entity> r;
+        for (int i = 0; i < n && i < 128; i++) r.push_back(entity{std::string(raw[i].name), std::string(raw[i].type), raw[i].x, raw[i].y, raw[i].z, raw[i].distance});
+        return r;
+    }
+    long long get_energy() const { return ::field_generator_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::field_generator_get_energy_capacity(&h_); }
+};
+class ar_controller {
+    cc_ar_controller h_;
+
+public:
+    ar_controller() { h_.name[0] = 0; }
+    explicit ar_controller(const cc_ar_controller& h) : h_(h) {}
+    static ar_controller find() {
+        ar_controller d;
+        ::ar_controller_find(&d.h_);
+        return d;
+    }
+    static std::vector<ar_controller> find_all() {
+        std::vector<cc_ar_controller> hs(64);
+        int n = ::ar_controller_find_all(hs.data(), 64);
+        std::vector<ar_controller> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(ar_controller(hs[i]));
+        return r;
+    }
+    static ar_controller wrap(const std::string& name) {
+        ar_controller d;
+        ::ar_controller_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const ar_controller* operator->() const { return this; }
+    const ar_controller& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_ar_controller* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::ar_controller_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void clear() const { ::ar_controller_clear(&h_); }
+    int add_text(double x, double y, const std::string& text, int colour = -1, double scale = -1) const { return ::ar_controller_add_text(&h_, x, y, text.c_str(), colour, scale); }
+    int add_rect(double x, double y, double width, double height, int colour = -1, double alpha = -1) const { return ::ar_controller_add_rect(&h_, x, y, width, height, colour, alpha); }
+    int add_line(double x1, double y1, double x2, double y2, int colour = -1) const { return ::ar_controller_add_line(&h_, x1, y1, x2, y2, colour); }
+    int add_bar(double x, double y, double width, double height, double value, int colour = -1, int background = -1) const { return ::ar_controller_add_bar(&h_, x, y, width, height, value, colour, background); }
+    void set_text(int id, const std::string& text) const { ::ar_controller_set_text(&h_, id, text.c_str()); }
+    void set_value(int id, double value) const { ::ar_controller_set_value(&h_, id, value); }
+    void set_colour(int id, int colour) const { ::ar_controller_set_colour(&h_, id, colour); }
+    void set_color(int id, int colour) const { ::ar_controller_set_colour(&h_, id, colour); }
+    void move(int id, double x, double y) const { ::ar_controller_move(&h_, id, x, y); }
+    bool remove(int id) const { return ::ar_controller_remove(&h_, id); }
+    void set_visible(bool on) const { ::ar_controller_set_visible(&h_, on); }
+    bool is_visible() const { return ::ar_controller_is_visible(&h_); }
+    std::vector<std::string> get_players() const {
+        static char names[64][64];
+        int n = ::ar_controller_get_players(&h_, names, 64);
+        std::vector<std::string> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(names[i]);
+        return r;
+    }
+    std::pair<int, int> get_size() const {
+        int w = 0, h = 0;
+        ::ar_controller_get_size(&h_, &w, &h);
+        return {w, h};
+    }
+    int get_element_count() const { return ::ar_controller_get_element_count(&h_); }
+};
+struct fuel_rod {
+    int slot;
+    double burnup;
+};
+struct grid_device {
+    std::string name, type;
+};
+struct recipe {
+    std::vector<item> inputs;
+    item output;
+    long long energy = 0;
+    int time = 0;
+};
+class boiler {
+    cc_boiler h_;
+
+public:
+    boiler() { h_.name[0] = 0; }
+    explicit boiler(const cc_boiler& h) : h_(h) {}
+    static boiler find() {
+        boiler d;
+        ::boiler_find(&d.h_);
+        return d;
+    }
+    static std::vector<boiler> find_all() {
+        std::vector<cc_boiler> hs(64);
+        int n = ::boiler_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::boiler_find_all(hs.data(), n);
+        }
+        std::vector<boiler> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(boiler(hs[i]));
+        return r;
+    }
+    static boiler wrap(const std::string& name) {
+        boiler d;
+        ::boiler_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const boiler* operator->() const { return this; }
+    const boiler& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_boiler* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::boiler_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    double get_temperature() const { return ::boiler_get_temperature(&h_); }
+    int get_steam_rate() const { return ::boiler_get_steam_rate(&h_); }
+    double get_burn_rate() const { return ::boiler_get_burn_rate(&h_); }
+    void set_burn_rate(double rate) const { ::boiler_set_burn_rate(&h_, rate); }
+    int get_water_sources() const { return ::boiler_get_water_sources(&h_); }
+    int get_lava_sources() const { return ::boiler_get_lava_sources(&h_); }
+    std::optional<item> get_fuel() const {
+        cc_item raw;
+        if (!::boiler_get_fuel(&h_, &raw)) return std::nullopt;
+        return item{raw.slot, std::string(raw.name), raw.count, value(raw.detail)};
+    }
+    int get_burn_time() const { return ::boiler_get_burn_time(&h_); }
+};
+class steam_turbine {
+    cc_steam_turbine h_;
+
+public:
+    steam_turbine() { h_.name[0] = 0; }
+    explicit steam_turbine(const cc_steam_turbine& h) : h_(h) {}
+    static steam_turbine find() {
+        steam_turbine d;
+        ::steam_turbine_find(&d.h_);
+        return d;
+    }
+    static std::vector<steam_turbine> find_all() {
+        std::vector<cc_steam_turbine> hs(64);
+        int n = ::steam_turbine_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::steam_turbine_find_all(hs.data(), n);
+        }
+        std::vector<steam_turbine> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(steam_turbine(hs[i]));
+        return r;
+    }
+    static steam_turbine wrap(const std::string& name) {
+        steam_turbine d;
+        ::steam_turbine_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const steam_turbine* operator->() const { return this; }
+    const steam_turbine& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_steam_turbine* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::steam_turbine_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    double get_rotor_speed() const { return ::steam_turbine_get_rotor_speed(&h_); }
+    int get_steam_rate() const { return ::steam_turbine_get_steam_rate(&h_); }
+    double get_valve() const { return ::steam_turbine_get_valve(&h_); }
+    void set_valve(double value) const { ::steam_turbine_set_valve(&h_, value); }
+    double get_load() const { return ::steam_turbine_get_load(&h_); }
+    void set_load(double value) const { ::steam_turbine_set_load(&h_, value); }
+    double get_efficiency() const { return ::steam_turbine_get_efficiency(&h_); }
+    long long get_output() const { return ::steam_turbine_get_output(&h_); }
+    bool is_tripped() const { return ::steam_turbine_is_tripped(&h_); }
+    bool reset() const { return ::steam_turbine_reset(&h_); }
+    long long get_energy() const { return ::steam_turbine_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::steam_turbine_get_energy_capacity(&h_); }
+};
+class wind_turbine {
+    cc_wind_turbine h_;
+
+public:
+    wind_turbine() { h_.name[0] = 0; }
+    explicit wind_turbine(const cc_wind_turbine& h) : h_(h) {}
+    static wind_turbine find() {
+        wind_turbine d;
+        ::wind_turbine_find(&d.h_);
+        return d;
+    }
+    static std::vector<wind_turbine> find_all() {
+        std::vector<cc_wind_turbine> hs(64);
+        int n = ::wind_turbine_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::wind_turbine_find_all(hs.data(), n);
+        }
+        std::vector<wind_turbine> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(wind_turbine(hs[i]));
+        return r;
+    }
+    static wind_turbine wrap(const std::string& name) {
+        wind_turbine d;
+        ::wind_turbine_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const wind_turbine* operator->() const { return this; }
+    const wind_turbine& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_wind_turbine* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::wind_turbine_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    double get_wind_speed() const { return ::wind_turbine_get_wind_speed(&h_); }
+    double get_rotor_speed() const { return ::wind_turbine_get_rotor_speed(&h_); }
+    double get_pitch() const { return ::wind_turbine_get_pitch(&h_); }
+    void set_pitch(double degrees) const { ::wind_turbine_set_pitch(&h_, degrees); }
+    bool get_brake() const { return ::wind_turbine_get_brake(&h_); }
+    void set_brake(bool on) const { ::wind_turbine_set_brake(&h_, on); }
+    long long get_output() const { return ::wind_turbine_get_output(&h_); }
+    double get_damage() const { return ::wind_turbine_get_damage(&h_); }
+    bool is_broken() const { return ::wind_turbine_is_broken(&h_); }
+    double get_obstruction() const { return ::wind_turbine_get_obstruction(&h_); }
+    double get_blade_length() const { return ::wind_turbine_get_blade_length(&h_); }
+    double blade_length() const { return ::wind_turbine_get_blade_length(&h_); }
+    double get_rated_speed() const { return ::wind_turbine_get_rated_speed(&h_); }
+    double rated_speed() const { return ::wind_turbine_get_rated_speed(&h_); }
+    long long get_rated_power() const { return ::wind_turbine_get_rated_power(&h_); }
+    long long rated_power() const { return ::wind_turbine_get_rated_power(&h_); }
+    long long get_energy() const { return ::wind_turbine_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::wind_turbine_get_energy_capacity(&h_); }
+};
+class hydro_turbine {
+    cc_hydro_turbine h_;
+
+public:
+    hydro_turbine() { h_.name[0] = 0; }
+    explicit hydro_turbine(const cc_hydro_turbine& h) : h_(h) {}
+    static hydro_turbine find() {
+        hydro_turbine d;
+        ::hydro_turbine_find(&d.h_);
+        return d;
+    }
+    static std::vector<hydro_turbine> find_all() {
+        std::vector<cc_hydro_turbine> hs(64);
+        int n = ::hydro_turbine_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::hydro_turbine_find_all(hs.data(), n);
+        }
+        std::vector<hydro_turbine> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(hydro_turbine(hs[i]));
+        return r;
+    }
+    static hydro_turbine wrap(const std::string& name) {
+        hydro_turbine d;
+        ::hydro_turbine_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const hydro_turbine* operator->() const { return this; }
+    const hydro_turbine& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_hydro_turbine* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::hydro_turbine_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    int get_flow() const { return ::hydro_turbine_get_flow(&h_); }
+    double get_gate() const { return ::hydro_turbine_get_gate(&h_); }
+    void set_gate(double value) const { ::hydro_turbine_set_gate(&h_, value); }
+    long long get_output() const { return ::hydro_turbine_get_output(&h_); }
+    long long get_energy() const { return ::hydro_turbine_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::hydro_turbine_get_energy_capacity(&h_); }
+};
+class fission_reactor {
+    cc_fission_reactor h_;
+
+public:
+    fission_reactor() { h_.name[0] = 0; }
+    explicit fission_reactor(const cc_fission_reactor& h) : h_(h) {}
+    static fission_reactor find() {
+        fission_reactor d;
+        ::fission_reactor_find(&d.h_);
+        return d;
+    }
+    static std::vector<fission_reactor> find_all() {
+        std::vector<cc_fission_reactor> hs(64);
+        int n = ::fission_reactor_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::fission_reactor_find_all(hs.data(), n);
+        }
+        std::vector<fission_reactor> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(fission_reactor(hs[i]));
+        return r;
+    }
+    static fission_reactor wrap(const std::string& name) {
+        fission_reactor d;
+        ::fission_reactor_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const fission_reactor* operator->() const { return this; }
+    const fission_reactor& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_fission_reactor* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::fission_reactor_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    double get_control_rods() const { return ::fission_reactor_get_control_rods(&h_); }
+    void set_control_rods(double value) const { ::fission_reactor_set_control_rods(&h_, value); }
+    void scram() const { ::fission_reactor_scram(&h_); }
+    double get_power() const { return ::fission_reactor_get_power(&h_); }
+    double get_reactivity() const { return ::fission_reactor_get_reactivity(&h_); }
+    double get_temperature() const { return ::fission_reactor_get_temperature(&h_); }
+    double get_max_temperature() const { return ::fission_reactor_get_max_temperature(&h_); }
+    int get_steam_rate() const { return ::fission_reactor_get_steam_rate(&h_); }
+    double get_xenon() const { return ::fission_reactor_get_xenon(&h_); }
+    int get_fuel_rods() const { return ::fission_reactor_get_fuel_rods(&h_); }
+    std::vector<fuel_rod> get_fuel() const {
+        std::vector<cc_fuel_rod> raw(64);
+        int n = ::fission_reactor_get_fuel(&h_, raw.data(), 64);
+        std::vector<fuel_rod> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(fuel_rod{raw[i].slot, raw[i].burnup});
+        return r;
+    }
+    int get_coolant() const { return ::fission_reactor_get_coolant(&h_); }
+    int get_moderators() const { return ::fission_reactor_get_moderators(&h_); }
+    double get_shielding() const { return ::fission_reactor_get_shielding(&h_); }
+    double get_radiation() const { return ::fission_reactor_get_radiation(&h_); }
+};
+class rtg {
+    cc_rtg h_;
+
+public:
+    rtg() { h_.name[0] = 0; }
+    explicit rtg(const cc_rtg& h) : h_(h) {}
+    static rtg find() {
+        rtg d;
+        ::rtg_find(&d.h_);
+        return d;
+    }
+    static std::vector<rtg> find_all() {
+        std::vector<cc_rtg> hs(64);
+        int n = ::rtg_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::rtg_find_all(hs.data(), n);
+        }
+        std::vector<rtg> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(rtg(hs[i]));
+        return r;
+    }
+    static rtg wrap(const std::string& name) {
+        rtg d;
+        ::rtg_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const rtg* operator->() const { return this; }
+    const rtg& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_rtg* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::rtg_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    long long get_output() const { return ::rtg_get_output(&h_); }
+    int get_fuel_rods() const { return ::rtg_get_fuel_rods(&h_); }
+    double get_fuel_left() const { return ::rtg_get_fuel_left(&h_); }
+    long long get_energy() const { return ::rtg_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::rtg_get_energy_capacity(&h_); }
+};
+class battery_bank {
+    cc_battery_bank h_;
+
+public:
+    battery_bank() { h_.name[0] = 0; }
+    explicit battery_bank(const cc_battery_bank& h) : h_(h) {}
+    static battery_bank find() {
+        battery_bank d;
+        ::battery_bank_find(&d.h_);
+        return d;
+    }
+    static std::vector<battery_bank> find_all() {
+        std::vector<cc_battery_bank> hs(64);
+        int n = ::battery_bank_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::battery_bank_find_all(hs.data(), n);
+        }
+        std::vector<battery_bank> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(battery_bank(hs[i]));
+        return r;
+    }
+    static battery_bank wrap(const std::string& name) {
+        battery_bank d;
+        ::battery_bank_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const battery_bank* operator->() const { return this; }
+    const battery_bank& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_battery_bank* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::battery_bank_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    long long get_energy() const { return ::battery_bank_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::battery_bank_get_energy_capacity(&h_); }
+    double get_fill() const { return ::battery_bank_get_fill(&h_); }
+    long long get_input_rate() const { return ::battery_bank_get_input_rate(&h_); }
+    long long get_output_rate() const { return ::battery_bank_get_output_rate(&h_); }
+    std::string get_mode() const {
+        char buf[32];
+        if (!::battery_bank_get_mode(&h_, buf, sizeof buf)) return std::string();
+        return std::string(buf);
+    }
+    void set_mode(const std::string& mode) const { ::battery_bank_set_mode(&h_, mode.c_str()); }
+};
+class grid_interface {
+    cc_grid_interface h_;
+
+public:
+    grid_interface() { h_.name[0] = 0; }
+    explicit grid_interface(const cc_grid_interface& h) : h_(h) {}
+    static grid_interface find() {
+        grid_interface d;
+        ::grid_interface_find(&d.h_);
+        return d;
+    }
+    static std::vector<grid_interface> find_all() {
+        std::vector<cc_grid_interface> hs(64);
+        int n = ::grid_interface_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::grid_interface_find_all(hs.data(), n);
+        }
+        std::vector<grid_interface> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(grid_interface(hs[i]));
+        return r;
+    }
+    static grid_interface wrap(const std::string& name) {
+        grid_interface d;
+        ::grid_interface_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const grid_interface* operator->() const { return this; }
+    const grid_interface& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_grid_interface* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::grid_interface_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::vector<grid_device> get_devices() const {
+        std::vector<cc_grid_device> raw(64);
+        int n = ::grid_interface_get_devices(&h_, raw.data(), 64);
+        if (n > 64) {
+            raw.resize(n);
+            n = ::grid_interface_get_devices(&h_, raw.data(), n);
+        }
+        std::vector<grid_device> r;
+        for (int i = 0; i < n && i < (int)raw.size(); i++) r.push_back(grid_device{std::string(raw[i].name), std::string(raw[i].type)});
+        return r;
+    }
+    long long get_supply() const { return ::grid_interface_get_supply(&h_); }
+    long long get_demand() const { return ::grid_interface_get_demand(&h_); }
+    long long get_transfer() const { return ::grid_interface_get_transfer(&h_); }
+    long long get_stored() const { return ::grid_interface_get_stored(&h_); }
+    long long get_storage_capacity() const { return ::grid_interface_get_storage_capacity(&h_); }
+    long long get_limit() const { return ::grid_interface_get_limit(&h_); }
+    bool is_powered() const { return ::grid_interface_is_powered(&h_); }
+    int get_cable_count() const { return ::grid_interface_get_cable_count(&h_); }
+};
+class lamp {
+    cc_lamp h_;
+
+public:
+    lamp() { h_.name[0] = 0; }
+    explicit lamp(const cc_lamp& h) : h_(h) {}
+    static lamp find() {
+        lamp d;
+        ::lamp_find(&d.h_);
+        return d;
+    }
+    static std::vector<lamp> find_all() {
+        std::vector<cc_lamp> hs(64);
+        int n = ::lamp_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::lamp_find_all(hs.data(), n);
+        }
+        std::vector<lamp> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(lamp(hs[i]));
+        return r;
+    }
+    static lamp wrap(const std::string& name) {
+        lamp d;
+        ::lamp_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const lamp* operator->() const { return this; }
+    const lamp& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_lamp* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::lamp_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    void set_on(bool on) const { ::lamp_set_on(&h_, on); }
+    bool is_on() const { return ::lamp_is_on(&h_); }
+    void set_brightness(int level) const { ::lamp_set_brightness(&h_, level); }
+    int get_brightness() const { return ::lamp_get_brightness(&h_); }
+    void set_colour(int rgb) const { ::lamp_set_colour(&h_, rgb); }
+    void set_color(int rgb) const { ::lamp_set_colour(&h_, rgb); }
+    int get_colour() const { return ::lamp_get_colour(&h_); }
+    int get_color() const { return ::lamp_get_colour(&h_); }
+    bool is_powered() const { return ::lamp_is_powered(&h_); }
+    bool is_lit() const { return ::lamp_is_lit(&h_); }
+    std::string get_kind() const {
+        char buf[32];
+        if (!::lamp_get_kind(&h_, buf, sizeof buf)) return std::string();
+        return std::string(buf);
+    }
+    long long get_power_use() const { return ::lamp_get_power_use(&h_); }
+};
+class machine {
+    cc_machine h_;
+
+public:
+    machine() { h_.name[0] = 0; }
+    explicit machine(const cc_machine& h) : h_(h) {}
+    static machine find() {
+        machine d;
+        ::machine_find(&d.h_);
+        return d;
+    }
+    static std::vector<machine> find_all() {
+        std::vector<cc_machine> hs(64);
+        int n = ::machine_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::machine_find_all(hs.data(), n);
+        }
+        std::vector<machine> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(machine(hs[i]));
+        return r;
+    }
+    static machine wrap(const std::string& name) {
+        machine d;
+        ::machine_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const machine* operator->() const { return this; }
+    const machine& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_machine* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::machine_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::pair<bool, std::string> start(int count = 0) const {
+        char buf[256];
+        bool ok = ::machine_start(&h_, count, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    void stop() const { ::machine_stop(&h_); }
+    bool is_running() const { return ::machine_is_running(&h_); }
+    std::optional<int> get_remaining() const {
+        int n = ::machine_get_remaining(&h_);
+        if (n < 0) return std::nullopt;
+        return n;
+    }
+    double get_progress() const { return ::machine_get_progress(&h_); }
+    std::optional<recipe> get_recipe() const {
+        static cc_recipe raw;
+        if (!::machine_get_recipe(&h_, &raw)) return std::nullopt;
+        recipe r;
+        for (int i = 0; i < raw.input_count && i < 8; i++) r.inputs.push_back(item{raw.inputs[i].slot, std::string(raw.inputs[i].name), raw.inputs[i].count, value(raw.inputs[i].detail)});
+        r.output = item{raw.output.slot, std::string(raw.output.name), raw.output.count, value(raw.output.detail)};
+        r.energy = raw.energy;
+        r.time = raw.time;
+        return r;
+    }
+    std::vector<item> get_items() const {
+        std::vector<cc_item> raw(64);
+        int n = ::machine_get_items(&h_, raw.data(), 64);
+        std::vector<item> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(item{raw[i].slot, std::string(raw[i].name), raw[i].count, value(raw[i].detail)});
+        return r;
+    }
+    int get_made() const { return ::machine_get_made(&h_); }
+    long long get_energy_use() const { return ::machine_get_energy_use(&h_); }
+    long long get_energy() const { return ::machine_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::machine_get_energy_capacity(&h_); }
+};
+class centrifuge {
+    cc_centrifuge h_;
+
+public:
+    centrifuge() { h_.name[0] = 0; }
+    explicit centrifuge(const cc_centrifuge& h) : h_(h) {}
+    static centrifuge find() {
+        centrifuge d;
+        ::centrifuge_find(&d.h_);
+        return d;
+    }
+    static std::vector<centrifuge> find_all() {
+        std::vector<cc_centrifuge> hs(64);
+        int n = ::centrifuge_find_all(hs.data(), 64);
+        if (n > 64) {
+            hs.resize(n);
+            n = ::centrifuge_find_all(hs.data(), n);
+        }
+        std::vector<centrifuge> r;
+        for (int i = 0; i < n && i < (int)hs.size(); i++) r.push_back(centrifuge(hs[i]));
+        return r;
+    }
+    static centrifuge wrap(const std::string& name) {
+        centrifuge d;
+        ::centrifuge_wrap(&d.h_, name.c_str());
+        return d;
+    }
+    bool has_value() const { return h_.name[0] != 0; }
+    explicit operator bool() const { return h_.name[0] != 0; }
+    const centrifuge* operator->() const { return this; }
+    const centrifuge& operator*() const { return *this; }
+    std::string name() const { return std::string(h_.name); }
+    const cc_centrifuge* handle() const { return &h_; }
+    std::vector<value> call(const std::string& method, const std::vector<value>& args = {}, int max_results = 8) const {
+        std::vector<cc_value> in;
+        for (auto& a : args) in.push_back(a.v);
+        std::vector<cc_value> out(max_results);
+        int n = ::centrifuge_call(&h_, method.c_str(), (int)in.size(), in.data(), out.data(), max_results);
+        std::vector<value> r;
+        for (int i = 0; i < n && i < max_results; i++) r.push_back(value(out[i]));
+        return r;
+    }
+    std::pair<bool, std::string> start(int count = 0) const {
+        char buf[256];
+        bool ok = ::centrifuge_start(&h_, count, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    void stop() const { ::centrifuge_stop(&h_); }
+    bool is_running() const { return ::centrifuge_is_running(&h_); }
+    std::optional<int> get_remaining() const {
+        int n = ::centrifuge_get_remaining(&h_);
+        if (n < 0) return std::nullopt;
+        return n;
+    }
+    double get_progress() const { return ::centrifuge_get_progress(&h_); }
+    std::optional<recipe> get_recipe() const {
+        static cc_recipe raw;
+        if (!::centrifuge_get_recipe(&h_, &raw)) return std::nullopt;
+        recipe r;
+        for (int i = 0; i < raw.input_count && i < 8; i++) r.inputs.push_back(item{raw.inputs[i].slot, std::string(raw.inputs[i].name), raw.inputs[i].count, value(raw.inputs[i].detail)});
+        r.output = item{raw.output.slot, std::string(raw.output.name), raw.output.count, value(raw.output.detail)};
+        r.energy = raw.energy;
+        r.time = raw.time;
+        return r;
+    }
+    std::vector<item> get_items() const {
+        std::vector<cc_item> raw(64);
+        int n = ::centrifuge_get_items(&h_, raw.data(), 64);
+        std::vector<item> r;
+        for (int i = 0; i < n && i < 64; i++) r.push_back(item{raw[i].slot, std::string(raw[i].name), raw[i].count, value(raw[i].detail)});
+        return r;
+    }
+    int get_made() const { return ::centrifuge_get_made(&h_); }
+    long long get_energy_use() const { return ::centrifuge_get_energy_use(&h_); }
+    void set_speed(double rpm) const { ::centrifuge_set_speed(&h_, rpm); }
+    double get_speed() const { return ::centrifuge_get_speed(&h_); }
+    double get_target_speed() const { return ::centrifuge_get_target_speed(&h_); }
+    double get_vibration() const { return ::centrifuge_get_vibration(&h_); }
+    bool is_crashed() const { return ::centrifuge_is_crashed(&h_); }
+    std::pair<bool, std::string> repair() const {
+        char buf[256];
+        bool ok = ::centrifuge_repair(&h_, buf, sizeof buf);
+        return {ok, std::string(buf)};
+    }
+    long long get_energy() const { return ::centrifuge_get_energy(&h_); }
+    long long get_energy_capacity() const { return ::centrifuge_get_energy_capacity(&h_); }
+};
+
+namespace disk {
+inline bool is_present(const std::string& name) { return ::disk_is_present(name.c_str()); }
+inline std::optional<std::string> get_label(const std::string& name) {
+    char buf[256];
+    if (!::disk_get_label(name.c_str(), buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline void set_label(const std::string& name, const std::string& label = "") { ::disk_set_label(name.c_str(), label.empty() ? nullptr : label.c_str()); }
+inline bool has_data(const std::string& name) { return ::disk_has_data(name.c_str()); }
+inline std::optional<std::string> get_mount_path(const std::string& name) {
+    char buf[256];
+    if (!::disk_get_mount_path(name.c_str(), buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline bool has_audio(const std::string& name) { return ::disk_has_audio(name.c_str()); }
+inline std::optional<std::string> get_audio_title(const std::string& name) {
+    char buf[256];
+    if (!::disk_get_audio_title(name.c_str(), buf, sizeof buf)) return std::nullopt;
+    return std::string(buf);
+}
+inline void play_audio(const std::string& name) { ::disk_play_audio(name.c_str()); }
+inline void stop_audio(const std::string& name) { ::disk_stop_audio(name.c_str()); }
+inline void eject(const std::string& name) { ::disk_eject(name.c_str()); }
+inline int get_id(const std::string& name) { return ::disk_get_id(name.c_str()); }
+}
+
+namespace commands {
+inline std::pair<bool, std::vector<std::string>> exec(const std::string& command) {
+    std::vector<char> buf(8192);
+    bool ok = ::commands_exec(command.c_str(), buf.data(), buf.size());
+    std::vector<std::string> lines;
+    std::string all(buf.data());
+    size_t start = 0;
+    while (!all.empty() && start <= all.size()) {
+        size_t end = all.find('\n', start);
+        if (end == std::string::npos) end = all.size();
+        lines.push_back(all.substr(start, end - start));
+        start = end + 1;
+    }
+    return {ok, lines};
+}
+inline int exec_async(const std::string& command) { return ::commands_exec_async(command.c_str()); }
+inline std::vector<std::string> list() {
+    static char names[1024][64];
+    int n = ::commands_list(names, 1024);
+    std::vector<std::string> r;
+    for (int i = 0; i < n && i < 1024; i++) r.push_back(names[i]);
+    return r;
+}
+inline std::array<int, 3> get_block_position() {
+    int x = 0, y = 0, z = 0;
+    ::commands_get_block_position(&x, &y, &z);
+    return {x, y, z};
+}
+inline value get_block_info(int x, int y, int z) { return value(::commands_get_block_info(x, y, z)); }
+inline value get_block_infos(int x1, int y1, int z1, int x2, int y2, int z2) { return value(::commands_get_block_infos(x1, y1, z1, x2, y2, z2)); }
+}
+
+namespace pocket {
+inline std::pair<bool, std::string> equip_back() {
+    char buf[256];
+    bool ok = ::pocket_equip_back(buf, sizeof buf);
+    return {ok, std::string(buf)};
+}
+inline std::pair<bool, std::string> unequip_back() {
+    char buf[256];
+    bool ok = ::pocket_unequip_back(buf, sizeof buf);
+    return {ok, std::string(buf)};
+}
+}
+
+namespace clipboard {
+inline bool set(const std::string& text) { return ::clipboard_set(text.c_str()); }
+}
+}

@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,17): error CS0144: Cannot create an instance of the abstract type or interface 'Shape'

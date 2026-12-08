@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:4: error: bad operand types for binary operator '+'
+        int x = b + 1;
+                  ^
+  first type:  boolean
+  second type: int
+1 error

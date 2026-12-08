@@ -1,0 +1,18 @@
+open A
+use A
+open B
+use B
+close B
+close A
+42
+open C
+close C
+caught inside
+try
+finally
+loop 0
+fin 0
+fin 1
+loop 2
+fin 2
+--- stderr ---

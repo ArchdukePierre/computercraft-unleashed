@@ -1,0 +1,192 @@
+### zero_division
+def f(x):
+    return 10 / x
+print(f(2))
+print(f(0))
+### name_error
+print(undefined_name)
+### name_error_suggestion
+value = 1
+print(valeu)
+### type_error_add
+print('a' + 1)
+### type_error_call
+x = 5
+x()
+### attribute_error
+class A:
+    pass
+A().missing
+### attribute_error_none
+x = None
+x.upper()
+### index_error
+l = [1, 2]
+print(l[5])
+### key_error
+d = {'a': 1}
+print(d['b'])
+### value_error_int
+int('12x')
+### unbound_local
+x = 1
+def f():
+    print(x)
+    x = 2
+f()
+### recursion_limit
+def r(n):
+    return r(n + 1)
+r(0)
+### assertion
+assert 1 > 2, 'impossible'
+### custom_raise
+class Boom(Exception):
+    pass
+raise Boom('kaboom')
+### raise_from_trace
+try:
+    {}['x']
+except KeyError as e:
+    raise RuntimeError('wrapped') from e
+### context_trace
+try:
+    1 / 0
+except ZeroDivisionError:
+    print(undefined)
+### nested_calls_trace
+def a():
+    b()
+def b():
+    c()
+def c():
+    [][0]
+a()
+### method_trace
+class K:
+    def m(self):
+        return self.n()
+    def n(self):
+        raise ValueError('in n')
+K().m()
+### generator_trace
+def g():
+    yield 1
+    raise TypeError('gen fail')
+for v in g():
+    print(v)
+### lambda_trace
+f = lambda x: x / 0
+f(1)
+### comprehension_trace
+print([1 / x for x in [1, 0]])
+### system_exit_code
+import sys
+print('before')
+sys.exit(3)
+### system_exit_message
+raise SystemExit('stopping now')
+### keyboard_interrupt_class
+raise KeyboardInterrupt
+### stop_iteration
+it = iter([])
+next(it)
+### not_implemented
+raise NotImplementedError('todo')
+### too_many_args
+def f(a):
+    pass
+f(1, 2)
+### missing_args
+def f(a, b, c):
+    pass
+f(1)
+### unexpected_kw
+def f(a):
+    pass
+f(a=1, b=2)
+### unhashable
+s = {[1, 2]}
+### not_subscriptable
+x = 5
+x[0]
+### not_iterable
+for i in 42:
+    pass
+### unpack_error
+a, b = [1, 2, 3]
+### unpack_too_few
+a, b, c = (1, 2)
+### compare_error
+print(1 < 'a')
+### overflow_float
+print(2.0 ** 10000)
+### import_error
+import no_such_module_here
+### import_from_error
+from math import nope
+### module_attr
+import math
+math.nope
+### str_index
+'abc'[10]
+### dict_iter_change
+d = {1: 1}
+for k in d:
+    d[k + 1] = 1
+### list_remove_missing
+[1, 2].remove(3)
+### pop_empty
+[].pop()
+### exception_in_except
+try:
+    raise ValueError('first')
+except ValueError:
+    raise TypeError('second')
+### finally_runs
+try:
+    print('working')
+    raise RuntimeError('fail')
+finally:
+    print('cleanup')
+### syntax_missing_colon
+if True
+    print(1)
+### syntax_bad_indent
+def f():
+return 1
+### syntax_unexpected_indent
+x = 1
+    y = 2
+### syntax_unclosed_paren
+print((1, 2)
+### syntax_unclosed_string
+s = 'abc
+### syntax_invalid
+x = = 1
+### syntax_assign_literal
+1 = x
+### syntax_print_statement
+print 'hello'
+### syntax_return_outside
+return 5
+### syntax_break_outside
+break
+### syntax_dedent_mismatch
+if True:
+        x = 1
+    y = 2
+### syntax_keyword_arg_repeat
+f(a=1, a=2)
+### syntax_star_assign
+*a = [1]
+### syntax_nonlocal_module
+nonlocal x
+### syntax_tab_error
+if True:
+	x = 1
+        y = 2
+### syntax_unmatched_bracket
+x = [1, 2)
+### syntax_eof_in_block
+for i in range(3):

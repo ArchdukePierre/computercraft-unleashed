@@ -1,0 +1,1 @@
+11:12: cannot use t (variable of type T) as I value in variable declaration: T does not implement I (method M has pointer receiver)

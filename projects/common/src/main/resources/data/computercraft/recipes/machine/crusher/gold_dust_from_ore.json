@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "minecraft:gold_ore"
+    }
+  ],
+  "output": {
+    "item": "computercraft:gold_dust",
+    "count": 2
+  },
+  "energy": 2400,
+  "time": 100
+}

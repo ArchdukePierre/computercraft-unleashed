@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "docked=false,facing=north": {"model": "computercraft:block/turtle_dock"},
+        "docked=true,facing=north": {"model": "computercraft:block/turtle_dock_docked"},
+        "docked=false,facing=east": {"model": "computercraft:block/turtle_dock", "y": 90},
+        "docked=true,facing=east": {"model": "computercraft:block/turtle_dock_docked", "y": 90},
+        "docked=false,facing=south": {"model": "computercraft:block/turtle_dock", "y": 180},
+        "docked=true,facing=south": {"model": "computercraft:block/turtle_dock_docked", "y": 180},
+        "docked=false,facing=west": {"model": "computercraft:block/turtle_dock", "y": 270},
+        "docked=true,facing=west": {"model": "computercraft:block/turtle_dock_docked", "y": 270}
+    }
+}

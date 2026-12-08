@@ -1,0 +1,15 @@
+Rex says woof! ['sit', 'roll'] animalia animalia Animal('Rex') Rex Rex
+True True True False Dog
+['Dog', 'Animal', 'object']
+Vector(4, 6) Vector(2, 2) Vector(6, 8) Vector(9, 12) Vector(-3, -4) 5.0 True True 2 3 [3, 4] False
+{Vector(3, 4): 'b'} [Vector(1, 2), Vector(3, 4)] False Vector(3, 4)
+3 4
+25 77.0
+100 temperature temperature 100.0
+error: too cold
+1 2 3 3
+DBCA ['D', 'B', 'C', 'A', 'object']
+2 True False 2 called with (1, 2) True False
+True False default
+42 {'_celsius': 1}
+42 42

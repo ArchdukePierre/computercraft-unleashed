@@ -1,0 +1,45 @@
+5.0
+no error
+finally 2
+ValueError: zero!
+finally 0
+TypeError: unsupported operand type(s) for /: 'int' and 'str'
+finally x
+IndexError list index out of range
+KeyError 'b' KeyError('b')
+invalid literal for int() with base 10: 'abc'
+'NoneType' object has no attribute 'foo'
+name 'undefined_name' is not defined
+can only concatenate str (not "int") to str
+unsupported operand type(s) for +: 'int' and 'str'
+object of type 'int' has no len()
+'NoneType' object is not callable
+division by zero ('division by zero',)
+MyError 42 custom True
+outer KeyError('inner') True
+during ZeroDivisionError
+cleanup runs
+from try
+2
+loop 0
+loop finally 0
+loop finally 1
+loop 2
+loop finally 2
+No active exception to reraise
+assert: math is broken
+enter a
+using a
+exit a None
+enter b
+exit b KeyError
+after suppressed
+enter c
+enter d
+exit d ValueError
+exit c ValueError
+caught not suppressed
+TypeError() True
+('a', 1) ('a', 1) Exception('a', 1)
+True True True
+value 5

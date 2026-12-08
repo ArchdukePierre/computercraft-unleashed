@@ -1,0 +1,9 @@
+'hello\nworld\n' 12
+hello
+world
+
+['a\n', 'b\n', 'c'] False
+True
+ValueError: I/O operation on closed file
+b'ab' b'abc'
+Type help() for interactive help, or help(object) for help about object. _Printer

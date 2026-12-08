@@ -1,0 +1,17 @@
+(2 + 3 * -(-4)) = 14
+[] -> empty
+[0] -> single zero
+[5] -> single
+[1, 2, 1] -> bookends
+[1, 2, 3, 4] -> long
+[1, 2] -> other
+quadrant 4: 3 -2
+even two-digit
+1 x
+3 2 1 
+a1 b2 
+hello
+true
+1 5
+ref 6
+inner 3

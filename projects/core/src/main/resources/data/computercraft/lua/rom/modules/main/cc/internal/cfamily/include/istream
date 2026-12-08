@@ -1,0 +1,482 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <ostream>
+#include <string>
+#include <ctype.h>
+#include <limits.h>
+#include <float.h>
+namespace std {
+class istream : public ios_base {
+public:
+    streambuf* _M_ibuf;
+    streamsize _M_gcount;
+    explicit istream(streambuf* b) : _M_ibuf(b), _M_gcount(0) {}
+    istream(const istream&) = delete;
+    streambuf* rdbuf() const { return _M_ibuf; }
+    ostream* tie() const { return nullptr; }
+    ostream* tie(ostream*) { return nullptr; }
+    int _M_next() {
+        int c = _M_ibuf ? _M_ibuf->__getc() : -1;
+        if (c == -1) setstate(eofbit);
+        return c;
+    }
+    int _M_look() {
+        int c = _M_ibuf ? _M_ibuf->__peekc() : -1;
+        if (c == -1) setstate(eofbit);
+        return c;
+    }
+    bool _M_touch = false;
+    bool _M_sentry() {
+        if (!good()) {
+            setstate(failbit);
+            return false;
+        }
+        if (_M_flags & skipws) {
+            for (;;) {
+                int c = _M_look();
+                if (c == -1) {
+                    setstate(failbit);
+                    return false;
+                }
+                if (!isspace(c)) break;
+                _M_next();
+            }
+        }
+        return true;
+    }
+    int _M_number_text(char* buf, int max, bool isFloat) {
+        int n = 0;
+        fmtflags base = _M_flags & basefield;
+        int c = _M_look();
+        if ((c == '+' || c == '-') && n < max) {
+            buf[n++] = (char)c;
+            _M_next();
+            c = _M_look();
+        }
+        if (isFloat) {
+            bool digits = false;
+            while (c != -1 && isdigit(c) && n < max) {
+                buf[n++] = (char)c;
+                _M_next();
+                c = _M_look();
+                digits = true;
+            }
+            if (c == '.' && n < max) {
+                buf[n++] = (char)c;
+                _M_next();
+                c = _M_look();
+                while (c != -1 && isdigit(c) && n < max) {
+                    buf[n++] = (char)c;
+                    _M_next();
+                    c = _M_look();
+                    digits = true;
+                }
+            }
+            if (digits && (c == 'e' || c == 'E') && n < max) {
+                buf[n++] = (char)c;
+                _M_next();
+                c = _M_look();
+                if ((c == '+' || c == '-') && n < max) {
+                    buf[n++] = (char)c;
+                    _M_next();
+                    c = _M_look();
+                }
+                while (c != -1 && isdigit(c) && n < max) {
+                    buf[n++] = (char)c;
+                    _M_next();
+                    c = _M_look();
+                }
+            }
+        } else if (base == hex) {
+            if (c == '0' && n < max) {
+                buf[n++] = '0';
+                _M_next();
+                c = _M_look();
+                if ((c == 'x' || c == 'X') && n < max) {
+                    buf[n++] = (char)c;
+                    _M_next();
+                    c = _M_look();
+                }
+            }
+            while (c != -1 && isxdigit(c) && n < max) {
+                buf[n++] = (char)c;
+                _M_next();
+                c = _M_look();
+            }
+        } else {
+            int top = base == oct ? '7' : '9';
+            while (c != -1 && c >= '0' && c <= top && n < max) {
+                buf[n++] = (char)c;
+                _M_next();
+                c = _M_look();
+            }
+        }
+        buf[n] = 0;
+        if (c != -1) _M_state &= ~eofbit;
+        return n;
+    }
+    bool _M_signed(long long& out, long long lo, long long hi) {
+        _M_touch = false;
+        if (!_M_sentry()) return false;
+        _M_touch = true;
+        out = 0;
+        char buf[128];
+        int n = _M_number_text(buf, 120, false);
+        fmtflags base = _M_flags & basefield;
+        char* end;
+        errno = 0;
+        long long v = strtoll(buf, &end, base == hex ? 16 : base == oct ? 8 : 10);
+        if (n == 0 || end == buf || *end) {
+            setstate(failbit);
+            out = 0;
+            return false;
+        }
+        if (errno == ERANGE || v < lo || v > hi) {
+            setstate(failbit);
+            out = v < 0 ? lo : hi;
+            return false;
+        }
+        out = v;
+        return true;
+    }
+    bool _M_unsigned(unsigned long long& out, unsigned long long hi) {
+        _M_touch = false;
+        if (!_M_sentry()) return false;
+        _M_touch = true;
+        out = 0;
+        char buf[128];
+        int n = _M_number_text(buf, 120, false);
+        fmtflags base = _M_flags & basefield;
+        char* end;
+        errno = 0;
+        unsigned long long v = strtoull(buf, &end, base == hex ? 16 : base == oct ? 8 : 10);
+        if (n == 0 || end == buf || *end) {
+            setstate(failbit);
+            out = 0;
+            return false;
+        }
+        if (errno == ERANGE || v > hi && buf[0] != '-') {
+            setstate(failbit);
+            out = hi;
+            return false;
+        }
+        out = v;
+        return true;
+    }
+    bool _M_double(double& out) {
+        _M_touch = false;
+        if (!_M_sentry()) return false;
+        _M_touch = true;
+        out = 0;
+        char buf[512];
+        int n = _M_number_text(buf, 500, true);
+        char* end;
+        double v = strtod(buf, &end);
+        if (n == 0 || end == buf || *end) {
+            setstate(failbit);
+            out = 0;
+            return false;
+        }
+        out = v;
+        return true;
+    }
+    istream& operator>>(bool& b) {
+        if (_M_flags & boolalpha) {
+            string w;
+            if (_M_sentry()) {
+                int c;
+                while ((c = _M_look()) != -1 && isalpha(c)) {
+                    w.push_back((char)c);
+                    _M_next();
+                }
+            }
+            if (w == "true") b = true;
+            else if (w == "false") b = false;
+            else {
+                b = false;
+                setstate(failbit);
+            }
+            return *this;
+        }
+        long long v;
+        if (_M_signed(v, LLONG_MIN, LLONG_MAX) && (v == 0 || v == 1)) {
+            b = v != 0;
+        } else if (_M_touch) {
+            b = v != 0;
+            setstate(failbit);
+        }
+        return *this;
+    }
+    istream& operator>>(short& x) {
+        long long v;
+        _M_signed(v, SHRT_MIN, SHRT_MAX);
+        if (_M_touch) x = (short)v;
+        return *this;
+    }
+    istream& operator>>(unsigned short& x) {
+        unsigned long long v;
+        _M_unsigned(v, USHRT_MAX);
+        if (_M_touch) x = (unsigned short)v;
+        return *this;
+    }
+    istream& operator>>(int& x) {
+        long long v;
+        _M_signed(v, INT_MIN, INT_MAX);
+        if (_M_touch) x = (int)v;
+        return *this;
+    }
+    istream& operator>>(unsigned int& x) {
+        unsigned long long v;
+        _M_unsigned(v, UINT_MAX);
+        if (_M_touch) x = (unsigned)v;
+        return *this;
+    }
+    istream& operator>>(long& x) {
+        long long v;
+        _M_signed(v, LONG_MIN, LONG_MAX);
+        if (_M_touch) x = (long)v;
+        return *this;
+    }
+    istream& operator>>(unsigned long& x) {
+        unsigned long long v;
+        _M_unsigned(v, ULONG_MAX);
+        if (_M_touch) x = (unsigned long)v;
+        return *this;
+    }
+    istream& operator>>(long long& x) {
+        long long v;
+        _M_signed(v, LLONG_MIN, LLONG_MAX);
+        if (_M_touch) x = v;
+        return *this;
+    }
+    istream& operator>>(unsigned long long& x) {
+        unsigned long long v;
+        _M_unsigned(v, ULLONG_MAX);
+        if (_M_touch) x = v;
+        return *this;
+    }
+    istream& operator>>(float& x) {
+        double v;
+        _M_double(v);
+        if (_M_touch) x = (float)v;
+        return *this;
+    }
+    istream& operator>>(double& x) {
+        double v;
+        _M_double(v);
+        if (_M_touch) x = v;
+        return *this;
+    }
+    istream& operator>>(long double& x) {
+        double v;
+        _M_double(v);
+        if (_M_touch) x = v;
+        return *this;
+    }
+    istream& operator>>(istream& (*f)(istream&)) { return f(*this); }
+    istream& operator>>(ios_base& (*f)(ios_base&)) {
+        f(*this);
+        return *this;
+    }
+    int get() {
+        _M_gcount = 0;
+        int c = _M_next();
+        if (c == -1) setstate(failbit);
+        else _M_gcount = 1;
+        return c;
+    }
+    istream& get(char& c) {
+        int v = get();
+        if (v != -1) c = (char)v;
+        return *this;
+    }
+    istream& get(char* s, streamsize n, char delim) {
+        _M_gcount = 0;
+        streamsize i = 0;
+        while (i + 1 < n) {
+            int c = _M_look();
+            if (c == -1 || c == delim) break;
+            s[i++] = (char)_M_next();
+        }
+        if (n > 0) s[i] = 0;
+        _M_gcount = i;
+        if (i == 0) setstate(failbit);
+        return *this;
+    }
+    istream& get(char* s, streamsize n) { return get(s, n, '\n'); }
+    istream& getline(char* s, streamsize n, char delim) {
+        _M_gcount = 0;
+        streamsize i = 0;
+        for (;;) {
+            int c = _M_look();
+            if (c == -1) {
+                if (i == 0) setstate(failbit);
+                break;
+            }
+            if (c == delim) {
+                _M_next();
+                _M_gcount++;
+                break;
+            }
+            if (i + 1 >= n) {
+                setstate(failbit);
+                break;
+            }
+            s[i++] = (char)_M_next();
+            _M_gcount++;
+        }
+        if (n > 0) s[i] = 0;
+        return *this;
+    }
+    istream& getline(char* s, streamsize n) { return getline(s, n, '\n'); }
+    istream& ignore(streamsize n = 1, int delim = -1) {
+        _M_gcount = 0;
+        while (n == LONG_MAX || _M_gcount < n) {
+            int c = _M_next();
+            if (c == -1) break;
+            _M_gcount++;
+            if (c == delim) break;
+        }
+        return *this;
+    }
+    int peek() {
+        if (!good()) return -1;
+        return _M_look();
+    }
+    istream& unget() {
+        if (_M_ibuf) _M_ibuf->__ungetc(0);
+        _M_state &= ~eofbit;
+        return *this;
+    }
+    istream& putback(char c) {
+        if (_M_ibuf) _M_ibuf->__ungetc((unsigned char)c);
+        _M_state &= ~eofbit;
+        return *this;
+    }
+    istream& read(char* s, streamsize n) {
+        _M_gcount = 0;
+        while (_M_gcount < n) {
+            int c = _M_next();
+            if (c == -1) {
+                setstate(failbit);
+                break;
+            }
+            s[_M_gcount++] = (char)c;
+        }
+        return *this;
+    }
+    streamsize readsome(char* s, streamsize n) {
+        read(s, n);
+        return _M_gcount;
+    }
+    streamsize gcount() const { return _M_gcount; }
+    int sync() { return 0; }
+    streampos tellg() { return 0; }
+};
+inline istream& operator>>(istream& is, char& c) {
+    if (is._M_sentry()) {
+        int v = is._M_next();
+        if (v == -1) is.setstate(ios_base::failbit);
+        else c = (char)v;
+    }
+    return is;
+}
+inline istream& operator>>(istream& is, signed char& c) { return is >> (char&)c; }
+inline istream& operator>>(istream& is, unsigned char& c) { return is >> (char&)c; }
+inline istream& operator>>(istream& is, char* s) {
+    if (is._M_sentry()) {
+        streamsize w = is.width() > 0 ? is.width() : LONG_MAX;
+        streamsize i = 0;
+        int c;
+        while (i + 1 < w && (c = is._M_look()) != -1 && !isspace(c)) s[i++] = (char)is._M_next();
+        s[i] = 0;
+        is.width(0);
+    }
+    return is;
+}
+inline istream& operator>>(istream& is, string& s) {
+    if (is._M_sentry()) {
+        s.clear();
+        streamsize w = is.width() > 0 ? is.width() : LONG_MAX;
+        int c;
+        while ((streamsize)s.size() < w && (c = is._M_look()) != -1 && !isspace(c)) s.push_back((char)is._M_next());
+        is.width(0);
+        if (s.empty()) is.setstate(ios_base::failbit);
+    }
+    return is;
+}
+inline istream& getline(istream& is, string& s, char delim) {
+    s.clear();
+    if (!is.good()) {
+        is.setstate(ios_base::failbit);
+        return is;
+    }
+    size_t n = 0;
+    for (;;) {
+        int c = is._M_next();
+        if (c == -1) {
+            if (n == 0) is.setstate(ios_base::failbit);
+            break;
+        }
+        n++;
+        if (c == delim) break;
+        s.push_back((char)c);
+    }
+    return is;
+}
+inline istream& getline(istream& is, string& s) { return getline(is, s, '\n'); }
+inline istream& getline(istream&& is, string& s, char delim) { return getline(is, s, delim); }
+inline istream& getline(istream&& is, string& s) { return getline(is, s, '\n'); }
+template <class T> istream& operator>>(istream&& is, T& v) {
+    is >> v;
+    return is;
+}
+inline istream& ws(istream& is) {
+    int c;
+    while ((c = is._M_look()) != -1 && isspace(c)) is._M_next();
+    return is;
+}
+
+class iostream : public istream, public ostream {
+public:
+    explicit iostream(streambuf* b) : istream(b), ostream(b) {}
+    streamsize precision() const { return ostream::precision(); }
+    streamsize precision(streamsize p) { return ostream::precision(p); }
+    streamsize width() const { return ostream::width(); }
+    streamsize width(streamsize w) { return ostream::width(w); }
+    fmtflags flags() const { return ostream::flags(); }
+    fmtflags flags(fmtflags f) {
+        istream::flags(f);
+        return ostream::flags(f);
+    }
+    fmtflags setf(fmtflags f) {
+        istream::setf(f);
+        return ostream::setf(f);
+    }
+    fmtflags setf(fmtflags f, fmtflags m) {
+        istream::setf(f, m);
+        return ostream::setf(f, m);
+    }
+    void unsetf(fmtflags m) {
+        istream::unsetf(m);
+        ostream::unsetf(m);
+    }
+    char fill() const { return ostream::fill(); }
+    char fill(char c) { return ostream::fill(c); }
+    iostate rdstate() const { return istream::rdstate() | ostream::rdstate(); }
+    void clear(iostate s = goodbit) {
+        istream::clear(s);
+        ostream::clear(s);
+    }
+    void setstate(iostate s) { istream::setstate(s); }
+    bool good() const { return rdstate() == 0; }
+    bool eof() const { return istream::eof(); }
+    bool fail() const { return istream::fail() || ostream::fail(); }
+    bool bad() const { return istream::bad() || ostream::bad(); }
+    explicit operator bool() const { return !fail(); }
+    bool operator!() const { return fail(); }
+    streambuf* rdbuf() const { return istream::rdbuf(); }
+};
+}

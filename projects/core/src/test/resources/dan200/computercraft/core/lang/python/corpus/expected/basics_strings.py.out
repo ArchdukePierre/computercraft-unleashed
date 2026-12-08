@@ -1,0 +1,33 @@
+Hello, World 12 H d ello dlroW ,olleH Hlo ol World Hello,
+HELLO, WORLD hello, world Hello, World hELLO, wORLD Hello, world
+4 8 -1 7 3 13
+HeLLo, WorLd HeLLo, World -H-e-l-l-o-,- -W-o-r-l-d-
+['Hello', 'World'] ['a', 'b', 'c'] ['a', 'b', '', 'c'] ['a', 'b', 'c d'] ['a b c', 'd']
+pad pad     pad pad
+True True True True
+a-b-c 01234
+***abc*** abc...    abc 00042 -00042
+a   b ['line1', 'line2', 'line3'] ['x\n', 'y\n']
+True True True True True True True
+('a', '=', 'b=c') ('a=b', '=', 'c') ('abc', '', '')
+"it's" 'say "hi"' 'both \' and "' 'tab\there' 'nl\n' '\\'
+3 items cost 4.50 x and 'y'    42|42   |00042 ff FF 10
+Bob is 30 Hi 100%
+1 2 b a hi!        r    c    
+3.142 1.234568e+04 1.234e-05 25.000000%
+1,234,567 1_234_567 0003.142 +5  5
+ff FF 10 101 0xff 0o10 0b101
+10 20 5
+pi = 3.14 3.14159   'pi' 5 nested value=3.14159 name = 'pi'
+         x|       3.14| {literal}
+abcabcabc ababab ab True True True True True
+65 A 42 3.5 None True 1.0
+Hello World They'Re Bill'S axbxc
+test bc ab abcabc
+xy cd heo
+b'bytes' b'abc' b'a\x00b' [104, 105] 98 abc
+AAB 2 ab
+raw\nstring C:\path concatenation
+triple
+quoted another
+one

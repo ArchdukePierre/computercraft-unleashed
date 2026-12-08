@@ -1,0 +1,10 @@
+14 (2 + 3 * -(-4))
+Add[left=Num[value=2], right=Mul[left=Num[value=3], right=Neg[inner=Num[value=-4]]]]
+true true false
+Range[lo=3, hi=9] 6
+lo > hi: 5 1
+Pair[first=a, second=1] Pair[first=1, second=a] 1
+2 true
+range 1..4
+3
+--- stderr ---

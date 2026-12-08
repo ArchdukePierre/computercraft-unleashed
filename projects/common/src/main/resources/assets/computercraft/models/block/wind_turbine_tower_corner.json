@@ -1,0 +1,54 @@
+{
+    "parent": "block/block",
+    "textures": {
+        "particle": "computercraft:block/wind_turbine_tower",
+        "tube": "computercraft:block/wind_turbine_tower_tube",
+        "tower_end": "computercraft:block/wind_turbine_tower_end"
+    },
+    "elements": [
+        {
+            "name": "tube",
+            "from": [11.2049, 0, 3.6747],
+            "to": [16.0345, 16, 6.6747],
+            "rotation": {"origin": [15.581, 8, 3.6747], "axis": "y", "angle": 22.5},
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "north": {"uv": [8, 0, 12, 16], "texture": "#tube"},
+                "south": {"uv": [8, 0, 12, 16], "texture": "#tube"}
+            }
+        },
+        {
+            "name": "tube",
+            "from": [4.0676, 0, 8.4437],
+            "to": [12.8197, 16, 11.4437],
+            "rotation": {"origin": [8.4437, 8, 8.4437], "axis": "y", "angle": 45},
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "north": {"uv": [12, 0, 16, 16], "texture": "#tube"},
+                "south": {"uv": [12, 0, 16, 16], "texture": "#tube"}
+            }
+        },
+        {
+            "name": "tube",
+            "from": [3.6747, 0, 11.2049],
+            "to": [6.6747, 16, 16.0345],
+            "rotation": {"origin": [3.6747, 8, 15.581], "axis": "y", "angle": -22.5},
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "west": {"uv": [0, 0, 4, 16], "texture": "#tube"},
+                "east": {"uv": [0, 0, 4, 16], "texture": "#tube"}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

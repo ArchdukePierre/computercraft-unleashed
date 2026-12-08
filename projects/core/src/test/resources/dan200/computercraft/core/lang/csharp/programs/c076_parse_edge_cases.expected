@@ -1,0 +1,18 @@
+'42': int 42; double 42; long 42
+' -7 ': int -7; double -7; long -7
+'+3': int 3; double 3; long 3
+'1.5': no int; double 1.5; no long
+'1e3': no int; double 1000; no long
+'2147483648': no int; double 2147483648; long 2147483648
+'-2147483649': no int; double -2147483649; long -2147483649
+'abc': no int; no double; no long
+'': no int; no double; no long
+'0x10': no int; no double; no long
+'9223372036854775807': no int; double 9.223372036854776E+18; long 9223372036854775807
+'NaN': no int; double NaN; no long
+42 -0.5 12.50
+The input string '12 3' was not in a correct format.
+Value was either too large or too small for an unsigned byte.
+True False False
+x 32767
+--- stderr ---

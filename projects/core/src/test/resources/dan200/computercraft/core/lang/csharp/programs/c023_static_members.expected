@@ -1,0 +1,5 @@
+main
+static init
+C1 C2 C:2
+12 12 1.6180339887
+--- stderr ---

@@ -1,0 +1,1 @@
+7:5: 'this' argument to member function 'bump' has type 'const Counter', but function is not marked const

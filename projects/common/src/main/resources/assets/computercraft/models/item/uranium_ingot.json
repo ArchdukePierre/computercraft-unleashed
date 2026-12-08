@@ -1,0 +1,5 @@
+{
+    "parent": "minecraft:item/generated",
+    "computercraft:emissive_texture": "layer1",
+    "textures": {"layer0": "computercraft:item/uranium_ingot", "layer1": "computercraft:item/uranium_ingot_glow"}
+}

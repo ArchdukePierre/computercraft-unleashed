@@ -1,0 +1,16 @@
+ComputerCraft: Unleashed machines run on energy, counted in FE like most mods. Machines next to each other pass energy along by themselves, and on Forge they also connect to other mods' cables and batteries.
+
+Photovoltaic Panel: makes up to 40 FE/t in full sun, a quarter more above y 128. It gives energy out of every side but the top. peripheral.getType() returns "solar_panel".
+getOutput() - FE per tick right now
+getLight() - sunlight from 0 to 15
+canSeeSky()
+getEnergy(), getEnergyCapacity()
+
+Capacitor Bank: holds 2,000,000 FE. It gives energy out of its front, or the sides you choose, and takes it in on every other side. A comparator reads how full it is. peripheral.getType() returns "capacitor".
+getFill() - from 0 to 1
+getInputRate(), getOutputRate() - FE per tick over the last second
+setOutput( side, on ) - sides are "front", "back", "left", "right", "top", "bottom" or north, south...
+getOutput( side ), getOutputs()
+getEnergy(), getEnergyCapacity()
+
+Every machine also answers getEnergy() and getEnergyCapacity().

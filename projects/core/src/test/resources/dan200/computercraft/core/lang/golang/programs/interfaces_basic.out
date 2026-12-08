@@ -1,0 +1,10 @@
+main.Circle 3.14 6.28
+main.Square 4.00 8.00
+Square(2)
+Square(3)
+square side 2
+false
+stringer: Square(2)
+43
+true
+{2}

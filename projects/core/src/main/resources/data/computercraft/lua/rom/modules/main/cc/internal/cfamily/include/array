@@ -1,0 +1,101 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stddef.h>
+#include <stdio.h>
+#include <utility>
+#include <stdexcept>
+#include <bits/iterator_base.h>
+namespace std {
+template <class T, size_t N> struct array {
+    typedef T value_type;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef T* iterator;
+    typedef const T* const_iterator;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef std::reverse_iterator<iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+    T _M_elems[N == 0 ? 1 : N];
+    constexpr void fill(const T& v) {
+        for (size_t i = 0; i < N; i++) _M_elems[i] = v;
+    }
+    constexpr void swap(array& o) noexcept {
+        for (size_t i = 0; i < N; i++) {
+            T t = std::move(_M_elems[i]);
+            _M_elems[i] = std::move(o._M_elems[i]);
+            o._M_elems[i] = std::move(t);
+        }
+    }
+    constexpr iterator begin() noexcept { return _M_elems; }
+    constexpr const_iterator begin() const noexcept { return _M_elems; }
+    constexpr iterator end() noexcept { return _M_elems + N; }
+    constexpr const_iterator end() const noexcept { return _M_elems + N; }
+    constexpr const_iterator cbegin() const noexcept { return _M_elems; }
+    constexpr const_iterator cend() const noexcept { return _M_elems + N; }
+    constexpr reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    constexpr const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    constexpr const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(end()); }
+    constexpr const_reverse_iterator crend() const noexcept { return const_reverse_iterator(begin()); }
+    constexpr size_t size() const noexcept { return N; }
+    constexpr size_t max_size() const noexcept { return N; }
+    constexpr bool empty() const noexcept { return N == 0; }
+    constexpr T& operator[](size_t n) noexcept { return _M_elems[n]; }
+    constexpr const T& operator[](size_t n) const noexcept { return _M_elems[n]; }
+    constexpr T& at(size_t n) {
+        if (n >= N) _M_range(n);
+        return _M_elems[n];
+    }
+    constexpr const T& at(size_t n) const {
+        if (n >= N) _M_range(n);
+        return _M_elems[n];
+    }
+    [[noreturn]] static void _M_range(size_t n) {
+        char buf[128];
+        snprintf(buf, sizeof buf, "array::at: __n (which is %zu) >= _Nm (which is %zu)", n, N);
+        __throw_out_of_range(buf);
+    }
+    constexpr T& front() noexcept { return _M_elems[0]; }
+    constexpr const T& front() const noexcept { return _M_elems[0]; }
+    constexpr T& back() noexcept { return _M_elems[N - 1]; }
+    constexpr const T& back() const noexcept { return _M_elems[N - 1]; }
+    constexpr T* data() noexcept { return _M_elems; }
+    constexpr const T* data() const noexcept { return _M_elems; }
+};
+template <class T, class... U> array(T, U...) -> array<T, 1 + sizeof...(U)>;
+template <class T, size_t N> constexpr bool operator==(const array<T, N>& a, const array<T, N>& b) {
+    for (size_t i = 0; i < N; i++) if (!(a[i] == b[i])) return false;
+    return true;
+}
+template <class T, size_t N> constexpr bool operator!=(const array<T, N>& a, const array<T, N>& b) { return !(a == b); }
+template <class T, size_t N> constexpr bool operator<(const array<T, N>& a, const array<T, N>& b) {
+    for (size_t i = 0; i < N; i++) {
+        if (a[i] < b[i]) return true;
+        if (b[i] < a[i]) return false;
+    }
+    return false;
+}
+template <class T, size_t N> constexpr bool operator>(const array<T, N>& a, const array<T, N>& b) { return b < a; }
+template <class T, size_t N> constexpr bool operator<=(const array<T, N>& a, const array<T, N>& b) { return !(b < a); }
+template <class T, size_t N> constexpr bool operator>=(const array<T, N>& a, const array<T, N>& b) { return !(a < b); }
+template <class T, size_t N> constexpr void swap(array<T, N>& a, array<T, N>& b) noexcept { a.swap(b); }
+template <size_t I, class T, size_t N> constexpr T& get(array<T, N>& a) noexcept { return a._M_elems[I]; }
+template <size_t I, class T, size_t N> constexpr const T& get(const array<T, N>& a) noexcept { return a._M_elems[I]; }
+template <size_t I, class T, size_t N> constexpr T&& get(array<T, N>&& a) noexcept { return std::move(a._M_elems[I]); }
+template <class T> struct tuple_size;
+template <size_t I, class T> struct tuple_element;
+template <class T, size_t N> struct tuple_size<array<T, N>> : integral_constant<size_t, N> {};
+template <size_t I, class T, size_t N> struct tuple_element<I, array<T, N>> {
+    typedef T type;
+};
+template <class T, size_t N> constexpr array<remove_cv_t<T>, N> to_array(T (&a)[N]) {
+    array<remove_cv_t<T>, N> r;
+    for (size_t i = 0; i < N; i++) r[i] = a[i];
+    return r;
+}
+}

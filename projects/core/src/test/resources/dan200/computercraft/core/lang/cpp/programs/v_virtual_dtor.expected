@@ -1,0 +1,29 @@
+Base()
+Mid()
+Leaf()
+hello from Leaf
+~Leaf()
+~Mid() sum 10
+~Base()
+--
+Base()
+Mid()
+Leaf()
+Base()
+Mid()
+Leaf()
+~Leaf()
+~Mid() sum 10
+~Base()
+erased one
+~Leaf()
+~Mid() sum 10
+~Base()
+cleared
+Base()
+Mid()
+Leaf()
+one owner left
+~Leaf()
+~Mid() sum 10
+~Base()

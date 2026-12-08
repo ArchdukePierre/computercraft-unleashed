@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "A": {
+      "item": "computercraft:advanced_casing"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    }
+  },
+  "pattern": [
+    "SGS",
+    "MAM",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:centrifuge"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,6 @@
+insufficient funds in bob
+1001 alice 70
+1002 bob 30
+1003 alice (copy) 70
+open 3
+open 2 1001

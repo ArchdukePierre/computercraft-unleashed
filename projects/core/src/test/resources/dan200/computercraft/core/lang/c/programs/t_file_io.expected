@@ -1,0 +1,13 @@
+1: [line 1 value 1.50]
+2: [line 2 value 3.00]
+3: [line 3 value 4.50]
+4: [line 4 value 6.00]
+5: [line 5 value 7.50]
+6: [last line]
+eof 1
+scanned 2: 1 1.50
+size 100
+char 'l'
+read 101 last 'X'
+remove 0
+reopen no

@@ -1,0 +1,13 @@
+ann@x.org
+none
+missing
+true true
+5 false
+alt Optional[value] Optional.empty
+found ann
+not found
+No value present
+no x
+9 false 0.5 OptionalInt[9]
+1 true
+--- stderr ---

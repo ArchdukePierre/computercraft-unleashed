@@ -1,0 +1,62 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <ostream>
+#include <istream>
+#include <string>
+namespace std {
+class stringbuf : public streambuf {
+public:
+    string _M_str;
+    size_t _M_pos;
+    stringbuf() : _M_pos(0) {}
+    explicit stringbuf(const string& s) : _M_str(s), _M_pos(0) {}
+    void __write(const char* s, size_t n) override { _M_str.append(s, n); }
+    int __getc() override { return _M_pos < _M_str.size() ? (unsigned char)_M_str[_M_pos++] : -1; }
+    int __peekc() override { return _M_pos < _M_str.size() ? (unsigned char)_M_str[_M_pos] : -1; }
+    void __ungetc(int) override {
+        if (_M_pos > 0) _M_pos--;
+    }
+    string str() const { return _M_str; }
+    void str(const string& s) {
+        _M_str = s;
+        _M_pos = 0;
+    }
+};
+class ostringstream : public ostream {
+    stringbuf _M_sb;
+public:
+    ostringstream() : ostream(&_M_sb) {}
+    explicit ostringstream(ios_base::openmode) : ostream(&_M_sb) {}
+    explicit ostringstream(const string& s, ios_base::openmode = ios_base::out) : ostream(&_M_sb) { _M_sb._M_str = s; }
+    ostringstream(ostringstream&& o) : ostream(&_M_sb) { _M_sb._M_str = static_cast<string&&>(o._M_sb._M_str); }
+    string str() const { return _M_sb._M_str; }
+    void str(const string& s) { _M_sb._M_str = s; }
+    stringbuf* rdbuf() { return &_M_sb; }
+};
+class istringstream : public istream {
+    stringbuf _M_sb;
+public:
+    istringstream() : istream(&_M_sb) {}
+    explicit istringstream(const string& s, ios_base::openmode = ios_base::in) : istream(&_M_sb) { _M_sb.str(s); }
+    istringstream(istringstream&& o) : istream(&_M_sb) { _M_sb.str(o._M_sb._M_str); }
+    string str() const { return _M_sb._M_str; }
+    void str(const string& s) {
+        _M_sb.str(s);
+        clear();
+    }
+    stringbuf* rdbuf() { return &_M_sb; }
+};
+class stringstream : public iostream {
+    stringbuf _M_sb;
+public:
+    stringstream() : iostream(&_M_sb) {}
+    explicit stringstream(ios_base::openmode) : iostream(&_M_sb) {}
+    explicit stringstream(const string& s, ios_base::openmode = ios_base::in | ios_base::out) : iostream(&_M_sb) { _M_sb.str(s); }
+    stringstream(stringstream&& o) : iostream(&_M_sb) { _M_sb.str(o._M_sb._M_str); }
+    string str() const { return _M_sb._M_str; }
+    void str(const string& s) { _M_sb.str(s); }
+    stringbuf* rdbuf() { return &_M_sb; }
+};
+}

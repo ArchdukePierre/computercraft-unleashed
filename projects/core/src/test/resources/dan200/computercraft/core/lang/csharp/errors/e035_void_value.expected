@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,17): error CS0029: Cannot implicitly convert type 'void' to 'int'

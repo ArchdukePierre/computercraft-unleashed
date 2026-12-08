@@ -1,0 +1,6 @@
+START -> IN_WORD at 0
+IN_WORD -> START at 3
+START -> IN_NUMBER at 4
+IN_NUMBER -> START at 7
+START -> IN_WORD at 8
+words 3 numbers 3 transitions 11

@@ -1,0 +1,23 @@
+true false true true
+true false true false
+NPE on unboxing
+[30]
+-46 1000.0 123456789012
+For input string: "12x"
+For input string: ""
+For input string: "abc"
+11111111 ff 377 101
+-2147483648 2147483647 -2147483648 -2147483648
+-1 1 1 1
+true true 35 102
+10.0 3.0 97 2.5 1.5 0.33333334 0.6666666666666666
+int 43
+Integer Long Double Float Character String Boolean Short Byte 
+true false false
+6
+-2147483648 -9223372036854775808 268435456 2
+positive
+135 2.5 false
+120 y 16
+4294967295 -1 2147483647 18446744073709551615
+--- stderr ---

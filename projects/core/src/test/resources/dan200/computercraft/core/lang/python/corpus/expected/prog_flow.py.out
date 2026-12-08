@@ -1,0 +1,42 @@
+finally runs
+cleanup 0
+cleanup 1
+cleanup 2
+try 2
+<a>
+<b>
+A B
+</b>
+</a>
+<z>
+swallowed
+</z>
+after
+enter
+exit KeyError 'k'
+enter
+exit ValueError v
+outer caught ValueError('v')
+7
+6
+list of 5 items
+popped 4
+popped 9
+zero
+negative -5
+pair 1,2
+list starting 1 with 2 more
+point 1 2
+digits
+text hi
+none
+other float
+RuntimeError('wrapped') KeyError('x') True
+ZeroDivisionError('division by zero')
+not found 404 ('not found',) not found MyError('not found')
+AssertionError: math is broken
+True (3, 10) True True
+[0, 10, 20]
+a=2, b=1!
+1 [2, 3] done
+501

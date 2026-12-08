@@ -1,0 +1,551 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Core library: regular expressions, format, strings, collections, Set, JSON, input.
+
+#=== regexp matching
+s = "John Smith, age 42"
+if s =~ /(\w+) (\w+), age (\d+)/
+  p $~[0], $1, $2, $3.to_i
+end
+m = s.match(/(?<first>\w+) (?<last>\w+)/)
+p m[:first], m["last"], m.pre_match, m.post_match
+p m.names, m.captures, m.named_captures
+p s.match?(/age/), s.match?(/AGE/i), s =~ /zzz/
+p "2024-01-15".match(/(\d+)-(\d+)-(\d+)/).to_a
+p (/b+/ =~ "aabbbcc"), $~.begin(0), $~.end(0)
+p "foo bar baz".scan(/\w+/)
+p "a1b22c333".scan(/([a-z])(\d+)/)
+p "phone: 555-1234".sub(/\d{3}-\d{4}/, "XXX-XXXX")
+p "hello world".gsub(/o/, "0")
+p "hello world".gsub(/(l+)/) { $1.upcase }
+p "John Smith".sub(/(\w+) (\w+)/, '\2, \1')
+p "a-b_c d".split(/[-_ ]/)
+p "one  two   three".split
+p "a,b,,c,,".split(","), "a,b,,c,,".split(",", -1)
+p "abc".split(""), "a b c".split(" ", 2)
+p "x=1; y=2".scan(/(\w)=(\d)/).to_h
+p "CamelCaseString".gsub(/([A-Z])/) { "_" + $1.downcase }.sub(/^_/, "")
+p "hello"[/l+/], "hello"[/(h)(e)/, 2]
+p "test123abc".tr("0-9", ""), "hello".tr("el", "ip"), "hello".delete("l")
+p "aaabbbccc".squeeze, "hello world".count("lo")
+r = Regexp.new("h(.)llo")
+p r.source, r =~ "hello", r.match("hallo")[1]
+p "a.b.c".gsub(".", "-"), Regexp.escape("a.b*c")
+p "Hello World" =~ /world/i
+p "line1\nline2" =~ /^line2$/
+p "foo123".start_with?(/foo\d/), "%-5s|" % "ab"
+p "hello world".each_char.select { |c| "aeiou".include?(c) }
+words = "the quick brown the lazy the".split
+p words.tally.max_by { |_, v| v }
+p "snake_case_name".split("_").map.with_index { |w, i| i.zero? ? w : w.capitalize }.join
+p "a1b2".gsub(/\d/, "1" => "one", "2" => "two")
+case "hello123"
+when /^\d+$/ then puts "digits"
+when /^[a-z]+\d+$/ then puts "letters then digits"
+end
+#---
+"John Smith, age 42"
+"John"
+"Smith"
+42
+"John"
+"Smith"
+""
+", age 42"
+["first", "last"]
+["John", "Smith"]
+{"first" => "John", "last" => "Smith"}
+true
+true
+nil
+["2024-01-15", "2024", "01", "15"]
+2
+2
+5
+["foo", "bar", "baz"]
+[["a", "1"], ["b", "22"], ["c", "333"]]
+"phone: XXX-XXXX"
+"hell0 w0rld"
+"heLLo worLd"
+"Smith, John"
+["a", "b", "c", "d"]
+["one", "two", "three"]
+["a", "b", "", "c"]
+["a", "b", "", "c", "", ""]
+["a", "b", "c"]
+["a", "b c"]
+{"x" => "1", "y" => "2"}
+"camel_case_string"
+"ll"
+"e"
+"testabc"
+"hippo"
+"heo"
+"abc"
+5
+"h(.)llo"
+0
+"a"
+"a-b-c"
+"a\\.b\\*c"
+6
+6
+true
+"ab   |"
+["e", "o", "o"]
+["the", 3]
+"snakeCaseName"
+"aonebtwo"
+letters then digits
+
+#=== format and sprintf
+puts format("%05d|%-6s|%6.2f|%x|%o|%b|%e", 42, "ab", 3.14159, 255, 8, 5, 12345.678)
+puts format("%+d %+d % d", 5, -5, 5)
+puts format("%s and %p", "str", "str")
+puts format("%-10s|%10s|", "left", "right")
+puts format("%08.3f", 3.14159), format("%.0f %.0f %.0f", 0.5, 1.5, 2.5)
+puts format("%c%c", 72, "i"), format("%%")
+puts format("%<a>s-%<b>05.1f", a: "x", b: 2.25), format("%{x}!", x: "hi")
+puts "%.2e" % 0.000123, "%g %g %g" % [100000, 1000000, 0.0001]
+puts "%s is %d years" % ["Al", 30]
+puts "%3d%%" % 50, "%x" % -255, "%#x %#o" % [255, 8]
+puts 12.34.round(1), 10.fdiv(4), 7.to_s(2), "ff".hex, "777".oct, "0b101".to_i(0)
+puts 1234567.89.round(-2), 1e20.to_i, 2**62, 10.0 / 3
+puts 3.14159.floor(2), 3.14159.ceil(2), -7 / 2, -7 % 3, 7.divmod(-2).inspect
+puts 1_000_000.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+puts 255.to_s(16).rjust(4, "0"), 65.chr, "A".ord, "%.3s" % "abcdef"
+#---
+00042|ab    |  3.14|ff|10|101|1.234568e+04
++5 -5  5
+str and "str"
+left      |     right|
+0003.142
+0 2 2
+Hi
+%
+x-002.2
+hi!
+1.23e-04
+100000 1e+06 0.0001
+Al is 30 years
+ 50%
+..f01
+0xff 010
+12.3
+2.5
+111
+255
+511
+5
+1234600
+100000000000000000000
+4611686018427387904
+3.3333333333333335
+3.14
+3.15
+-4
+2
+[-4, -1]
+1,000,000
+00ff
+A
+65
+abc
+
+#=== more string methods
+s = "Hello, World"
+p s.center(20, "*"), s.ljust(15, "."), s.rjust(15)
+p s.downcase, s.upcase, s.swapcase, s.reverse, s.length
+p s.index("o"), s.rindex("o"), s.index("o", 5), s[0, 5], s[-5..], s[7..-1]
+p s.include?("World"), s.start_with?("Hell"), s.end_with?("ld")
+p s.sub("World", "Ruby"), s.chars.first(3), s.bytes.take(2)
+p s.each_char.to_a.length, s.split(", "), s * 2
+p "  pad  ".strip, "  pad  ".lstrip, "  pad  ".rstrip, "xxhixx".delete_prefix("xx").delete_suffix("xx")
+p "line\n".chomp, "abc".chop, "hello"[1..3], "hello"[10], "abc".succ, "az".next
+p "hello world".capitalize, "HELLO".casecmp?("hello"), "a".casecmp("B")
+p "abc" <=> "abd", "b" > "a", "abc".eql?("abc"), "abc".equal?("abc")
+p "ruby is fun".split.map(&:capitalize).join(" ")
+p "text".frozen?, :upcase.to_proc.call("x"), "abc".to_sym, :abc.to_s, :a <=> :b
+p "a%b" % [], "tab\there".expand_tabs rescue p "no expand_tabs"
+str = +"mutable"
+str << " string"
+str.concat("!", "!")
+str.insert(0, ">> ")
+str[0, 2] = "<<"
+p str
+p "hello".each_char.with_index.map { |c, i| i.even? ? c.upcase : c }.join
+p "hello world".each_line.to_a, "a\nb\nc".lines, "a\nb".each_line.map(&:chomp)
+p "%s" % nil.inspect, "abc".sum, "hello".hash == "hello".hash
+p "hello"=~/ll/
+p "1,234".delete(",").to_i + 1, "3.7".to_f.round, "12abc".to_i, "abc".to_i, "0x1A".hex
+p "hello %s, you are %d" % ["Bob", 30]
+p "ab".ljust(1), "abcdef".slice(2, 3), "hello world".partition(" "), "a.b.c".rpartition(".")
+p "Hello".then { |x| x + "!" }, "abc".each_byte.to_a
+#---
+"****Hello, World****"
+"Hello, World..."
+"   Hello, World"
+"hello, world"
+"HELLO, WORLD"
+"hELLO, wORLD"
+"dlroW ,olleH"
+12
+4
+8
+8
+"Hello"
+"World"
+"World"
+true
+true
+true
+"Hello, Ruby"
+["H", "e", "l"]
+[72, 101]
+12
+["Hello", "World"]
+"Hello, WorldHello, World"
+"pad"
+"pad  "
+"  pad"
+"hi"
+"line"
+"ab"
+"ell"
+nil
+"abd"
+"ba"
+"Hello world"
+true
+-1
+-1
+true
+true
+false
+"Ruby Is Fun"
+false
+"X"
+:abc
+"abc"
+-1
+"no expand_tabs"
+"<< mutable string!!"
+"HeLlO"
+["hello world"]
+["a\n", "b\n", "c"]
+["a", "b"]
+"nil"
+294
+true
+2
+1235
+4
+12
+0
+26
+"hello Bob, you are 30"
+"ab"
+"cde"
+["hello", " ", "world"]
+["a.b", ".", "c"]
+"Hello!"
+[97, 98, 99]
+
+#=== collections
+a = [5, 3, 8, 1, 9, 2]
+p a.sort, a.sort.reverse, a.sort { |x, y| y <=> x }, a.max, a.min, a.sum, a.minmax
+p a.sort_by { -_1 }, a.min_by { (_1 - 4).abs }, a.max(2), a.min(2)
+p a.select(&:even?), a.reject(&:even?), a.partition { _1 > 4 }, a.find { _1 > 5 }
+p a.each_slice(2).to_a, a.each_cons(3).first, a.group_by(&:odd?)
+p a.inject(:+), a.reduce(1) { |m, x| m * x }, a.sum { _1 * 2 }, a.count(&:even?)
+p a.take_while { _1 > 2 }, a.drop_while { _1 > 2 }, a.first(2), a.last(2)
+p a.zip(a.map { _1 * 10 }).first(2), [[1, 2], [3, 4]].transpose, [1, [2, [3, [4]]]].flatten
+p [1, 2, 3].product([4, 5]).length, [1, 2, 3].combination(2).to_a, [1, 2, 3].permutation(2).count
+p [3, 1, 2].sort!.first, [1, 2, 2, 3, 3].uniq, [1, nil, 2, nil].compact, [1, 2, 3].rotate
+p [1, 2, 3, 4].each_with_object({}) { |x, h| h[x] = x * x }
+p (1..10).step(3).to_a, 1.step(10, 4).to_a, (1..10).filter_map { _1 * 2 if _1.even? }
+p [1, 2, 3].cycle.first(7), [4, 5].each_with_index.map { |x, i| x * i }
+p %w[apple banana cherry].map(&:length).zip(%w[apple banana cherry]).sort.last
+p [1, 2, 3, 4, 5].chunk_while { |x, y| y == x + 1 }.to_a, [1, 1, 2, 3, 3].chunk { _1.odd? }.to_a
+p [1, 2, 3, 4].sum.fdiv(4), [1, 2, 3].sum(0.0), ["a", "b"].sum("")
+p Array.new(3) { _1 * 2 }, Array.new(2, "x"), [0] * 3, [1, 2] + [3], [1, 2, 2, 3] - [2], [1, 2] & [2, 3], [1, 2] | [2, 3]
+p [1, 2, 3].include?(2), [1, 2, 3].index(3), [3, 1].push(4).unshift(0), [1, 2, 3].insert(1, :x)
+arr = [1, 2, 3, 4, 5, 6]
+arr.delete_if(&:even?)
+p arr, arr.delete(3), arr, [1, 2, 3].delete_at(1), [1, 2, 3].fill(0), [[1, :a], [2, :b]].to_h
+p [1, 2, 3].each_entry.to_a, [1, 2, 3, 4].each_slice(2).map(&:sum), [5, 1, 4].sort.bsearch { _1 >= 4 }
+h = { b: 2, a: 1, c: 3 }
+p h.sort.to_h, h.sort_by { |_, v| -v }.first, h.min_by { |_, v| v }, h.sum { |_, v| v }
+p h.select { |_, v| v > 1 }, h.reject { |k, _| k == :a }, h.map { |k, v| [k.to_s, v] }.to_h
+p h.transform_values { _1 * 10 }, h.transform_keys(&:to_s), h.filter_map { |k, v| k if v.odd? }
+p h.to_a.first, h.keys, h.values, h.invert, h.key(2), h.find { |_, v| v == 3 }
+p h.group_by { |_, v| v.odd? }, h.partition { |_, v| v > 1 }.map(&:to_h)
+p h.each_with_object({}) { |(k, v), acc| acc[v] = k }, h.sort_by { |k, _| k }.map(&:first)
+p h.any? { |_, v| v > 2 }, h.all? { |_, v| v > 0 }, h.count { |_, v| v.odd? }, h.sum { _2 }
+counts = Hash.new(0)
+"hello".each_char { counts[_1] += 1 }
+p counts, counts.max_by(&:last), counts.sort_by { |k, v| [-v, k] }.first(2)
+nested = Hash.new { |hash, key| hash[key] = [] }
+nested[:x] << 1
+nested[:x] << 2
+p nested, nested.fetch(:y, "none"), nested.dig(:x, 0), { a: { b: { c: 1 } } }.dig(:a, :b, :c)
+p h.merge({ d: 4 }) { |_, x, y| x + y }, h.merge({ a: 5 }) { |_, x, y| x + y }, h.min_by(2) { _2 }
+#---
+[1, 2, 3, 5, 8, 9]
+[9, 8, 5, 3, 2, 1]
+[9, 8, 5, 3, 2, 1]
+9
+1
+28
+[1, 9]
+[9, 8, 5, 3, 2, 1]
+5
+[9, 8]
+[1, 2]
+[8, 2]
+[5, 3, 1, 9]
+[[5, 8, 9], [3, 1, 2]]
+8
+[[5, 3], [8, 1], [9, 2]]
+[5, 3, 8]
+{true => [5, 3, 1, 9], false => [8, 2]}
+28
+2160
+56
+2
+[5, 3, 8]
+[1, 9, 2]
+[5, 3]
+[9, 2]
+[[5, 50], [3, 30]]
+[[1, 3], [2, 4]]
+[1, 2, 3, 4]
+6
+[[1, 2], [1, 3], [2, 3]]
+6
+1
+[1, 2, 3]
+[1, 2]
+[2, 3, 1]
+{1 => 1, 2 => 4, 3 => 9, 4 => 16}
+[1, 4, 7, 10]
+[1, 5, 9]
+[4, 8, 12, 16, 20]
+[1, 2, 3, 1, 2, 3, 1]
+[0, 5]
+[6, "cherry"]
+[[1, 2, 3, 4, 5]]
+[[true, [1, 1]], [false, [2]], [true, [3, 3]]]
+2.5
+6.0
+"ab"
+[0, 2, 4]
+["x", "x"]
+[0, 0, 0]
+[1, 2, 3]
+[1, 3]
+[2]
+[1, 2, 3]
+true
+2
+[0, 3, 1, 4]
+[1, :x, 2, 3]
+[1, 5]
+3
+[1, 5]
+2
+[0, 0, 0]
+{1 => :a, 2 => :b}
+[1, 2, 3]
+[3, 7]
+4
+{a: 1, b: 2, c: 3}
+[:c, 3]
+[:a, 1]
+6
+{b: 2, c: 3}
+{b: 2, c: 3}
+{"b" => 2, "a" => 1, "c" => 3}
+{b: 20, a: 10, c: 30}
+{"b" => 2, "a" => 1, "c" => 3}
+[:a, :c]
+[:b, 2]
+[:b, :a, :c]
+[2, 1, 3]
+{2 => :b, 1 => :a, 3 => :c}
+:b
+[:c, 3]
+{false => [[:b, 2]], true => [[:a, 1], [:c, 3]]}
+[{b: 2, c: 3}, {a: 1}]
+{2 => :b, 1 => :a, 3 => :c}
+[:a, :b, :c]
+true
+true
+2
+6
+{"h" => 1, "e" => 1, "l" => 2, "o" => 1}
+["l", 2]
+[["l", 2], ["e", 1]]
+{x: [1, 2]}
+"none"
+1
+1
+{b: 2, a: 1, c: 3, d: 4}
+{b: 2, a: 6, c: 3}
+[[:a, 1], [:b, 2]]
+
+#=== set and json
+require "set"
+require "json"
+s = Set.new([3, 1, 2, 3])
+s << 4
+s.add(1)
+p s, s.size, s.include?(2), s.to_a.sort, s.subset?(Set[1, 2, 3, 4, 5]), Set[1, 2] | Set[2, 3], Set[1, 2] & Set[2, 3], Set[1, 2] - Set[2]
+p s.map { _1 * 2 }.class, s.select(&:even?), s.frozen?, Set[[1, 2]].include?([1, 2])
+data = { "name" => "Al", "tags" => ["a", "b"], "n" => 1.5, "ok" => true, "none" => nil, sym: 2 }
+json = JSON.generate(data)
+puts json
+back = JSON.parse(json)
+p back, back["tags"], JSON.parse('{"a": [1, 2, {"b": null}]}', symbolize_names: true)
+puts data.to_json, [1, "two", nil].to_json, "quote\"d".to_json, JSON.pretty_generate({ "a" => [1, 2], "b" => {} })
+begin
+  JSON.parse("{bad json}")
+rescue JSON::ParserError => e
+  puts "parse error caught"
+end
+#---
+#<Set: {3, 1, 2, 4}>
+4
+true
+[1, 2, 3, 4]
+true
+#<Set: {1, 2, 3}>
+#<Set: {2}>
+#<Set: {1}>
+Array
+#<Set: {2, 4}>
+false
+true
+{"name":"Al","tags":["a","b"],"n":1.5,"ok":true,"none":null,"sym":2}
+{"name" => "Al", "tags" => ["a", "b"], "n" => 1.5, "ok" => true, "none" => nil, "sym" => 2}
+["a", "b"]
+{a: [1, 2, {b: nil}]}
+{"name":"Al","tags":["a","b"],"n":1.5,"ok":true,"none":null,"sym":2}
+[1,"two",null]
+"quote\"d"
+{
+  "a": [
+    1,
+    2
+  ],
+  "b": {}
+}
+parse error caught
+
+#=== gets input
+print "Name? "
+name = gets.chomp
+puts "Hello, #{name}!"
+n = gets.to_i
+puts n * 2
+line = gets
+p line
+while (l = gets)
+  puts "got #{l.chomp}"
+end
+p gets
+#<<< World
+#<<< 21
+#<<< third line
+#<<< a
+#<<< b
+#---
+Name? Hello, World!
+42
+"third line\n"
+got a
+got b
+nil
+
+#=== object printing and conversions
+class Point
+  attr_reader :x, :y
+  def initialize(x, y)
+    @x, @y = x, y
+  end
+  def to_s = "(#{x}, #{y})"
+  def ==(other) = other.is_a?(Point) && x == other.x && y == other.y
+  def +(other) = Point.new(x + other.x, y + other.y)
+  def coerce(n) = [Point.new(n, n), self]
+  def <=>(other) = [x, y] <=> [other.x, other.y]
+  include Comparable
+end
+a = Point.new(1, 2)
+puts a, "point: #{a}", [a, a].join(" ")
+p a.to_s, a == Point.new(1, 2), a + Point.new(1, 1) == Point.new(2, 3), a.eql?(Point.new(1, 2))
+p [Point.new(3, 1), a].min.to_s, a.clamp(a, a).to_s, a.between?(a, Point.new(5, 5))
+p Integer("42"), Integer("0x1F", 16) rescue p Integer("1F", 16)
+p Float("1.5e3"), String(12), Array(nil), Array([1]), Array(1..3), Hash(nil)
+p 10.to_s, 10.5.to_s, nil.to_s, nil.to_a, :x.inspect, 1e100, 1.0e-5, 100.0, 1.23456789012345e+15, 2.0**70
+p 0.1 + 0.2, 1.0 / 3, 2.5.round, 3.5.round, -2.5.round, 2.675.round(2), 1.15.round(1), 10.0.to_i
+p 7.0 / 2, 7 / 2.0, 4**0.5, Math.sqrt(16), Math::PI.round(5), 10.gcd(4), 10.lcm(4), 5.pred
+p 3.7 % 1, -3.7.truncate, 3.7.to_i, 1.5.floor, -1.5.ceil, 12.digits, 6.5.divmod(2)
+p Float::INFINITY > 1e308, (0.0 / 0.0).nan?, 1 / 0.0, -1 / 0.0
+#---
+(1, 2)
+point: (1, 2)
+(1, 2) (1, 2)
+"(1, 2)"
+true
+true
+false
+"(1, 2)"
+"(1, 2)"
+true
+42
+31
+1500.0
+"12"
+[]
+[1]
+[1, 2, 3]
+{}
+"10"
+"10.5"
+""
+[]
+":x"
+1.0e+100
+1.0e-05
+100.0
+1234567890123450.0
+1.1805916207174113e+21
+0.30000000000000004
+0.3333333333333333
+3
+4
+-3
+2.68
+1.2
+10
+3.5
+3.5
+2.0
+4.0
+3.14159
+2
+20
+4
+0.7000000000000002
+-3
+3
+1
+-1
+[2, 1]
+[3, 0.5]
+true
+true
+Infinity
+-Infinity

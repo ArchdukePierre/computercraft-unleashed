@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/critical",
+  "display": {
+    "icon": {
+      "item": "computercraft:rtg"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.rtg.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.rtg.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rtg": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "rtg"
+      }
+    }
+  }
+}

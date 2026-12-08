@@ -1,0 +1,30 @@
+['One', 'Two']
+1 <missing> <other>
+set x 5
+set x 6
+6
+del x
+False
+1 2
+AttributeError 'Slotted' object has no attribute 'c'
+0
+40 4 Descriptor
+MyList([1, 2, 3, 4]) 10 4 [2, 3] True [1, 2, 3, 4, 5] list
+1 ZZ None False {'a': 1}
+21.5C 22.5 True 21.5
+$5 $5 8 10 True True 1
+bob BOB! bobby 3 Bob True True
+[C1, C2, C3] C3 C1 True True
+True False
+TypeError: unhashable type: 'Comparable'
+N(6) N(6) True N(3) N(3)
+unsupported operand type(s) for +: 'Number' and 'str'
+[3, 2, 1] [2, 1] True 10
+[0, 10, 20] True [0, 10, 20]
+WithRepr WithRepr WithRepr <class '__main__.WithRepr
+tagged Meta True
+inner Outer.Inner
+42 the x
+deleting
+None
+{'_x': None} {'_x': None} Prop __main__

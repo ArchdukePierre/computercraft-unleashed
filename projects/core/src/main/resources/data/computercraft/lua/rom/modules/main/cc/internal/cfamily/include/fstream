@@ -1,0 +1,103 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <ostream>
+#include <istream>
+#include <string>
+namespace std {
+class filebuf : public streambuf {
+public:
+    FILE* _M_file;
+    filebuf() : _M_file(nullptr) {}
+    ~filebuf() override { close(); }
+    filebuf* open(const char* name, ios_base::openmode mode) {
+        close();
+        const char* m;
+        bool in = (mode & ios_base::in) != 0;
+        bool out = (mode & ios_base::out) != 0;
+        bool app = (mode & ios_base::app) != 0;
+        bool trunc = (mode & ios_base::trunc) != 0;
+        if (app) m = in ? "a+" : "a";
+        else if (in && out) m = trunc ? "w+" : "r+";
+        else if (out) m = "w";
+        else m = "r";
+        _M_file = fopen(name, m);
+        return _M_file ? this : nullptr;
+    }
+    bool is_open() const { return _M_file != nullptr; }
+    filebuf* close() {
+        if (!_M_file) return nullptr;
+        fclose(_M_file);
+        _M_file = nullptr;
+        return this;
+    }
+    void __write(const char* s, size_t n) override {
+        if (_M_file) fwrite(s, 1, n, _M_file);
+    }
+    void __flush() override {
+        if (_M_file) fflush(_M_file);
+    }
+    int __getc() override { return _M_file ? fgetc(_M_file) : -1; }
+    int __peekc() override {
+        if (!_M_file) return -1;
+        int c = fgetc(_M_file);
+        if (c != -1) ungetc(c, _M_file);
+        return c;
+    }
+    void __ungetc(int c) override {
+        if (_M_file) ungetc(c, _M_file);
+    }
+};
+class ofstream : public ostream {
+    filebuf _M_fb;
+public:
+    ofstream() : ostream(&_M_fb) {}
+    explicit ofstream(const char* name, ios_base::openmode mode = ios_base::out) : ostream(&_M_fb) { open(name, mode); }
+    explicit ofstream(const string& name, ios_base::openmode mode = ios_base::out) : ostream(&_M_fb) { open(name.c_str(), mode); }
+    void open(const char* name, ios_base::openmode mode = ios_base::out) {
+        if (!_M_fb.open(name, mode | ios_base::out)) setstate(failbit);
+        else clear();
+    }
+    void open(const string& name, ios_base::openmode mode = ios_base::out) { open(name.c_str(), mode); }
+    bool is_open() const { return _M_fb.is_open(); }
+    void close() {
+        if (!_M_fb.close()) setstate(failbit);
+    }
+    filebuf* rdbuf() { return &_M_fb; }
+};
+class ifstream : public istream {
+    filebuf _M_fb;
+public:
+    ifstream() : istream(&_M_fb) {}
+    explicit ifstream(const char* name, ios_base::openmode mode = ios_base::in) : istream(&_M_fb) { open(name, mode); }
+    explicit ifstream(const string& name, ios_base::openmode mode = ios_base::in) : istream(&_M_fb) { open(name.c_str(), mode); }
+    void open(const char* name, ios_base::openmode mode = ios_base::in) {
+        if (!_M_fb.open(name, mode | ios_base::in)) setstate(failbit);
+        else clear();
+    }
+    void open(const string& name, ios_base::openmode mode = ios_base::in) { open(name.c_str(), mode); }
+    bool is_open() const { return _M_fb.is_open(); }
+    void close() {
+        if (!_M_fb.close()) setstate(failbit);
+    }
+    filebuf* rdbuf() { return &_M_fb; }
+};
+class fstream : public iostream {
+    filebuf _M_fb;
+public:
+    fstream() : iostream(&_M_fb) {}
+    explicit fstream(const char* name, ios_base::openmode mode = ios_base::in | ios_base::out) : iostream(&_M_fb) { open(name, mode); }
+    explicit fstream(const string& name, ios_base::openmode mode = ios_base::in | ios_base::out) : iostream(&_M_fb) { open(name.c_str(), mode); }
+    void open(const char* name, ios_base::openmode mode = ios_base::in | ios_base::out) {
+        if (!_M_fb.open(name, mode)) setstate(failbit);
+        else clear();
+    }
+    void open(const string& name, ios_base::openmode mode = ios_base::in | ios_base::out) { open(name.c_str(), mode); }
+    bool is_open() const { return _M_fb.is_open(); }
+    void close() {
+        if (!_M_fb.close()) setstate(failbit);
+    }
+    filebuf* rdbuf() { return &_M_fb; }
+};
+}

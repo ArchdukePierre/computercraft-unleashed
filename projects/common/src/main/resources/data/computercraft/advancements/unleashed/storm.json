@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/wind",
+  "display": {
+    "icon": {
+      "item": "computercraft:wind_turbine"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.storm.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.storm.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "storm": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "storm"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

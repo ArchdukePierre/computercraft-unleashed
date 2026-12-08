@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/bronze",
+  "display": {
+    "icon": {
+      "item": "computercraft:steam_turbine"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.full_steam.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.full_steam.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "full_steam": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "full_steam"
+      }
+    }
+  }
+}

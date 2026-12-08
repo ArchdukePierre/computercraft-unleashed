@@ -1,0 +1,163 @@
+golang runs programs written in Go (Go 1.22) on this computer.
+
+Running programs:
+golang hello.go [arguments]
+golang run hello.go [arguments]
+golang vet hello.go     checks a program without running it
+golang version
+
+A program is one file with "package main" and a main function. Its arguments are in os.Args. If it does not compile, golang prints each error with its line and column, then the line itself with a ^ under the problem, and the program does not run. A panic prints the message and the lines of your program it came through, like Go does. Files are found from the current directory, and the .go may be left off.
+
+What works:
+All of the language: every type, untyped constants of any size, exact 64-bit integers that wrap like Go's, slices, maps, structs with embedding, methods, interfaces, type switches, closures, generics with constraints and type inference, defer, panic and recover, labels and goto.
+Goroutines, channels, select, time.After, time.Tick, timers and the sync package. Goroutines take turns on the computer, and other programs keep running. A long calculation pauses for a moment about once a second, so the computer does not stop it.
+The compiler checks types like Go does, with Go's error messages: unused variables and imports are errors too.
+
+Standard packages: fmt (printing and Scan), strings, strconv, bytes, unicode, unicode/utf8, math, math/rand, math/bits, sort, slices, maps, cmp, errors, os (files, Args, Exit, Stdin), bufio, io, time, sync, sync/atomic, container/heap, container/list, container/ring, regexp, encoding/json and runtime.
+
+The computer's APIs are packages too, named after the Lua APIs. Functions use Go names, so term.setCursorPos becomes term.SetCursorPos:
+cc/term, cc/colors, cc/turtle, cc/peripheral, cc/event, cc/redstone, cc/rednet, cc/fs, cc/textutils, cc/gps, cc/http, cc/settings, cc/keys, cc/parallel, cc/computer (the os API), cc/shell, cc/commands, cc/pocket, cc/clipboard and cc/disk, and a package for each kind of device (see Devices).
+
+Example:
+import "cc/turtle"
+ok, why := turtle.Forward()
+
+Devices:
+Each kind of peripheral has its own package and type: cc/monitor (Monitor), cc/holoprojector (Holoprojector), cc/printer (Printer), cc/speaker (Speaker), cc/disk (DiskDrive, and the disk API; cc/drive finds drives too), cc/modem (Modem), cc/redstonerelay (RedstoneRelay), cc/computer (Computer: another computer or turtle), cc/commandblock (CommandBlock), cc/quantumrelay (QuantumRelay), cc/workbench (Workbench), cc/inventory (Inventory, Item), cc/fluidstorage (FluidStorage, Fluid) and cc/energystorage (EnergyStorage).
+Every package has Find() (the first one, or nil when there is none), FindAll() and Wrap(name) (nil when that side or name is not one). Every device has Name(), its peripheral name, and Call(method, args...), which calls any Lua method and returns all its results as []any.
+Methods are the Lua methods with Go names: setTextScale becomes SetTextScale. Results with two values give two values (w, h := mon.GetSize()). Text that may be missing is "" when it is. Optional arguments may be left out: sp.PlayNote("harp") or sp.PlayNote("harp", 1, 12).
+Monitors and holoprojectors also have WriteAt(x, y, text, fg, bg). Palette colours are 0xRRGGBB numbers.
+cc/commands, cc/pocket and cc/clipboard are the commands, pocket and clipboard APIs.
+Strings are bytes: Write shows UTF-8 text as the computer's own characters where it can.
+
+Example (touch the monitor to count):
+package main
+
+import (
+    "cc/colors"
+    "cc/event"
+    "cc/monitor"
+    "fmt"
+)
+
+func main() {
+    mon := monitor.Find()
+    if mon == nil {
+        fmt.Println("No monitor attached")
+        return
+    }
+    mon.SetTextScale(0.5)
+    mon.Clear()
+    w, h := mon.GetSize()
+    mon.WriteAt(1, 1, fmt.Sprintf("%dx%d, touch me", w, h), colors.Yellow, colors.Black)
+    for n := 1; ; n++ {
+        ev := event.PullEvent("monitor_touch")
+        mon.WriteAt(ev.X, ev.Y, fmt.Sprint(n))
+    }
+}
+
+Events:
+event.PullEvent() waits for the next event and returns an event.Event: Name, Values (all its values), and the fields of its kind: Ch (char), Key and Held (key, key_up), Text (paste), Button, X and Y (mouse_click, mouse_up, mouse_drag), Direction, X and Y (mouse_scroll), Side, X and Y (monitor_touch), Side (monitor_resize, peripheral, peripheral_detach, disk, disk_eject, speaker_audio_empty), ID (timer, alarm), Sender, Message and Protocol (rednet_message), Side, Channel, ReplyChannel, Message, Distance and HasDistance (modem_message), ID, Success and the rest in Values (task_complete).
+event.PullEvent("monitor_touch") waits for that kind of event. Ctrl+T ends the program. event.PullEventRaw() gives "terminate" as an event instead, so the program must stop by itself.
+event.Pull() still returns the name and a []any, and event.Parse(event.Pull()) turns those into an Event.
+
+Example:
+for {
+    ev := event.PullEvent("monitor_touch")
+    fmt.Println("touched", ev.Side, "at", ev.X, ev.Y)
+}
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines have packages too, with Find, FindAll, Wrap, Name and Call like the other devices: cc/solarpanel (SolarPanel), cc/capacitor (Capacitor), cc/fusionreactor (FusionReactor), cc/quantumprocessor (QuantumProcessor, Amplitude, RunResult), cc/quantumlink (QuantumLink, Partner, Item), cc/particlecollider (ParticleCollider, Collision, Particle), cc/fieldgenerator (FieldGenerator, Targets, Entity) and cc/arcontroller (ARController).
+Energy is in FE and comes back as an int. Results that can fail come back as a bool and the reason: ok, why := reactor.Ignite(). GetPartner and GetLastCollision are nil when there is none. Quantum gates are H, X, CNOT, RX and so on (Cnot and Rx work too). Run gives each measurement as bits: "0" or "1" for one qubit, "0110" for all of them.
+AR controller colours are 0xRRGGBB numbers. The colour, scale, alpha and background arguments may be left out: hud.AddText(10, 10, "Hi") is white text at scale 1.
+Their events fill these fields: Side (fusion_ignited), Side and Reason (fusion_quench, field_failed), Side and Fuel (fusion_low_fuel), Side and Message (quantum_message), Side and Result, a *Collision (collision), Side, Player and Wearing (ar_viewer).
+
+Example (keep a fusion reactor stable and show it on an AR lens):
+package main
+
+import (
+    "cc/arcontroller"
+    "cc/fusionreactor"
+    "fmt"
+    "time"
+)
+
+func main() {
+    reactor := fusionreactor.Find()
+    hud := arcontroller.Find()
+    if reactor == nil || hud == nil {
+        fmt.Println("Needs a fusion reactor and an AR controller")
+        return
+    }
+    if ok, why := reactor.Ignite(); !ok {
+        fmt.Println("Cannot ignite:", why)
+        return
+    }
+    hud.Clear()
+    label := hud.AddText(10, 10, "Fusion", 0xFFFFFF)
+    bar := hud.AddBar(10, 22, 120, 6, 0)
+    for reactor.IsIgnited() {
+        if reactor.GetStability() < 0.5 {
+            reactor.SetFieldStrength(reactor.GetFieldStrength() + 0.05)
+        }
+        t := reactor.GetTemperature()
+        hud.SetText(label, fmt.Sprintf("Fusion %.0f MK, %.0f FE/t", t, reactor.GetNetOutput()))
+        hud.SetValue(bar, t/150)
+        time.Sleep(time.Second)
+    }
+    fmt.Println("The reactor went out")
+}
+
+Part 2 (power, industry and light) adds cc/boiler (Boiler), cc/steamturbine (SteamTurbine), cc/windturbine (WindTurbine), cc/hydroturbine (HydroTurbine), cc/fissionreactor (FissionReactor, FuelRod), cc/rtg (RTG, or Rtg), cc/batterybank (BatteryBank), cc/gridinterface (GridInterface, Device), cc/lamp (Lamp), cc/machine (Machine, Item, Recipe) and cc/centrifuge (Centrifuge, with every Machine method too).
+A Grid Interface next to the computer shows every machine and lamp on its power grid as a peripheral, with names such as lamp_0, so lamp.FindAll() and the other Find functions reach them through the cable. machine.Find() finds any factory: an electric furnace, a crusher, an arc furnace or a centrifuge.
+GetFuel and GetRecipe are nil when there is none. GetRemaining is -1 when a machine has no count. Start and Repair give a bool and the reason, like Ignite.
+Their events fill these fields: Side and Reason (turbine_trip, reactor_alarm, reactor_scram), Side and Damage (turbine_damaged), Side, Made and Reason (machine_done), Side (centrifuge_crash).
+
+Example (turn on every lamp at brightness 12, and hold a steam turbine near 1800 RPM by changing its load):
+package main
+
+import (
+    "cc/lamp"
+    "cc/steamturbine"
+    "fmt"
+    "time"
+)
+
+func main() {
+    lamps := lamp.FindAll()
+    for _, l := range lamps {
+        l.SetBrightness(12)
+        l.SetOn(true)
+    }
+    fmt.Println(len(lamps), "lamps on")
+    turbine := steamturbine.Find()
+    if turbine == nil {
+        fmt.Println("No steam turbine found")
+        return
+    }
+    turbine.SetValve(1)
+    for {
+        if turbine.IsTripped() {
+            turbine.Reset()
+        }
+        rpm := turbine.GetRotorSpeed()
+        load := turbine.GetLoad() + (rpm-1800)/4000
+        if load < 0 {
+            load = 0
+        } else if load > 1 {
+            load = 1
+        }
+        turbine.SetLoad(load)
+        fmt.Printf("%.0f RPM, load %.2f, %d FE/t\n", rpm, load, turbine.GetOutput())
+        time.Sleep(time.Second)
+    }
+}
+
+Anything else is reachable with cc/lua. lua.Call("peripheral.find", "monitor") calls a Lua function by name and returns all its results as []any. Lua tables with functions, such as peripherals and windows, come back as *lua.Object, whose methods you call with o.Call("name", args...). Lists become []any, other tables become maps, whole numbers become int.
+
+Standard output goes to the terminal. Reading standard input (fmt.Scan, bufio) reads lines typed at the computer. Pressing Ctrl+T stops a program, and recover() cannot stop that, but deferred functions still run.
+
+What is missing:
+Programs are one file: there are no modules, no importing other files and no packages beyond the ones above. reflect, unsafe, cgo, net, os/exec and similar packages do not exist on computers.
+Negative zero prints as 0. math/rand gives the same numbers for the same seed every time, but not the numbers Go gives. Times are shown in UTC, and time.Parse keeps other zones only as fixed offsets. Goroutines never run at the same moment: a goroutine that loops without waiting lets the others run only about once a second.

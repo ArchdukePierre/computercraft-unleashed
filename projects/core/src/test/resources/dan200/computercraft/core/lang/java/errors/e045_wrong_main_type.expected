@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: incompatible types: possible lossy conversion from long to int
+        int small = big;
+                    ^
+1 error

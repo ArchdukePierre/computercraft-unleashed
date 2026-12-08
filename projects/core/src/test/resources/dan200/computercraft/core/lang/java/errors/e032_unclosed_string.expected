@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:3: error: unclosed string literal
+        String s = "hello;
+                   ^
+1 error

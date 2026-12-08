@@ -1,0 +1,8 @@
+Idle: cannot Pause
+Idle --Start--> Running
+Running --Pause--> Paused
+Paused --Resume--> Running
+Running --Stop--> Stopped
+Stopped: cannot Start
+Stopped
+--- stderr ---

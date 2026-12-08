@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(4,26): error CS0191: A readonly field cannot be assigned to (except in a constructor or init-only setter of the type in which the field is defined or a variable initializer)

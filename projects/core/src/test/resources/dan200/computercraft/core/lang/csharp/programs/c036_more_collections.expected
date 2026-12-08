@@ -1,0 +1,11 @@
+1,3,4,5,7 min=1 max=7
+3,4,5
+a->b->c->d 4 ad
+b->c
+high also-high mid low 
+a3 2
+1,2,3,4 True
+3,2,1 3
+True 3
+False 0
+--- stderr ---

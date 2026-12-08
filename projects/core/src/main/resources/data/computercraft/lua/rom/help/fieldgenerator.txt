@@ -1,0 +1,10 @@
+The Field Generator makes a sphere of force around itself. peripheral.getType() returns "field_generator". Its energy use grows with the cube of the radius.
+setMode( mode ) - "off", "attract", "repel", "levitate", "stasis" or "barrier"
+setRadius( 1 to 8 ), setStrength( 0 to 1 )
+setTargets( items, mobs, players ) - players are left alone unless you ask
+getMode(), getRadius(), getStrength(), getTargets()
+isActive(), getCost() - FE per tick
+getEntities() - what is inside the field now
+getEnergy(), getEnergyCapacity()
+
+A "field_failed" event comes when it runs out of energy.

@@ -1,0 +1,2 @@
+4:6: f redeclared in this block
+	./main.go:3:6: other declaration of f

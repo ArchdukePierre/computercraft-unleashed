@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:3: error: continue outside of loop
+        continue;
+        ^
+1 error

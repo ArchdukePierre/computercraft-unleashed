@@ -1,0 +1,1 @@
+6:4: cannot use 42 (untyped int constant) as string value in argument to f

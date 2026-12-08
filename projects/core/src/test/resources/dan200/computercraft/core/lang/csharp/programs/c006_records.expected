@@ -1,0 +1,10 @@
+Person { Name = Ann, Age = 30 }
+True
+False
+Person { Name = Ann, Age = 31 }
+False
+Employee { Name = Bob, Age = 40, Role = Dev }
+Ann 30
+Coord { X = 1.5, Y = -2 }
+2
+--- stderr ---

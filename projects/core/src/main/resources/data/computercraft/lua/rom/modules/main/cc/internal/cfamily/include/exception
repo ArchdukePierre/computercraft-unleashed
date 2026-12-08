@@ -1,0 +1,26 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stddef.h>
+#include <bits/cxxconfig.h>
+extern "C" void __cxx_terminate(void) __asm__("cxx_terminate");
+extern "C" int __cxx_uncaught_exceptions(void) __asm__("cxx_uncaught");
+namespace std {
+class exception {
+public:
+    exception() noexcept {}
+    exception(const exception&) noexcept = default;
+    exception& operator=(const exception&) noexcept = default;
+    virtual ~exception() noexcept {}
+    virtual const char* what() const noexcept { return "std::exception"; }
+};
+class bad_exception : public exception {
+public:
+    const char* what() const noexcept override { return "std::bad_exception"; }
+};
+[[noreturn]] inline void terminate() noexcept { __cxx_terminate(); }
+inline int uncaught_exceptions() noexcept { return __cxx_uncaught_exceptions(); }
+inline bool uncaught_exception() noexcept { return __cxx_uncaught_exceptions() > 0; }
+typedef void (*terminate_handler)();
+inline terminate_handler set_terminate(terminate_handler) noexcept { return nullptr; }
+}

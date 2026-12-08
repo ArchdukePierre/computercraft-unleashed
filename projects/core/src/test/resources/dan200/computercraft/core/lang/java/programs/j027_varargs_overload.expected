@@ -1,0 +1,21 @@
+0
+1
+10
+10
+a, 1, 2.5, true, c
+int 1
+long 1
+double 1.0
+char x
+String s
+Integer 3
+int 4
+int 5
+Object sb
+pick Object
+pick varargs 0
+pick varargs 2
+x-y
+7
+2.5
+--- stderr ---

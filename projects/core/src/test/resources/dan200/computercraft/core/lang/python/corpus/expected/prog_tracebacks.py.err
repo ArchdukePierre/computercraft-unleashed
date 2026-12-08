@@ -1,0 +1,129 @@
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 14, in in_listcomp
+    return [1 / x for x in [1, 0]]
+  File "/prog_tracebacks.py", line 14, in <listcomp>
+    return [1 / x for x in [1, 0]]
+ZeroDivisionError: division by zero
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 18, in in_genexpr
+    return sum(10 // x for x in (2, 0))
+  File "/prog_tracebacks.py", line 18, in <genexpr>
+    return sum(10 // x for x in (2, 0))
+ZeroDivisionError: integer division or modulo by zero
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 22, in in_dictcomp
+    return {k: int(k) for k in ["1", "x"]}
+  File "/prog_tracebacks.py", line 22, in <dictcomp>
+    return {k: int(k) for k in ["1", "x"]}
+ValueError: invalid literal for int() with base 10: 'x'
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 27, in in_lambda
+    return f({})
+  File "/prog_tracebacks.py", line 26, in <lambda>
+    f = lambda v: v["missing"]
+KeyError: 'missing'
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 35, in nested
+    level2()
+  File "/prog_tracebacks.py", line 34, in level2
+    level3()
+  File "/prog_tracebacks.py", line 33, in level3
+    raise LookupError("deep")
+LookupError: deep
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 40, in chained
+    [][1]
+IndexError: list index out of range
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 42, in chained
+    raise KeyError("while handling")
+KeyError: 'while handling'
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 47, in caused
+    int("nope")
+ValueError: invalid literal for int() with base 10: 'nope'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 49, in caused
+    raise RuntimeError("bad input") from e
+RuntimeError: bad input
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 56, in suppressed
+    raise TypeError("clean") from None
+TypeError: clean
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 74, in in_init
+    Widget(-1)
+  File "/prog_tracebacks.py", line 62, in __init__
+    self.check()
+  File "/prog_tracebacks.py", line 66, in check
+    raise ValueError(f"size {self.size} is negative")
+ValueError: size -1 is negative
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 78, in in_property
+    return Widget(2).area
+  File "/prog_tracebacks.py", line 70, in area
+    return self.size * self.missing
+AttributeError: 'Widget' object has no attribute 'missing'
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 83, in gen
+    raise StopIteration("inside")
+StopIteration: inside
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 87, in in_generator
+    return list(gen())
+RuntimeError: generator raised StopIteration
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 7, in show
+    fn()
+  File "/prog_tracebacks.py", line 91, in multiline_call
+    return max(
+TypeError: '>' not supported between instances of 'str' and 'int'
+---
+Traceback (most recent call last):
+  File "/prog_tracebacks.py", line 116, in <module>
+    final()
+  File "/prog_tracebacks.py", line 111, in final
+    1 / 0
+ZeroDivisionError: division by zero

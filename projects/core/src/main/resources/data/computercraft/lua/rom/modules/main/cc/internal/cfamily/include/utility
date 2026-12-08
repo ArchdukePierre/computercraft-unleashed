@@ -1,0 +1,123 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <type_traits>
+#include <compare>
+#include <initializer_list>
+namespace std {
+template <class T> constexpr remove_reference_t<T>&& move(T&& t) noexcept { return static_cast<remove_reference_t<T>&&>(t); }
+template <class T> constexpr T&& forward(remove_reference_t<T>& t) noexcept { return static_cast<T&&>(t); }
+template <class T> constexpr T&& forward(remove_reference_t<T>&& t) noexcept { return static_cast<T&&>(t); }
+template <class T> constexpr const T& move_if_noexcept(T& t) noexcept { return t; }
+template <class T> constexpr add_const_t<T>& as_const(T& t) noexcept { return t; }
+template <class T> constexpr T* addressof(T& r) noexcept { return &r; }
+
+template <class T> constexpr void swap(T& a, T& b) {
+    T tmp = std::move(a);
+    a = std::move(b);
+    b = std::move(tmp);
+}
+template <class T, size_t N> constexpr void swap(T (&a)[N], T (&b)[N]) {
+    for (size_t i = 0; i < N; i++) swap(a[i], b[i]);
+}
+template <class T, class U = T> constexpr T exchange(T& obj, U&& v) {
+    T old = std::move(obj);
+    obj = std::forward<U>(v);
+    return old;
+}
+
+struct piecewise_construct_t { explicit piecewise_construct_t() = default; };
+inline constexpr piecewise_construct_t piecewise_construct{};
+struct in_place_t { explicit in_place_t() = default; };
+inline constexpr in_place_t in_place{};
+
+struct __pair_key_t {
+    explicit __pair_key_t() = default;
+};
+template <class T1, class T2> struct pair {
+    typedef T1 first_type;
+    typedef T2 second_type;
+    T1 first;
+    T2 second;
+    constexpr pair() : first(), second() {}
+    template <class U1, class... A> constexpr pair(__pair_key_t, __pair_key_t, U1&& k, A&&... a) : first(std::forward<U1>(k)), second(std::forward<A>(a)...) {}
+    constexpr pair(const T1& a, const T2& b) : first(a), second(b) {}
+    template <class U1, class U2> constexpr pair(U1&& a, U2&& b) : first(std::forward<U1>(a)), second(std::forward<U2>(b)) {}
+    template <class U1, class U2> constexpr pair(const pair<U1, U2>& p) : first(p.first), second(p.second) {}
+    template <class U1, class U2> constexpr pair(pair<U1, U2>&& p) : first(std::forward<U1>(p.first)), second(std::forward<U2>(p.second)) {}
+    pair(const pair&) = default;
+    pair(pair&&) = default;
+    constexpr pair& operator=(const pair& p) {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+    constexpr pair& operator=(pair&& p) {
+        first = std::move(p.first);
+        second = std::move(p.second);
+        return *this;
+    }
+    template <class U1, class U2> constexpr pair& operator=(const pair<U1, U2>& p) {
+        first = p.first;
+        second = p.second;
+        return *this;
+    }
+    template <class U1, class U2> constexpr pair& operator=(pair<U1, U2>&& p) {
+        first = std::forward<U1>(p.first);
+        second = std::forward<U2>(p.second);
+        return *this;
+    }
+    constexpr void swap(pair& p) {
+        using std::swap;
+        swap(first, p.first);
+        swap(second, p.second);
+    }
+};
+template <class T1, class T2> constexpr bool operator==(const pair<T1, T2>& a, const pair<T1, T2>& b) { return a.first == b.first && a.second == b.second; }
+template <class T1, class T2> constexpr bool operator!=(const pair<T1, T2>& a, const pair<T1, T2>& b) { return !(a == b); }
+template <class T1, class T2> constexpr bool operator<(const pair<T1, T2>& a, const pair<T1, T2>& b) { return a.first < b.first || (!(b.first < a.first) && a.second < b.second); }
+template <class T1, class T2> constexpr bool operator>(const pair<T1, T2>& a, const pair<T1, T2>& b) { return b < a; }
+template <class T1, class T2> constexpr bool operator<=(const pair<T1, T2>& a, const pair<T1, T2>& b) { return !(b < a); }
+template <class T1, class T2> constexpr bool operator>=(const pair<T1, T2>& a, const pair<T1, T2>& b) { return !(a < b); }
+template <class T1, class T2> constexpr void swap(pair<T1, T2>& a, pair<T1, T2>& b) { a.swap(b); }
+template <class T1, class T2> constexpr pair<decay_t<T1>, decay_t<T2>> make_pair(T1&& a, T2&& b) {
+    return pair<decay_t<T1>, decay_t<T2>>(std::forward<T1>(a), std::forward<T2>(b));
+}
+
+template <class T> struct tuple_size;
+template <class T> struct tuple_size<const T> : tuple_size<T> {};
+template <size_t I, class T> struct tuple_element;
+template <size_t I, class T> struct tuple_element<I, const T> { typedef const typename tuple_element<I, T>::type type; };
+template <size_t I, class T> using tuple_element_t = typename tuple_element<I, T>::type;
+template <class T> inline constexpr size_t tuple_size_v = tuple_size<T>::value;
+template <class T1, class T2> struct tuple_size<pair<T1, T2>> : integral_constant<size_t, 2> {};
+template <class T1, class T2> struct tuple_element<0, pair<T1, T2>> { typedef T1 type; };
+template <class T1, class T2> struct tuple_element<1, pair<T1, T2>> { typedef T2 type; };
+template <size_t I, class T1, class T2> constexpr tuple_element_t<I, pair<T1, T2>>& get(pair<T1, T2>& p) noexcept {
+    if constexpr (I == 0) return p.first;
+    else return p.second;
+}
+template <size_t I, class T1, class T2> constexpr const tuple_element_t<I, pair<T1, T2>>& get(const pair<T1, T2>& p) noexcept {
+    if constexpr (I == 0) return p.first;
+    else return p.second;
+}
+template <size_t I, class T1, class T2> constexpr tuple_element_t<I, pair<T1, T2>>&& get(pair<T1, T2>&& p) noexcept {
+    if constexpr (I == 0) return std::move(p.first);
+    else return std::move(p.second);
+}
+template <class T, class U> constexpr T& get(pair<T, U>& p) noexcept { return p.first; }
+template <class T, class U> constexpr T& get(pair<U, T>& p) noexcept { return p.second; }
+
+template <class T, T... I> struct integer_sequence {
+    typedef T value_type;
+    static constexpr size_t size() noexcept { return sizeof...(I); }
+};
+template <size_t... I> using index_sequence = integer_sequence<size_t, I...>;
+template <class T, size_t N, T... I> struct __make_seq { typedef typename __make_seq<T, N - 1, N - 1, I...>::type type; };
+template <class T, T... I> struct __make_seq<T, 0, I...> { typedef integer_sequence<T, I...> type; };
+template <class T, T N> using make_integer_sequence = typename __make_seq<T, N>::type;
+template <size_t N> using make_index_sequence = make_integer_sequence<size_t, N>;
+template <class... T> using index_sequence_for = make_index_sequence<sizeof...(T)>;
+
+[[noreturn]] inline void unreachable() { __builtin_unreachable(); }
+}

@@ -1,0 +1,4 @@
+1
+--- stderr ---
+Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
+   at Program.<Main>$(String[] args) in /Program.cs:line 5

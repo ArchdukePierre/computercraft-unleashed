@@ -1,0 +1,5 @@
+COMPILE ERROR
+Program.cs(14,27): error CS0221: Constant value '300' cannot be converted to a 'byte' (use 'unchecked' syntax to override)
+Program.cs(14,45): error CS0221: Constant value '200' cannot be converted to a 'sbyte' (use 'unchecked' syntax to override)
+Program.cs(14,64): error CS0221: Constant value '70000' cannot be converted to a 'short' (use 'unchecked' syntax to override)
+Program.cs(15,64): error CS0221: Constant value '1E+19' cannot be converted to a 'long' (use 'unchecked' syntax to override)

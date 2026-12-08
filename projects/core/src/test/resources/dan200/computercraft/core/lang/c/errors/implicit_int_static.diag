@@ -1,0 +1,1 @@
+1:8: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int

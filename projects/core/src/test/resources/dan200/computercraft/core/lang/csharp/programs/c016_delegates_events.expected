@@ -1,0 +1,11 @@
+7
+-1
+11
+log: hi
+LOG: HI
+changed to 1
+changed to 2
+True False
+0 1 2 
+a bb ccc
+--- stderr ---

@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/wind",
+  "display": {
+    "icon": {
+      "item": "computercraft:wind_turbine_tower"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.giant_wind.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.giant_wind.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "giant_wind": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "giant_wind"
+      }
+    }
+  }
+}

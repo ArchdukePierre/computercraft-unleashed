@@ -1,0 +1,6 @@
+Highlight { text: "Call me Ishmael. Some years ago...", start: 8 } -> Ishmael.
+1 > 2 > 3
+a much longer line
+("key", "value:more")
+("novalue", "")
+CmISya

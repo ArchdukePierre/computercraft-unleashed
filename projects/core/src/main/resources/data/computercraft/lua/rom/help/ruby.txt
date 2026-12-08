@@ -1,0 +1,107 @@
+ruby runs programs written in Ruby. It turns them into Lua first, so they run on any computer, turtle or pocket computer.
+
+ex:
+"ruby hello.rb" runs the program in hello.rb.
+"ruby hello.rb one two" runs it with ARGV set to ["one", "two"].
+"ruby -e "puts 1 + 2"" runs the code you type.
+"ruby" on its own opens a prompt: type Ruby and press Enter to see the result. Lines which are not finished, like "def greet", wait for more. Type exit or press Ctrl+T to leave.
+
+Options:
+-c checks a program for mistakes without running it.
+-w also shows warnings, such as variables you set but never use.
+-v shows the version.
+
+The computer's APIs are Ruby modules with snake_case names:
+Term.set_cursor_pos(1, 1)
+Term.set_text_color(Colors::RED)
+w, h = Term.get_size
+Turtle.forward
+Os.pull_event
+Peripheral.wrap("left")
+A Lua function which returns several values gives you an Array, unless the first one is false or nil. Then you get just that, so "if Turtle.forward" works. Lua.call("turtle.forward") gives every value, so "ok, reason = Lua.call("turtle.forward")" also gets the reason. Use Lua.eval("return 1 + 1") or Lua["textutils"] to reach anything else.
+
+require "other" loads other.rb from the program's folder. require "set" and require "json" load Set and JSON.
+
+Devices:
+Monitor, Holoprojector, Printer, Speaker, DiskDrive, Modem, RedstoneRelay, Computer, CommandBlock, QuantumRelay, Workbench, Inventory, FluidStorage and EnergyStorage are classes for the blocks a computer can use.
+Monitor.find gives the first monitor, or nil. Monitor.find_all gives every one, and Monitor.wrap("right") the one with that side or name.
+Methods have snake_case names: mon.set_text_scale(0.5), x, y = mon.get_cursor_pos, mon.write_at(2, 3, "Hi", Colors::WHITE). A method starting with is_ also ends in ?, so mon.colour? works. mon.name is the device's name, and mon.call("anyLuaMethod", ...) calls any method by its Lua name.
+inv.list gives a Hash of slot number to Item. item.name and item.count work, and so does item[:displayName].
+A class of your own with one of these names wins over it.
+
+Events:
+pull_event waits for the next event and gives an Event with the event's fields by name: ev.side, ev.x and ev.y for monitor_touch, ev.key and ev.held? for key, ev.ch for char, ev.channel, ev.reply_channel and ev.message for modem_message. ev.name is the event's name, ev.values its values and ev.to_a the whole event as an Array.
+pull_event("monitor_touch") waits for that event only. Event.pull does the same. Ctrl+T stops the program. pull_event_raw gives Ctrl+T as a "terminate" event instead, so the program must stop itself.
+Os.pull_event still gives the event as before: just the name, or an Array.
+
+A monitor which marks where it is touched:
+mon = Monitor.find
+mon.set_text_scale(0.5)
+mon.clear
+mon.write_at(1, 1, "Touch me", Colors::YELLOW)
+loop do
+  ev = pull_event("monitor_touch")
+  mon.write_at(ev.x, ev.y, "X") if ev.side == mon.name
+end
+
+Strings are bytes, so a drawing character is written as one byte, such as "\x8c".
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines have classes too: SolarPanel, Capacitor, FusionReactor, QuantumProcessor, QuantumLink, ParticleCollider, FieldGenerator and ArController. CapacitorBank and ARController are other names for two of them.
+A method which can fail gives two values: ok, why = reactor.ignite. Tables come back as records, so qp.run("h 0; cx 0 1; measure").measurements and link.get_partner.dimension work.
+Their events have named fields: ev.reason for fusion_quench and field_failed, ev.fuel for fusion_low_fuel, ev.message for quantum_message, ev.result for collision, and ev.player and ev.wearing? for ar_viewer.
+
+A fusion reactor with its readings on an AR lens:
+reactor = FusionReactor.find
+hud = ArController.find
+hud.clear
+bar = hud.add_bar(10, 10, 160, 10, 0, 0x33CC33)
+label = hud.add_text(10, 24, "Reactor", 0xFFFFFF)
+ok, why = reactor.ignite
+hud.set_text(label, ok ? "Lit" : why)
+Os.start_timer(1)
+while ok
+  ev = pull_event
+  case ev.name
+  when "timer"
+    hud.set_value(bar, reactor.get_stability)
+    hud.set_text(label, "#{reactor.get_temperature.round} million K")
+    Os.start_timer(1)
+  when "fusion_quench"
+    hud.set_text(label, "Stopped: #{ev.reason}")
+    ok = false
+  end
+end
+
+The power, factory and lighting blocks have classes too: Boiler, SteamTurbine, WindTurbine, HydroTurbine, FissionReactor, Rtg, BatteryBank, GridInterface, Lamp, Machine and Centrifuge. RTG is another name for Rtg. Machine finds every electric furnace, crusher, arc furnace and centrifuge, and a Centrifuge is a Machine too.
+A Grid Interface next to the computer adds every device on its cables to Peripheral.get_names, with names like lamp_0, so Lamp.find_all finds every lamp on the grid. A turbine's load is its generator field: more load slows the rotor.
+Their events have named fields: ev.reason for turbine_trip, reactor_alarm, reactor_scram and machine_done, ev.made for machine_done, and ev.damage for turbine_damaged.
+
+Every lamp on at brightness 12, and a steam turbine held near 1800 RPM:
+Lamp.find_all.each do |lamp|
+  lamp.set_brightness(12)
+  lamp.set_on(true)
+end
+turbine = SteamTurbine.find
+turbine.set_valve(1)
+load = turbine.get_load
+Os.start_timer(1)
+loop do
+  ev = pull_event
+  case ev.name
+  when "timer"
+    load = (load + (turbine.get_rotor_speed - 1800) / 2000).clamp(0.0, 1.0)
+    turbine.set_load(load)
+    Os.start_timer(1)
+  when "turbine_trip"
+    turbine.reset if ev.side == turbine.name
+  end
+end
+
+Mistakes are shown the way Ruby shows them, with the line and a ^ under the problem. An error which is not rescued stops the program and prints a backtrace.
+
+Differences from Ruby:
+Integers are exact at any size, as in Ruby, but those past 2^53 (about 9 quadrillion) are slower, and &, | and ^ do not work on them. Rational and Complex numbers are not supported.
+Strings are bytes, so a character outside the computer's character set may count as more than one.
+Threads, fibers, refinements, eval of strings and binding are not supported.
+Terminating a program (Ctrl+T) can not be rescued with rescue or rescue StandardError. ensure blocks still run.

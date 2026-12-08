@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "T": {
+      "item": "computercraft:turbine_blade"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "BTB",
+    "CKC",
+    "BTB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:steam_turbine"
+  },
+  "show_notification": true
+}

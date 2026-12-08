@@ -1,0 +1,485 @@
+### s000
+try:
+    print(repr('hello'.upper()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s001
+try:
+    print(repr('Hello World'.lower()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s002
+try:
+    print(repr('hello world'.title()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s003
+try:
+    print(repr('hello'.capitalize()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s004
+try:
+    print(repr('HeLLo'.swapcase()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s005
+try:
+    print(repr('\xdf'.casefold()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s006
+try:
+    print(repr('  pad  '.strip()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s007
+try:
+    print(repr('xxhixx'.strip('x')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s008
+try:
+    print(repr('  pad  '.lstrip()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s009
+try:
+    print(repr('  pad  '.rstrip()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s010
+try:
+    print(repr('a,b,,c'.split(',')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s011
+try:
+    print(repr('a b  c'.split()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s012
+try:
+    print(repr('a b c'.split(None, 1)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s013
+try:
+    print(repr('a,b,c'.rsplit(',', 1)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s014
+try:
+    print(repr('line1\nline2\r\nline3'.splitlines()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s015
+try:
+    print(repr('x\ny\n'.splitlines(True)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s016
+try:
+    print(repr(''.split(',')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s017
+try:
+    print(repr('-'.join(['a', 'b', 'c'])))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s018
+try:
+    print(repr(''.join([])))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s019
+try:
+    print(repr('abc'.replace('b', 'B')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s020
+try:
+    print(repr('aaa'.replace('a', 'b', 2)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s021
+try:
+    print(repr('abc'.find('c')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s022
+try:
+    print(repr('abc'.find('z')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s023
+try:
+    print(repr('abcabc'.rfind('b')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s024
+try:
+    print(repr('abc'.index('b')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s025
+try:
+    print(repr('abc'.index('z')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s026
+try:
+    print(repr('banana'.count('a')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s027
+try:
+    print(repr('banana'.count('an')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s028
+try:
+    print(repr('abc'.startswith('ab')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s029
+try:
+    print(repr('abc'.endswith(('x', 'c'))))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s030
+try:
+    print(repr('abc'.isalpha()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s031
+try:
+    print(repr('ab1'.isalnum()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s032
+try:
+    print(repr('123'.isdigit()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s033
+try:
+    print(repr('12.5'.isdigit()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s034
+try:
+    print(repr('   '.isspace()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s035
+try:
+    print(repr('Ab'.istitle()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s036
+try:
+    print(repr('abc'.center(9, '*')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s037
+try:
+    print(repr('abc'.ljust(6, '.')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s038
+try:
+    print(repr('abc'.rjust(6)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s039
+try:
+    print(repr('42'.zfill(5)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s040
+try:
+    print(repr('-42'.zfill(5)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s041
+try:
+    print(repr('a\tb'.expandtabs(4)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s042
+try:
+    print(repr('abc' * 3))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s043
+try:
+    print(repr('abc'[1]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s044
+try:
+    print(repr('abc'[-1]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s045
+try:
+    print(repr('abcdef'[1:4]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s046
+try:
+    print(repr('abcdef'[::-1]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s047
+try:
+    print(repr('abcdef'[::2]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s048
+try:
+    print(repr('abc'[10:]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s049
+try:
+    print(repr('abc'[5]))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s050
+try:
+    print(repr('b' in 'abc'))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s051
+try:
+    print(repr('abc' < 'abd'))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s052
+try:
+    print(repr('key=value'.partition('=')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s053
+try:
+    print(repr('a.b.c'.rpartition('.')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s054
+try:
+    print(repr('nope'.partition('=')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s055
+try:
+    print(repr('prefix_name'.removeprefix('prefix_')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s056
+try:
+    print(repr('file.txt'.removesuffix('.txt')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s057
+try:
+    print(repr('%s is %d years' % ('Al', 30)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s058
+try:
+    print(repr('%5.2f|%-5d|%05d' % (3.14159, 42, 7)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s059
+try:
+    print(repr('%x %X %o %e' % (255, 255, 8, 12345.678)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s060
+try:
+    print(repr('%r %%' % ('q',)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s061
+try:
+    print(repr('%c' % 65))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s062
+try:
+    print(repr('{} {}'.format(1, 2)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s063
+try:
+    print(repr('{1} {0}'.format('a', 'b')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s064
+try:
+    print(repr('{name}!'.format(name='x')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s065
+try:
+    print(repr('{:>5}'.format('ab')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s066
+try:
+    print(repr('{0[1]}'.format([7, 8])))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s067
+try:
+    print(repr(str(42)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s068
+try:
+    print(repr(str(3.0)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s069
+try:
+    print(repr(str(None)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s070
+try:
+    print(repr(str([1, 'a'])))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s071
+try:
+    print(repr(repr('quote\'s')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s072
+try:
+    print(repr(repr("dq\"")))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s073
+try:
+    print(repr(repr('tab\there')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s074
+try:
+    print(repr(repr('\x00\x7f\xff')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s075
+try:
+    print(repr(ascii('\xe9')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s076
+try:
+    print(repr(ord('A')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s077
+try:
+    print(repr(chr(97)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s078
+try:
+    print(repr(chr(200)))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s079
+try:
+    print(repr(ord('')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s080
+try:
+    print(repr('abc'.encode()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s081
+try:
+    print(repr(b'abc'.decode()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s082
+try:
+    print(repr(len('hello')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s083
+try:
+    print(repr(sorted('hello')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s084
+try:
+    print(repr(list('abc')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s085
+try:
+    print(repr('Hello'.translate(str.maketrans('lo', '01'))))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s086
+try:
+    print(repr(str.maketrans({'a': 'b'})))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s087
+try:
+    print(repr('x'.join('abc')))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s088
+try:
+    print(repr('a1b2'.isdecimal()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s089
+try:
+    print(repr('ABC'.isupper()))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s090
+try:
+    print(repr(f"{'nested'!r:>10}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s091
+try:
+    print(repr(f"{3 + 4 = }"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s092
+try:
+    print(repr(f"{'a' * 3}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s093
+try:
+    print(repr(f"{{literal}}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s094
+try:
+    print(repr(f"{10:#x} {10:#o} {10:#b}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s095
+try:
+    print(repr(f"{1234567:,}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)
+### s096
+try:
+    print(repr(f"{0.5:%}"))
+except Exception as e:
+    print(type(e).__name__ + ':', e)

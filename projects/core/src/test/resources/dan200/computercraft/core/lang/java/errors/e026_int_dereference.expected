@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: int cannot be dereferenced
+        System.out.println(n.toString());
+                            ^
+1 error

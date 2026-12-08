@@ -1,0 +1,461 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stdint.h>
+#include <math.h>
+#include <limits>
+#include <vector>
+#include <initializer_list>
+#include <type_traits>
+#include <ostream>
+#include <istream>
+#include <bits/uniform_int_dist.h>
+unsigned int __cxx_random_device() __asm__("cxx_random_device");
+namespace std {
+template <class U, U a, U c, U m> class linear_congruential_engine {
+    U _M_x;
+public:
+    typedef U result_type;
+    static constexpr U multiplier = a;
+    static constexpr U increment = c;
+    static constexpr U modulus = m;
+    static constexpr U default_seed = 1u;
+    static constexpr U min() { return c == 0u ? 1u : 0u; }
+    static constexpr U max() { return m - 1u; }
+    linear_congruential_engine() : linear_congruential_engine(default_seed) {}
+    explicit linear_congruential_engine(U s) { seed(s); }
+    template <class S, class = enable_if_t<!is_arithmetic_v<S>>> explicit linear_congruential_engine(S& q) { seed(q); }
+    void seed(U s = default_seed) {
+        if ((c % m) == 0 && (s % m) == 0) _M_x = 1;
+        else _M_x = s % m;
+    }
+    template <class S, class = enable_if_t<!is_arithmetic_v<S>>> void seed(S& q) {
+        uint32_t arr[3];
+        q.generate(arr, arr + 3);
+        unsigned long long sum = arr[0] + ((unsigned long long)arr[1] << 32);
+        seed((U)(sum % m));
+    }
+    U operator()() {
+        _M_x = (U)(((unsigned long long)a * _M_x + c) % m);
+        return _M_x;
+    }
+    void discard(unsigned long long z) {
+        for (; z != 0; --z) (*this)();
+    }
+    friend bool operator==(const linear_congruential_engine& x, const linear_congruential_engine& y) { return x._M_x == y._M_x; }
+    friend bool operator!=(const linear_congruential_engine& x, const linear_congruential_engine& y) { return x._M_x != y._M_x; }
+    friend ostream& operator<<(ostream& os, const linear_congruential_engine& e) { return os << e._M_x; }
+};
+typedef linear_congruential_engine<uint_fast32_t, 16807UL, 0UL, 2147483647UL> minstd_rand0;
+typedef linear_congruential_engine<uint_fast32_t, 48271UL, 0UL, 2147483647UL> minstd_rand;
+
+template <class U, size_t w, size_t n, size_t m, size_t r, U a, size_t u, U d, size_t s, U b, size_t t, U c, size_t l, U f>
+class mersenne_twister_engine {
+    U _M_x[n];
+    size_t _M_p;
+    static constexpr U _S_mask = w == 64 ? ~(U)0 : (((U)1 << w) - 1);
+    void _M_gen_rand() {
+        const U upper = (~(U)0) << r;
+        const U lower = ~upper;
+        for (size_t k = 0; k < n - m; ++k) {
+            U y = (_M_x[k] & upper) | (_M_x[k + 1] & lower);
+            _M_x[k] = _M_x[k + m] ^ (y >> 1) ^ ((y & 0x01) ? a : 0);
+        }
+        for (size_t k = n - m; k < n - 1; ++k) {
+            U y = (_M_x[k] & upper) | (_M_x[k + 1] & lower);
+            _M_x[k] = _M_x[k + (m - n)] ^ (y >> 1) ^ ((y & 0x01) ? a : 0);
+        }
+        U y = (_M_x[n - 1] & upper) | (_M_x[0] & lower);
+        _M_x[n - 1] = _M_x[m - 1] ^ (y >> 1) ^ ((y & 0x01) ? a : 0);
+        _M_p = 0;
+    }
+public:
+    typedef U result_type;
+    static constexpr size_t word_size = w;
+    static constexpr size_t state_size = n;
+    static constexpr U default_seed = 5489u;
+    static constexpr U min() { return 0; }
+    static constexpr U max() { return _S_mask; }
+    mersenne_twister_engine() : mersenne_twister_engine(default_seed) {}
+    explicit mersenne_twister_engine(U sd) { seed(sd); }
+    template <class S, class = enable_if_t<!is_arithmetic_v<S>>> explicit mersenne_twister_engine(S& q) { seed(q); }
+    void seed(U sd = default_seed) {
+        _M_x[0] = sd & _S_mask;
+        for (size_t i = 1; i < n; ++i) {
+            U x = _M_x[i - 1];
+            x ^= x >> (w - 2);
+            x *= f;
+            x += (U)i;
+            _M_x[i] = x & _S_mask;
+        }
+        _M_p = n;
+    }
+    template <class S, class = enable_if_t<!is_arithmetic_v<S>>> void seed(S& q) {
+        const size_t k = (w + 31) / 32;
+        uint32_t arr[n * k];
+        q.generate(arr + 0, arr + n * k);
+        bool zero = true;
+        for (size_t i = 0; i < n; ++i) {
+            U factor = 1u;
+            U sum = 0u;
+            for (size_t j = 0; j < k; ++j) {
+                sum += (U)arr[k * i + j] * factor;
+                factor *= ((U)1 << 16) << 16;
+            }
+            _M_x[i] = sum & _S_mask;
+            if (zero) {
+                if (i == 0) {
+                    if ((_M_x[0] & ((~(U)0) << r)) != 0u) zero = false;
+                } else if (_M_x[i] != 0u) {
+                    zero = false;
+                }
+            }
+        }
+        if (zero) _M_x[0] = (U)1 << (w - 1);
+        _M_p = n;
+    }
+    U operator()() {
+        if (_M_p >= n) _M_gen_rand();
+        U z = _M_x[_M_p++];
+        z ^= (z >> u) & d;
+        z ^= (z << s) & b;
+        z ^= (z << t) & c;
+        z ^= (z >> l);
+        return z & _S_mask;
+    }
+    void discard(unsigned long long z) {
+        for (; z != 0; --z) (*this)();
+    }
+    friend bool operator==(const mersenne_twister_engine& x, const mersenne_twister_engine& y) {
+        for (size_t i = 0; i < n; i++) if (x._M_x[i] != y._M_x[i]) return false;
+        return x._M_p == y._M_p;
+    }
+    friend bool operator!=(const mersenne_twister_engine& x, const mersenne_twister_engine& y) { return !(x == y); }
+};
+typedef mersenne_twister_engine<uint_fast32_t, 32, 624, 397, 31, 0x9908b0dfUL, 11, 0xffffffffUL, 7, 0x9d2c5680UL, 15, 0xefc60000UL, 18, 1812433253UL> mt19937;
+typedef mersenne_twister_engine<uint_fast64_t, 64, 312, 156, 31, 0xb5026f5aa96619e9ULL, 29, 0x5555555555555555ULL, 17, 0x71d67fffeda60000ULL, 37,
+                                0xfff7eee000000000ULL, 43, 6364136223846793005ULL> mt19937_64;
+typedef minstd_rand0 default_random_engine;
+
+template <class E, size_t p, size_t r> class discard_block_engine {
+    E _M_b;
+    size_t _M_n;
+public:
+    typedef typename E::result_type result_type;
+    static constexpr result_type min() { return E::min(); }
+    static constexpr result_type max() { return E::max(); }
+    discard_block_engine() : _M_b(), _M_n(0) {}
+    explicit discard_block_engine(result_type s) : _M_b(s), _M_n(0) {}
+    void seed(result_type s) {
+        _M_b.seed(s);
+        _M_n = 0;
+    }
+    result_type operator()() {
+        if (_M_n >= r) {
+            _M_b.discard(p - _M_n);
+            _M_n = 0;
+        }
+        ++_M_n;
+        return _M_b();
+    }
+};
+template <class U, size_t w, size_t s, size_t r> class subtract_with_carry_engine {
+    U _M_x[r];
+    U _M_carry;
+    size_t _M_p;
+public:
+    typedef U result_type;
+    static constexpr U default_seed = 19780503u;
+    static constexpr U min() { return 0; }
+    static constexpr U max() { return w == 64 ? ~(U)0 : (((U)1 << w) - 1); }
+    subtract_with_carry_engine() : subtract_with_carry_engine(default_seed) {}
+    explicit subtract_with_carry_engine(U v) { seed(v); }
+    void seed(U v = default_seed) {
+        linear_congruential_engine<uint_least32_t, 40014u, 0u, 2147483563u> lcg(v == 0u ? default_seed : v);
+        const size_t n = (w + 31) / 32;
+        for (size_t i = 0; i < r; ++i) {
+            U sum = 0u;
+            U factor = 1u;
+            for (size_t j = 0; j < n; ++j) {
+                sum += (U)(lcg() & 0xffffffffu) * factor;
+                factor *= ((U)1 << 16) << 16;
+            }
+            _M_x[i] = sum & max();
+        }
+        _M_carry = (_M_x[r - 1] == 0) ? 1 : 0;
+        _M_p = 0;
+    }
+    U operator()() {
+        long ps = (long)_M_p - (long)s;
+        if (ps < 0) ps += r;
+        U xi;
+        if (_M_x[ps] >= _M_x[_M_p] + _M_carry) {
+            xi = _M_x[ps] - _M_x[_M_p] - _M_carry;
+            _M_carry = 0;
+        } else {
+            xi = (max() - _M_x[_M_p] - _M_carry + _M_x[ps]) + 1;
+            _M_carry = 1;
+        }
+        _M_x[_M_p] = xi & max();
+        if (++_M_p >= r) _M_p = 0;
+        return xi & max();
+    }
+    void discard(unsigned long long z) {
+        for (; z != 0; --z) (*this)();
+    }
+};
+typedef subtract_with_carry_engine<uint_fast32_t, 24, 10, 24> ranlux24_base;
+typedef subtract_with_carry_engine<uint_fast64_t, 48, 5, 12> ranlux48_base;
+typedef discard_block_engine<ranlux24_base, 223, 23> ranlux24;
+typedef discard_block_engine<ranlux48_base, 389, 11> ranlux48;
+
+class random_device {
+public:
+    typedef unsigned int result_type;
+    random_device() {}
+    explicit random_device(const char*) {}
+    static constexpr result_type min() { return 0; }
+    static constexpr result_type max() { return 0xffffffffu; }
+    double entropy() const noexcept { return 32.0; }
+    result_type operator()() { return __cxx_random_device(); }
+    random_device(const random_device&) = delete;
+    void operator=(const random_device&) = delete;
+};
+
+class seed_seq {
+    vector<uint32_t> _M_v;
+public:
+    typedef uint32_t result_type;
+    seed_seq() noexcept {}
+    seed_seq(initializer_list<uint32_t> il) {
+        for (auto x : il) _M_v.push_back(x);
+    }
+    template <class It> seed_seq(It first, It last) {
+        for (; first != last; ++first) _M_v.push_back((uint32_t)*first);
+    }
+    size_t size() const noexcept { return _M_v.size(); }
+    template <class O> void param(O out) const {
+        for (auto x : _M_v) *out++ = x;
+    }
+    template <class It> void generate(It begin, It end) {
+        if (begin == end) return;
+        for (It i = begin; i != end; ++i) *i = 0x8b8b8b8bu;
+        const size_t n = end - begin;
+        const size_t s = _M_v.size();
+        const size_t t = n >= 623 ? 11 : n >= 68 ? 7 : n >= 39 ? 5 : n >= 7 ? 3 : (n - 1) / 2;
+        const size_t p = (n - t) / 2;
+        const size_t q = p + t;
+        const size_t m = s + 1 > n ? s + 1 : n;
+        for (size_t k = 0; k < m; ++k) {
+            uint32_t arg = (uint32_t)(begin[k % n] ^ begin[(k + p) % n] ^ begin[(k - 1) % n]);
+            uint32_t r1 = arg ^ (arg >> 27);
+            r1 = (uint32_t)(1664525u * r1);
+            uint32_t r2 = r1;
+            if (k == 0) r2 += (uint32_t)s;
+            else if (k <= s) r2 += (uint32_t)(k % n) + _M_v[k - 1];
+            else r2 += (uint32_t)(k % n);
+            begin[(k + p) % n] = (uint32_t)(begin[(k + p) % n] + r1);
+            begin[(k + q) % n] = (uint32_t)(begin[(k + q) % n] + r2);
+            begin[k % n] = r2;
+        }
+        for (size_t k = m; k < m + n; ++k) {
+            uint32_t arg = (uint32_t)(begin[k % n] + begin[(k + p) % n] + begin[(k - 1) % n]);
+            uint32_t r3 = arg ^ (arg >> 27);
+            r3 = (uint32_t)(1566083941u * r3);
+            uint32_t r4 = (uint32_t)(r3 - (k % n));
+            begin[(k + p) % n] ^= r3;
+            begin[(k + q) % n] ^= r4;
+            begin[k % n] = r4;
+        }
+    }
+};
+
+template <class R, size_t bits, class G> R generate_canonical(G& urng) {
+    const size_t b = (size_t)numeric_limits<R>::digits < bits ? (size_t)numeric_limits<R>::digits : bits;
+    const long double r = (long double)urng.max() - (long double)urng.min() + 1.0L;
+    const size_t log2r = (size_t)(log(r) / log(2.0L));
+    size_t m = (b + log2r - 1UL) / log2r;
+    if (m < 1) m = 1;
+    R sum = R(0);
+    R tmp = R(1);
+    for (size_t k = m; k != 0; --k) {
+        sum += R(urng() - urng.min()) * tmp;
+        tmp *= r;
+    }
+    R ret = sum / tmp;
+    if (ret >= R(1)) ret = nextafter(R(1), R(0));
+    return ret;
+}
+template <class R, class G> R __canonical(G& g) { return std::generate_canonical<R, numeric_limits<R>::digits>(g); }
+
+template <class R = double> class uniform_real_distribution {
+public:
+    typedef R result_type;
+    struct param_type {
+        typedef uniform_real_distribution distribution_type;
+        R _M_a, _M_b;
+        explicit param_type(R a = R(0), R b = R(1)) : _M_a(a), _M_b(b) {}
+        R a() const { return _M_a; }
+        R b() const { return _M_b; }
+    };
+private:
+    param_type _M_p;
+public:
+    uniform_real_distribution() : uniform_real_distribution(0.0) {}
+    explicit uniform_real_distribution(R a, R b = R(1)) : _M_p(a, b) {}
+    explicit uniform_real_distribution(const param_type& p) : _M_p(p) {}
+    void reset() {}
+    R a() const { return _M_p.a(); }
+    R b() const { return _M_p.b(); }
+    R min() const { return a(); }
+    R max() const { return b(); }
+    param_type param() const { return _M_p; }
+    void param(const param_type& p) { _M_p = p; }
+    template <class G> R operator()(G& g) { return (*this)(g, _M_p); }
+    template <class G> R operator()(G& g, const param_type& p) { return (__canonical<R>(g) * (p.b() - p.a())) + p.a(); }
+};
+
+template <class R = double> class normal_distribution {
+public:
+    typedef R result_type;
+    struct param_type {
+        typedef normal_distribution distribution_type;
+        R _M_mean, _M_stddev;
+        explicit param_type(R mean = R(0), R stddev = R(1)) : _M_mean(mean), _M_stddev(stddev) {}
+        R mean() const { return _M_mean; }
+        R stddev() const { return _M_stddev; }
+    };
+private:
+    param_type _M_p;
+    R _M_saved = R(0);
+    bool _M_saved_available = false;
+public:
+    normal_distribution() : normal_distribution(0.0) {}
+    explicit normal_distribution(R mean, R stddev = R(1)) : _M_p(mean, stddev) {}
+    explicit normal_distribution(const param_type& p) : _M_p(p) {}
+    void reset() { _M_saved_available = false; }
+    R mean() const { return _M_p.mean(); }
+    R stddev() const { return _M_p.stddev(); }
+    param_type param() const { return _M_p; }
+    void param(const param_type& p) { _M_p = p; }
+    template <class G> R operator()(G& g) { return (*this)(g, _M_p); }
+    template <class G> R operator()(G& g, const param_type& p) {
+        R ret;
+        if (_M_saved_available) {
+            _M_saved_available = false;
+            ret = _M_saved;
+        } else {
+            R x, y, r2;
+            do {
+                x = R(2.0) * __canonical<R>(g) - 1.0;
+                y = R(2.0) * __canonical<R>(g) - 1.0;
+                r2 = x * x + y * y;
+            } while (r2 > 1.0 || r2 == 0.0);
+            const R mult = sqrt(-2 * log(r2) / r2);
+            _M_saved = x * mult;
+            _M_saved_available = true;
+            ret = y * mult;
+        }
+        return ret * p.stddev() + p.mean();
+    }
+};
+
+class bernoulli_distribution {
+public:
+    typedef bool result_type;
+    struct param_type {
+        typedef bernoulli_distribution distribution_type;
+        double _M_p;
+        explicit param_type(double p = 0.5) : _M_p(p) {}
+        double p() const { return _M_p; }
+    };
+private:
+    param_type _M_param;
+public:
+    bernoulli_distribution() : bernoulli_distribution(0.5) {}
+    explicit bernoulli_distribution(double p) : _M_param(p) {}
+    explicit bernoulli_distribution(const param_type& p) : _M_param(p) {}
+    void reset() {}
+    double p() const { return _M_param.p(); }
+    template <class G> bool operator()(G& g) { return (*this)(g, _M_param); }
+    template <class G> bool operator()(G& g, const param_type& p) { return __canonical<double>(g) < p.p(); }
+};
+
+template <class R = double> class exponential_distribution {
+public:
+    typedef R result_type;
+    struct param_type {
+        R _M_lambda;
+        explicit param_type(R l = R(1)) : _M_lambda(l) {}
+        R lambda() const { return _M_lambda; }
+    };
+private:
+    param_type _M_p;
+public:
+    exponential_distribution() : exponential_distribution(1.0) {}
+    explicit exponential_distribution(R l) : _M_p(l) {}
+    void reset() {}
+    R lambda() const { return _M_p.lambda(); }
+    template <class G> R operator()(G& g) { return -log(R(1) - __canonical<R>(g)) / _M_p.lambda(); }
+};
+
+template <class I = int> class geometric_distribution {
+    double _M_p;
+public:
+    typedef I result_type;
+    explicit geometric_distribution(double p = 0.5) : _M_p(p) {}
+    void reset() {}
+    double p() const { return _M_p; }
+    template <class G> I operator()(G& g) {
+        const double naf = (1 - numeric_limits<double>::epsilon()) / 2;
+        const double thr = numeric_limits<I>::max() + naf;
+        const double lp = log(1 - _M_p);
+        double cand;
+        do {
+            cand = floor(log(1.0 - __canonical<double>(g)) / lp);
+        } while (cand >= thr);
+        return I(cand + naf);
+    }
+};
+
+template <class I = int> class discrete_distribution {
+    vector<double> _M_prob;
+    vector<double> _M_cp;
+    void _M_init() {
+        if (_M_prob.empty()) _M_prob.push_back(1.0);
+        double sum = 0;
+        for (double x : _M_prob) sum += x;
+        for (double& x : _M_prob) x /= sum;
+        _M_cp.clear();
+        double acc = 0;
+        for (double x : _M_prob) {
+            acc += x;
+            _M_cp.push_back(acc);
+        }
+        _M_cp.back() = 1.0;
+    }
+public:
+    typedef I result_type;
+    discrete_distribution() { _M_init(); }
+    template <class It> discrete_distribution(It first, It last) : _M_prob(first, last) { _M_init(); }
+    discrete_distribution(initializer_list<double> il) : _M_prob(il) { _M_init(); }
+    void reset() {}
+    vector<double> probabilities() const { return _M_prob; }
+    template <class G> I operator()(G& g) {
+        if (_M_cp.size() < 2) return 0;
+        const double p = __canonical<double>(g);
+        size_t lo = 0;
+        size_t len = _M_cp.size();
+        while (len > 0) {
+            size_t half = len >> 1;
+            if (_M_cp[lo + half] < p) {
+                lo += half + 1;
+                len -= half + 1;
+            } else {
+                len = half;
+            }
+        }
+        return (I)lo;
+    }
+};
+}

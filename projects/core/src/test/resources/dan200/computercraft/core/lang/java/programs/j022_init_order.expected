@@ -1,0 +1,14 @@
+init static field a
+static block
+main start
+init instance field x
+instance block
+constructor
+Base ctor
+Derived.describe value=0
+Derived ctor value=42
+before lazy
+Lazy loaded
+touched
+touched
+--- stderr ---

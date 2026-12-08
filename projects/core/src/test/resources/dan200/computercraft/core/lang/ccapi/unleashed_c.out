@@ -1,0 +1,59 @@
+solar_0 12 15 1 5000 100000
+0 1
+> cap_0.setOutput(north, true)
+> cap_0.getOutput(north)
+0.05 40 20 1 1 0 1
+> fusion_0.ignite()
+0 Needs deuterium 0 148.5 0.75 1200 6 -250.5
+> fusion_0.setFieldStrength(0.8)
+> fusion_0.setHeating(0.5)
+> fusion_0.setInjectionRate(0.25)
+> fusion_0.scram()
+> qpu_0.reset(2)
+> qpu_0.h(0)
+> qpu_0.cnot(0, 1)
+> qpu_0.rx(1, 0.5)
+> qpu_0.toffoli(0, 1, 0)
+> qpu_0.measureAll()
+> qpu_0.measure(0)
+2 1 01 4 0.5 0.5
+2 0.7071 0.0000 -0.7071
+> qpu_0.run(h 0; measure 0; cnot 0 1; measure all)
+> qpu_0.random(8)
+2 3 1 11 37
+> link_0.send(open)
+1 10 64 -5 minecraft:the_nether 1
+> link_0.transferItems(16)
+> link_0.transferEnergy(1000)
+0 Not enough energy 750 1 2 minecraft:diamond 3
+0 Missing beam pipe 48 30.0 12.5 250000 0
+> collider_0.setBeamEnergy(25)
+> collider_0.collide()
+1 25.5 transmutation minecraft:glowstone_dust 1 2 photon -1.5
+> field_0.setMode(levitate)
+> field_0.setRadius(4)
+> field_0.setStrength(0.5)
+> field_0.setTargets(true, false, true)
+levitate 4 0.5 1 0 1 1 64
+1 Zombie minecraft:zombie 1.5 0.0 -2.0 2.5
+> ar_0.clear()
+> ar_0.addText(10, 20, Power, 65280, 1.5)
+> ar_0.addBar(10, 32, 100, 6, 0.75, nil, nil)
+> ar_0.addRect(5, 5, 200, 50, 0, 0.4)
+> ar_0.addLine(0, 0, 479, 269, nil)
+1 2 3 4
+> ar_0.setText(1, Power 75%)
+> ar_0.setValue(4, 0.5)
+> ar_0.setColour(1, 16711680)
+> ar_0.setColour(1, 16777215)
+> ar_0.move(1, 12, 22)
+> ar_0.remove(2)
+1 1 2 Steve Alex 480 270 4
+> ar_0.setVisible(false)
+ignited fusion_0
+fusion_quench fusion_0 unstable
+low fuel fusion_0 150
+message link_0 hello
+collision collider_0 transmutation minecraft:glowstone_dust 2 22.0
+field_failed field_0 no_power
+viewer ar_0 Steve 1

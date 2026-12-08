@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/entangled",
+  "display": {
+    "icon": {
+      "item": "computercraft:quantum_teleporter"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.quantum_teleport.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.quantum_teleport.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quantum_teleport": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "quantum_teleport"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

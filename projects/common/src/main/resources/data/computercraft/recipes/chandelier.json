@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "C": {
+      "item": "minecraft:chain"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "B": {
+      "item": "computercraft:light_bulb"
+    }
+  },
+  "pattern": [
+    " C ",
+    "BGB",
+    "BGB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:chandelier"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,14 @@
+"123" -> 123 123
+"" -> none -1
+"12a" -> none -1
+"007" -> 7 7
+0 1 Ada 3
+0
+int 42 (index 0)
+double 3.5 (index 1)
+string "hello" (index 2)
+int 7 (index 0)
+1 10
+0 now a string
+not a double
+57.5

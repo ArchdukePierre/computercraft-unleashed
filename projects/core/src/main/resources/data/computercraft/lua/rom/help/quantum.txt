@@ -1,0 +1,22 @@
+The Quantum Processor simulates up to 12 qubits. Each gate costs a little energy. peripheral.getType() returns "quantum_processor".
+reset( qubits ) - start again with this many qubits, all 0
+h( q ), x( q ), y( q ), z( q ), s( q ), t( q )
+rx( q, angle ), ry( q, angle ), rz( q, angle )
+cnot( control, target ), cz( a, b ), swap( a, b ), toffoli( a, b, target )
+measure( q ) - 0 or 1, and the state collapses
+measureAll() - a string of bits, qubit 0 first
+getProbability( q ), getProbabilities(), getAmplitudes()
+run( circuit ) - a whole circuit as text, such as "h 0; cnot 0 1; measure"
+random( bits ) - true random bits from measured qubits
+
+A Bell pair: the two qubits always agree.
+local q = peripheral.find("quantum_processor")
+q.reset(2) q.h(0) q.cnot(0, 1)
+print(q.measureAll())
+
+Quantum Links come in pairs. Craft two amethyst shards, an ender pearl and exotic matter into two Entangled Crystals, and put one crystal in each link. The two links then reach each other anywhere, even in another dimension. peripheral.getType() returns "quantum_link".
+isLinked(), getPartner()
+send( message ) - arrives at the other link's computers as a "quantum_message" event
+transferItems( limit ) - sends the items in its slots
+transferEnergy( amount ) - nine tenths arrive
+getItems(), getEnergy(), getEnergyCapacity()

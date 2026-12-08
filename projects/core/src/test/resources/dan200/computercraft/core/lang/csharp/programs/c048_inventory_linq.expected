@@ -1,0 +1,8 @@
+Out: Chair, Stapler
+Value: 3,564.00
+Furniture   3    128.33 top=Desk
+Office      3      6.15 top=Stapler
+Pen(1.20) < Paper(4.50) < Stapler(12.75)
+True True 500
+Product { Name = Lamp, Category = Furniture, Stock = 12, Price = 35 }
+--- stderr ---

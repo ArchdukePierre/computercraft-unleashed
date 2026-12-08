@@ -1,0 +1,9 @@
+108
+102
+visit a 5 102 calls=1
+visit b 5 102 calls=2
+25
+lambda sees 102
+nested 7
+107
+--- stderr ---

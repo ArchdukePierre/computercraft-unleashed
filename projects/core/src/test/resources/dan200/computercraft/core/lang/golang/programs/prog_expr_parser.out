@@ -1,0 +1,13 @@
+1 + 2 * 3    = 7
+(1 + 2) * 3  = 9
+-7 / 2       = -3
+-7 % 3       = -1
+2 ^ 3 ^ 2    = 512
+10 / (5 - 5) error: division by zero
+2 * (3 + 4   error: missing )
+12 $ 4       error: unexpected '$' at 3
+100 - 3 - 2  = 95
+-(-4) * -2   = -8
+1 2          error: trailing "2"
+             error: bad number ""
+2 ^ 62 * 4   = 0

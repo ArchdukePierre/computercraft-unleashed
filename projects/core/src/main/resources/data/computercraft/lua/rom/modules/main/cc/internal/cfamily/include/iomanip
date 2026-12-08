@@ -1,0 +1,85 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <ostream>
+#include <istream>
+namespace std {
+struct _Setw { int _M_n; };
+struct _Setprecision { int _M_n; };
+struct _Setfill { char _M_c; };
+struct _Setbase { int _M_base; };
+struct _Setiosflags { ios_base::fmtflags _M_mask; };
+struct _Resetiosflags { ios_base::fmtflags _M_mask; };
+inline _Setw setw(int n) { return _Setw{n}; }
+inline _Setprecision setprecision(int n) { return _Setprecision{n}; }
+inline _Setfill setfill(char c) { return _Setfill{c}; }
+inline _Setbase setbase(int b) { return _Setbase{b}; }
+inline _Setiosflags setiosflags(ios_base::fmtflags m) { return _Setiosflags{m}; }
+inline _Resetiosflags resetiosflags(ios_base::fmtflags m) { return _Resetiosflags{m}; }
+inline ostream& operator<<(ostream& os, _Setw m) {
+    os.width(m._M_n);
+    return os;
+}
+inline ostream& operator<<(ostream& os, _Setprecision m) {
+    os.precision(m._M_n);
+    return os;
+}
+inline ostream& operator<<(ostream& os, _Setfill m) {
+    os.fill(m._M_c);
+    return os;
+}
+inline ostream& operator<<(ostream& os, _Setbase m) {
+    os.setf(m._M_base == 8 ? ios_base::oct : m._M_base == 16 ? ios_base::hex : m._M_base == 10 ? ios_base::dec : 0, ios_base::basefield);
+    return os;
+}
+inline ostream& operator<<(ostream& os, _Setiosflags m) {
+    os.setf(m._M_mask);
+    return os;
+}
+inline ostream& operator<<(ostream& os, _Resetiosflags m) {
+    os.unsetf(m._M_mask);
+    return os;
+}
+inline istream& operator>>(istream& is, _Setw m) {
+    is.width(m._M_n);
+    return is;
+}
+inline istream& operator>>(istream& is, _Setprecision m) {
+    is.precision(m._M_n);
+    return is;
+}
+inline istream& operator>>(istream& is, _Setfill m) {
+    is.fill(m._M_c);
+    return is;
+}
+inline istream& operator>>(istream& is, _Setbase m) {
+    is.setf(m._M_base == 8 ? ios_base::oct : m._M_base == 16 ? ios_base::hex : m._M_base == 10 ? ios_base::dec : 0, ios_base::basefield);
+    return is;
+}
+inline istream& operator>>(istream& is, _Setiosflags m) {
+    is.setf(m._M_mask);
+    return is;
+}
+inline istream& operator>>(istream& is, _Resetiosflags m) {
+    is.unsetf(m._M_mask);
+    return is;
+}
+struct _Quoted {
+    const char* _M_s;
+    size_t _M_n;
+    char _M_delim;
+    char _M_esc;
+};
+inline _Quoted quoted(const string& s, char delim = '"', char esc = '\\') { return _Quoted{s.c_str(), s.size(), delim, esc}; }
+inline _Quoted quoted(const char* s, char delim = '"', char esc = '\\') { return _Quoted{s, strlen(s), delim, esc}; }
+inline ostream& operator<<(ostream& os, _Quoted q) {
+    string out(1, q._M_delim);
+    for (size_t i = 0; i < q._M_n; i++) {
+        if (q._M_s[i] == q._M_delim || q._M_s[i] == q._M_esc) out.push_back(q._M_esc);
+        out.push_back(q._M_s[i]);
+    }
+    out.push_back(q._M_delim);
+    return os << out;
+}
+}

@@ -1,0 +1,4 @@
+exiting with 3
+registered second, runs first
+bye from atexit
+[exit 3]

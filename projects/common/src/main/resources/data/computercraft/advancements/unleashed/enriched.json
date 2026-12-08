@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/uranium",
+  "display": {
+    "icon": {
+      "item": "computercraft:enriched_uranium"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.enriched.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.enriched.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "enriched": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "enriched"
+      }
+    }
+  }
+}

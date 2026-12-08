@@ -1,0 +1,20 @@
+Can't instantiate abstract class Shape with abstract method area
+Square(regular) area=25.00 1 4 ['Square', 'Circle'] Circle(plain) area=3.14
+ValueError: side must be positive
+computing
+4 4 {'r': 2, 'diameter': 4}
+Color.RED Color.BLUE 2 ['Red', 'Green', 'Blue'] True 3
+Perm.R|W Perm.R|W|X True 5 <Color.BLUE: 10>
+[v0.9, v1.2.3, v1.2.10, v1.10.0] v1.10.0 True False
+D>B>C>A ['D', 'B', 'C', 'A', 'object']
+3 made Meta Meta True
+1 4 slice(1, 5, None) slice(None, None, 2) 3 True False ((1,), {'k': 2})
+6 5040 empty
+'D' object has no attribute 'missing'
+Square.__init__() missing 1 required positional argument: 'side'
+Square.__init__() got multiple values for argument 'side'
+object of type 'int' has no len()
+can only concatenate str (not "int") to str
+list index out of range
+'NoneType' object has no attribute 'foo'
+name 'undefined_name' is not defined

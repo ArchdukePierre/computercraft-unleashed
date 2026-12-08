@@ -1,0 +1,5 @@
+5 <nil>
+-1 parse "": empty input
+-1 parse "bad": bad input
+30
+wrapped: again: first

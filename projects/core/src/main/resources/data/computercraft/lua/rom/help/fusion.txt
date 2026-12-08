@@ -1,0 +1,26 @@
+A fusion reactor is a Fusion Reactor Core with Field Coils on all four sides (the corners add confinement once the sides are in place), fed with Deuterium Cells. It needs 1,000,000 FE to ignite and then makes up to 50,000 FE/t, but only while a program keeps the plasma stable. peripheral.getType() returns "fusion_reactor".
+
+The plasma gets hotter with the heaters and denser with injected fuel. Fusion is fastest near 150 million K and grows with the square of the density. A hotter, denser plasma needs a stronger magnetic field: when the field is below getRequiredField(), the plasma loses stability, and at zero it quenches. The field and heaters cost energy every tick, so the best program uses no more field than the plasma needs.
+
+ignite() - true, or false and why not
+scram() - put the plasma out at once
+isIgnited()
+setFieldStrength( 0 to 1 ), getFieldStrength(), getFieldTarget(), getRequiredField()
+setHeating( 0 to 1 ), getHeating()
+setInjectionRate( 0 to 1 ), getInjectionRate()
+getTemperature() - million K
+getDensity(), getStability(), getReactionRate()
+getPowerOutput(), getNetOutput() - FE per tick, before and after running costs
+getFuel(), getCoils(), getEnergy(), getEnergyCapacity()
+
+Events: "fusion_ignited", "fusion_quench" (with the reason) and "fusion_low_fuel".
+
+A simple controller:
+local r = peripheral.find("fusion_reactor")
+print(r.ignite())
+while r.isIgnited() do
+  r.setFieldStrength(math.min(1, r.getRequiredField() + 0.08))
+  r.setHeating(r.getTemperature() < 140 and 1 or 0)
+  r.setInjectionRate(r.getDensity() < 0.55 and 1 or 0.3)
+  sleep(0.5)
+end

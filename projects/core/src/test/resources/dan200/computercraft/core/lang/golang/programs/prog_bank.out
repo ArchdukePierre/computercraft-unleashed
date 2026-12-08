@@ -1,0 +1,3 @@
+5050 100
+withdraw 10000 from ann: insufficient funds true
+<nil> 5000

@@ -1,0 +1,426 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/stl_algobase.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <string.h>
+#include <new>
+#include <utility>
+#include <initializer_list>
+#include <stdexcept>
+#include <memory>
+#include <bits/iterator_base.h>
+namespace std {
+template <class T, class Ref, class Ptr> struct _Deque_iterator {
+    typedef random_access_iterator_tag iterator_category;
+    typedef T value_type;
+    typedef ptrdiff_t difference_type;
+    typedef Ptr pointer;
+    typedef Ref reference;
+    static constexpr ptrdiff_t _S_buf = sizeof(T) < 512 ? (ptrdiff_t)(512 / sizeof(T)) : 1;
+    T* _M_cur;
+    T* _M_first;
+    T* _M_last;
+    T** _M_node;
+    _Deque_iterator() noexcept : _M_cur(nullptr), _M_first(nullptr), _M_last(nullptr), _M_node(nullptr) {}
+    template <class It, class = enable_if_t<is_same_v<It, _Deque_iterator<T, T&, T*>> && !is_same_v<Ref, T&>>>
+    _Deque_iterator(const It& o) noexcept : _M_cur(o._M_cur), _M_first(o._M_first), _M_last(o._M_last), _M_node(o._M_node) {}
+    void _M_set_node(T** n) noexcept {
+        _M_node = n;
+        _M_first = *n;
+        _M_last = _M_first + _S_buf;
+    }
+    Ref operator*() const noexcept { return *_M_cur; }
+    Ptr operator->() const noexcept { return _M_cur; }
+    _Deque_iterator& operator++() noexcept {
+        ++_M_cur;
+        if (_M_cur == _M_last) {
+            _M_set_node(_M_node + 1);
+            _M_cur = _M_first;
+        }
+        return *this;
+    }
+    _Deque_iterator operator++(int) noexcept {
+        _Deque_iterator t = *this;
+        ++*this;
+        return t;
+    }
+    _Deque_iterator& operator--() noexcept {
+        if (_M_cur == _M_first) {
+            _M_set_node(_M_node - 1);
+            _M_cur = _M_last;
+        }
+        --_M_cur;
+        return *this;
+    }
+    _Deque_iterator operator--(int) noexcept {
+        _Deque_iterator t = *this;
+        --*this;
+        return t;
+    }
+    _Deque_iterator& operator+=(ptrdiff_t n) noexcept {
+        ptrdiff_t off = n + (_M_cur - _M_first);
+        if (off >= 0 && off < _S_buf) {
+            _M_cur += n;
+        } else {
+            ptrdiff_t node = off > 0 ? off / _S_buf : -((-off - 1) / _S_buf) - 1;
+            _M_set_node(_M_node + node);
+            _M_cur = _M_first + (off - node * _S_buf);
+        }
+        return *this;
+    }
+    _Deque_iterator& operator-=(ptrdiff_t n) noexcept { return *this += -n; }
+    _Deque_iterator operator+(ptrdiff_t n) const noexcept {
+        _Deque_iterator t = *this;
+        return t += n;
+    }
+    _Deque_iterator operator-(ptrdiff_t n) const noexcept {
+        _Deque_iterator t = *this;
+        return t -= n;
+    }
+    Ref operator[](ptrdiff_t n) const noexcept { return *(*this + n); }
+    friend _Deque_iterator operator+(ptrdiff_t n, const _Deque_iterator& i) noexcept { return i + n; }
+    template <class R2, class P2> ptrdiff_t operator-(const _Deque_iterator<T, R2, P2>& y) const noexcept {
+        if (!_M_node) return 0;
+        return _S_buf * (_M_node - y._M_node - 1) + (_M_cur - _M_first) + (y._M_last - y._M_cur);
+    }
+    template <class R2, class P2> bool operator==(const _Deque_iterator<T, R2, P2>& y) const noexcept { return _M_cur == y._M_cur; }
+    template <class R2, class P2> bool operator!=(const _Deque_iterator<T, R2, P2>& y) const noexcept { return _M_cur != y._M_cur; }
+    template <class R2, class P2> bool operator<(const _Deque_iterator<T, R2, P2>& y) const noexcept { return _M_node == y._M_node ? _M_cur < y._M_cur : _M_node < y._M_node; }
+    template <class R2, class P2> bool operator>(const _Deque_iterator<T, R2, P2>& y) const noexcept { return y < *this; }
+    template <class R2, class P2> bool operator<=(const _Deque_iterator<T, R2, P2>& y) const noexcept { return !(y < *this); }
+    template <class R2, class P2> bool operator>=(const _Deque_iterator<T, R2, P2>& y) const noexcept { return !(*this < y); }
+};
+
+template <class T, class A = allocator<T>> class deque {
+public:
+    typedef T value_type;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef A allocator_type;
+    typedef _Deque_iterator<T, T&, T*> iterator;
+    typedef _Deque_iterator<T, const T&, const T*> const_iterator;
+    typedef std::reverse_iterator<iterator> reverse_iterator;
+    typedef std::reverse_iterator<const_iterator> const_reverse_iterator;
+private:
+    T** _M_map;
+    size_t _M_map_size;
+    iterator _M_start;
+    iterator _M_finish;
+    static constexpr size_t _S_buf = (size_t)iterator::_S_buf;
+    static T* _M_allocate_node() { return static_cast<T*>(::operator new(_S_buf * sizeof(T))); }
+    static void _M_deallocate_node(T* p) noexcept { ::operator delete(p); }
+    void _M_initialize_map(size_t num) {
+        size_t nodes = num / _S_buf + 1;
+        _M_map_size = nodes + 2 > 8 ? nodes + 2 : 8;
+        _M_map = new T*[_M_map_size];
+        T** nstart = _M_map + (_M_map_size - nodes) / 2;
+        T** nfinish = nstart + nodes;
+        for (T** cur = nstart; cur < nfinish; ++cur) *cur = _M_allocate_node();
+        _M_start._M_set_node(nstart);
+        _M_finish._M_set_node(nfinish - 1);
+        _M_start._M_cur = _M_start._M_first;
+        _M_finish._M_cur = _M_finish._M_first + num % _S_buf;
+    }
+    void _M_reallocate_map(size_t add, bool front) {
+        size_t old_nodes = _M_finish._M_node - _M_start._M_node + 1;
+        size_t new_nodes = old_nodes + add;
+        T** nstart;
+        if (_M_map_size > 2 * new_nodes) {
+            nstart = _M_map + (_M_map_size - new_nodes) / 2 + (front ? add : 0);
+            memmove(nstart, _M_start._M_node, old_nodes * sizeof(T*));
+        } else {
+            size_t size = _M_map_size + (_M_map_size > add ? _M_map_size : add) + 2;
+            T** map = new T*[size];
+            nstart = map + (size - new_nodes) / 2 + (front ? add : 0);
+            memcpy(nstart, _M_start._M_node, old_nodes * sizeof(T*));
+            delete[] _M_map;
+            _M_map = map;
+            _M_map_size = size;
+        }
+        _M_start._M_set_node(nstart);
+        _M_finish._M_set_node(nstart + old_nodes - 1);
+    }
+    void _M_reserve_map_at_back(size_t n = 1) {
+        if (n + 1 > _M_map_size - (size_t)(_M_finish._M_node - _M_map)) _M_reallocate_map(n, false);
+    }
+    void _M_reserve_map_at_front(size_t n = 1) {
+        if (n > (size_t)(_M_start._M_node - _M_map)) _M_reallocate_map(n, true);
+    }
+    void _M_destroy_all() noexcept {
+        for (iterator i = _M_start; i != _M_finish; ++i) (*i).~T();
+    }
+    void _M_range_check(size_t n) const {
+        if (n >= size()) {
+            char buf[128];
+            snprintf(buf, sizeof buf, "deque::_M_range_check: __n (which is %zu)>= this->size() (which is %zu)", n, size());
+            __throw_out_of_range(buf);
+        }
+    }
+public:
+    deque() { _M_initialize_map(0); }
+    explicit deque(size_t n) {
+        _M_initialize_map(0);
+        for (size_t i = 0; i < n; i++) emplace_back();
+    }
+    deque(size_t n, const T& v) {
+        _M_initialize_map(0);
+        for (size_t i = 0; i < n; i++) push_back(v);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> deque(It first, It last) {
+        _M_initialize_map(0);
+        for (; first != last; ++first) emplace_back(*first);
+    }
+    deque(initializer_list<T> il) {
+        _M_initialize_map(0);
+        for (const T& v : il) push_back(v);
+    }
+    deque(const deque& o) {
+        _M_initialize_map(0);
+        for (const T& v : o) push_back(v);
+    }
+    deque(deque&& o) noexcept : _M_map(o._M_map), _M_map_size(o._M_map_size), _M_start(o._M_start), _M_finish(o._M_finish) { o._M_initialize_map(0); }
+    ~deque() {
+        _M_destroy_all();
+        for (T** n = _M_start._M_node; n <= _M_finish._M_node; ++n) _M_deallocate_node(*n);
+        delete[] _M_map;
+    }
+    deque& operator=(const deque& o) {
+        if (this != &o) {
+            clear();
+            for (const T& v : o) push_back(v);
+        }
+        return *this;
+    }
+    deque& operator=(deque&& o) noexcept {
+        if (this != &o) {
+            deque t(std::move(o));
+            swap(t);
+        }
+        return *this;
+    }
+    deque& operator=(initializer_list<T> il) {
+        clear();
+        for (const T& v : il) push_back(v);
+        return *this;
+    }
+    void assign(size_t n, const T& v) {
+        clear();
+        for (size_t i = 0; i < n; i++) push_back(v);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> void assign(It first, It last) {
+        clear();
+        for (; first != last; ++first) emplace_back(*first);
+    }
+    void assign(initializer_list<T> il) { assign(il.begin(), il.end()); }
+    iterator begin() noexcept { return _M_start; }
+    const_iterator begin() const noexcept { return _M_start; }
+    const_iterator cbegin() const noexcept { return _M_start; }
+    iterator end() noexcept { return _M_finish; }
+    const_iterator end() const noexcept { return _M_finish; }
+    const_iterator cend() const noexcept { return _M_finish; }
+    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    size_t size() const noexcept { return (size_t)(_M_finish - _M_start); }
+    size_t max_size() const noexcept { return 0x7fffffffffffffffUL / sizeof(T); }
+    bool empty() const noexcept { return _M_finish == _M_start; }
+    T& operator[](size_t n) noexcept { return _M_start[(ptrdiff_t)n]; }
+    const T& operator[](size_t n) const noexcept { return _M_start[(ptrdiff_t)n]; }
+    T& at(size_t n) {
+        _M_range_check(n);
+        return (*this)[n];
+    }
+    const T& at(size_t n) const {
+        _M_range_check(n);
+        return (*this)[n];
+    }
+    T& front() noexcept { return *_M_start; }
+    const T& front() const noexcept { return *_M_start; }
+    T& back() noexcept {
+        iterator t = _M_finish;
+        --t;
+        return *t;
+    }
+    const T& back() const noexcept {
+        const_iterator t = _M_finish;
+        --t;
+        return *t;
+    }
+    template <class... Args> T& emplace_back(Args&&... args) {
+        if (_M_finish._M_cur != _M_finish._M_last - 1) {
+            ::new ((void*)_M_finish._M_cur) T(std::forward<Args>(args)...);
+            ++_M_finish._M_cur;
+        } else {
+            _M_reserve_map_at_back();
+            *(_M_finish._M_node + 1) = _M_allocate_node();
+            ::new ((void*)_M_finish._M_cur) T(std::forward<Args>(args)...);
+            _M_finish._M_set_node(_M_finish._M_node + 1);
+            _M_finish._M_cur = _M_finish._M_first;
+        }
+        return back();
+    }
+    template <class... Args> T& emplace_front(Args&&... args) {
+        if (_M_start._M_cur != _M_start._M_first) {
+            ::new ((void*)(_M_start._M_cur - 1)) T(std::forward<Args>(args)...);
+            --_M_start._M_cur;
+        } else {
+            _M_reserve_map_at_front();
+            *(_M_start._M_node - 1) = _M_allocate_node();
+            _M_start._M_set_node(_M_start._M_node - 1);
+            _M_start._M_cur = _M_start._M_last - 1;
+            ::new ((void*)_M_start._M_cur) T(std::forward<Args>(args)...);
+        }
+        return front();
+    }
+    void push_back(const T& v) { emplace_back(v); }
+    void push_back(T&& v) { emplace_back(std::move(v)); }
+    void push_front(const T& v) { emplace_front(v); }
+    void push_front(T&& v) { emplace_front(std::move(v)); }
+    void pop_back() noexcept {
+        if (_M_finish._M_cur != _M_finish._M_first) {
+            --_M_finish._M_cur;
+            (*_M_finish._M_cur).~T();
+        } else {
+            _M_deallocate_node(_M_finish._M_first);
+            _M_finish._M_set_node(_M_finish._M_node - 1);
+            _M_finish._M_cur = _M_finish._M_last - 1;
+            (*_M_finish._M_cur).~T();
+        }
+    }
+    void pop_front() noexcept {
+        if (_M_start._M_cur != _M_start._M_last - 1) {
+            (*_M_start._M_cur).~T();
+            ++_M_start._M_cur;
+        } else {
+            (*_M_start._M_cur).~T();
+            _M_deallocate_node(_M_start._M_first);
+            _M_start._M_set_node(_M_start._M_node + 1);
+            _M_start._M_cur = _M_start._M_first;
+        }
+    }
+    template <class... Args> iterator emplace(const_iterator pos, Args&&... args) {
+        ptrdiff_t idx = pos - cbegin();
+        if (pos == cend()) {
+            emplace_back(std::forward<Args>(args)...);
+            return end() - 1;
+        }
+        if (idx == 0) {
+            emplace_front(std::forward<Args>(args)...);
+            return begin();
+        }
+        T v(std::forward<Args>(args)...);
+        if ((size_t)idx < size() / 2) {
+            emplace_front(std::move(front()));
+            for (ptrdiff_t i = 1; i < idx; i++) _M_start[i] = std::move(_M_start[i + 1]);
+        } else {
+            emplace_back(std::move(back()));
+            for (ptrdiff_t i = (ptrdiff_t)size() - 2; i > idx; i--) _M_start[i] = std::move(_M_start[i - 1]);
+        }
+        _M_start[idx] = std::move(v);
+        return begin() + idx;
+    }
+    iterator insert(const_iterator pos, const T& v) { return emplace(pos, v); }
+    iterator insert(const_iterator pos, T&& v) { return emplace(pos, std::move(v)); }
+    iterator insert(const_iterator pos, size_t n, const T& v) {
+        ptrdiff_t idx = pos - cbegin();
+        for (size_t i = 0; i < n; i++) emplace(cbegin() + idx + (ptrdiff_t)i, v);
+        return begin() + idx;
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> iterator insert(const_iterator pos, It first, It last) {
+        ptrdiff_t idx = pos - cbegin();
+        ptrdiff_t i = idx;
+        for (; first != last; ++first) emplace(cbegin() + i++, *first);
+        return begin() + idx;
+    }
+    iterator insert(const_iterator pos, initializer_list<T> il) { return insert(pos, il.begin(), il.end()); }
+    iterator erase(const_iterator pos) {
+        ptrdiff_t idx = pos - cbegin();
+        if ((size_t)idx < size() / 2) {
+            for (ptrdiff_t i = idx; i > 0; i--) _M_start[i] = std::move(_M_start[i - 1]);
+            pop_front();
+        } else {
+            for (ptrdiff_t i = idx; i + 1 < (ptrdiff_t)size(); i++) _M_start[i] = std::move(_M_start[i + 1]);
+            pop_back();
+        }
+        return begin() + idx;
+    }
+    iterator erase(const_iterator first, const_iterator last) {
+        ptrdiff_t idx = first - cbegin();
+        ptrdiff_t n = last - first;
+        for (ptrdiff_t k = 0; k < n; k++) erase(cbegin() + idx);
+        return begin() + idx;
+    }
+    void clear() noexcept {
+        _M_destroy_all();
+        for (T** n = _M_start._M_node + 1; n <= _M_finish._M_node; ++n) _M_deallocate_node(*n);
+        _M_finish = _M_start;
+    }
+    void resize(size_t n) {
+        while (size() > n) pop_back();
+        while (size() < n) emplace_back();
+    }
+    void resize(size_t n, const T& v) {
+        while (size() > n) pop_back();
+        while (size() < n) push_back(v);
+    }
+    void shrink_to_fit() noexcept {}
+    void swap(deque& o) noexcept {
+        std::swap(_M_map, o._M_map);
+        std::swap(_M_map_size, o._M_map_size);
+        std::swap(_M_start, o._M_start);
+        std::swap(_M_finish, o._M_finish);
+    }
+};
+template <class T, class A> bool operator==(const deque<T, A>& a, const deque<T, A>& b) {
+    if (a.size() != b.size()) return false;
+    auto j = b.begin();
+    for (auto i = a.begin(); i != a.end(); ++i, ++j) if (!(*i == *j)) return false;
+    return true;
+}
+template <class T, class A> bool operator!=(const deque<T, A>& a, const deque<T, A>& b) { return !(a == b); }
+template <class T, class A> bool operator<(const deque<T, A>& a, const deque<T, A>& b) {
+    auto i = a.begin();
+    auto j = b.begin();
+    for (; i != a.end() && j != b.end(); ++i, ++j) {
+        if (*i < *j) return true;
+        if (*j < *i) return false;
+    }
+    return i == a.end() && j != b.end();
+}
+template <class T, class A> bool operator>(const deque<T, A>& a, const deque<T, A>& b) { return b < a; }
+template <class T, class A> bool operator<=(const deque<T, A>& a, const deque<T, A>& b) { return !(b < a); }
+template <class T, class A> bool operator>=(const deque<T, A>& a, const deque<T, A>& b) { return !(a < b); }
+template <class T, class A> void swap(deque<T, A>& a, deque<T, A>& b) noexcept { a.swap(b); }
+template <class T, class A, class U> size_t erase(deque<T, A>& c, const U& v) {
+    size_t n = 0;
+    for (auto i = c.begin(); i != c.end();) {
+        if (*i == v) {
+            i = c.erase(i);
+            n++;
+        } else {
+            ++i;
+        }
+    }
+    return n;
+}
+template <class T, class A, class P> size_t erase_if(deque<T, A>& c, P pred) {
+    size_t n = 0;
+    for (auto i = c.begin(); i != c.end();) {
+        if (pred(*i)) {
+            i = c.erase(i);
+            n++;
+        } else {
+            ++i;
+        }
+    }
+    return n;
+}
+template <class It> deque(It, It) -> deque<typename iterator_traits<It>::value_type>;
+}

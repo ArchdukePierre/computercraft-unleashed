@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(25,27): error CS0220: The operation overflows at compile time in checked mode

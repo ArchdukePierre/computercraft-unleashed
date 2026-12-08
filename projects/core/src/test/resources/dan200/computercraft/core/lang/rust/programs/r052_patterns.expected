@@ -1,0 +1,25 @@
+move 3 -1
+long text hello
+#ff8000
+quit
+-5 is negative
+0 is zero
+2 is small
+10 is even
+11 is odd
+empty
+one: 7
+same ends 1
+first 1 then 2 more
+anti-diagonal 3
+big 42
+some none
+got x
+a1 b2 
+val 17
+consonant
+1 2 [3, 4, 5]
+matched str
+err boom
+true
+high

@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:9: error: call to super must be first statement in constructor
+            super(1);
+                 ^
+1 error

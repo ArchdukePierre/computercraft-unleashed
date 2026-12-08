@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: bad operand type int for unary operator '!'
+        if (!x) System.out.println("zero");
+            ^
+1 error

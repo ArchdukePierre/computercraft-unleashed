@@ -1,0 +1,223 @@
+c runs programs written in C (C99, C11 and C17). The program is compiled to Lua and then run on this computer.
+
+Running programs:
+c hello.c runs hello.c. Anything after the file name is passed to main as argv.
+The value main returns is the exit status. c reports a failure when it is not 0.
+Compile errors are shown like clang shows them: file:line:column: error: message, then the line and a caret.
+Crashes end the program with a message such as "Segmentation fault" (a null or wild pointer, or runaway recursion), "Floating point exception" (integer division by zero) or "Aborted" (abort or a failed assert).
+Long programs let the computer keep running: other programs, timers and events still work. Hold Ctrl+T to stop a program.
+
+Input and output:
+printf, puts and putchar write to the terminal. Text written to stderr is shown in red.
+scanf, getchar and fgets(stdin) read lines typed by the user.
+fopen and the other file functions work on the computer's files. Paths are relative to the current directory.
+
+Including files:
+#include "file.h" reads that file from the computer, relative to the file that includes it.
+The standard headers are built in: assert.h ctype.h errno.h float.h inttypes.h iso646.h limits.h math.h stdalign.h stdarg.h stdbool.h stddef.h stdint.h stdio.h stdlib.h stdnoreturn.h string.h time.h. These are accepted but empty: signal.h locale.h wchar.h wctype.h unistd.h setjmp.h fenv.h uchar.h threads.h complex.h tgmath.h stdatomic.h.
+
+How C works here:
+int is 32 bits, long and long long are 64 bits, char is signed, pointers are 64 bits (like Linux on a PC). Integer types wrap exactly like on a real machine.
+float values are rounded to single precision. long double is the same as double. There is no negative zero.
+rand and srand use the same algorithm as glibc, so seeded sequences match Linux.
+time, clock and localtime use the computer's clock.
+
+Not supported:
+setjmp and longjmp, signals, threads, locales other than "C", wide character functions, complex numbers and inline assembly.
+
+The computer's APIs:
+#include <cc.h> to use the computer from C. Strings returned by these functions belong to the library: copy them if you need them later.
+Colours: COLOR_WHITE, COLOR_ORANGE, COLOR_MAGENTA, COLOR_LIGHT_BLUE, COLOR_YELLOW, COLOR_LIME, COLOR_PINK, COLOR_GRAY, COLOR_LIGHT_GRAY, COLOR_CYAN, COLOR_PURPLE, COLOR_BLUE, COLOR_BROWN, COLOR_GREEN, COLOR_RED and COLOR_BLACK, with the same values as the colors API. COLOUR_ spellings work too.
+
+Terminal:
+term_write(text) writes text at the cursor.
+term_blit(text, text_colors, background_colors) writes text with a colour for each character, like term.blit.
+term_clear() and term_clear_line() clear the screen or the current line.
+term_set_cursor_pos(x, y) and term_get_cursor_pos(&x, &y) move the cursor or read where it is.
+term_get_size(&width, &height) gets the size of the screen.
+term_set_cursor_blink(on) and term_get_cursor_blink() set or read the blinking cursor.
+term_set_text_color(color), term_set_background_color(color), term_get_text_color() and term_get_background_color() set or read the colours.
+term_is_color() tells whether the screen shows colours.
+term_scroll(lines) scrolls the screen.
+term_set_palette_color(color, r, g, b) changes a palette colour (r, g and b from 0 to 1).
+
+Computer and events:
+os_get_computer_id() returns the computer's id.
+os_get_computer_label(buffer, size) copies the label into buffer and returns false when there is none. os_set_computer_label(label) sets it (NULL removes it).
+os_clock(), os_time(), os_day() and os_epoch() return the same values as os.clock, os.time, os.day and os.epoch("utc").
+os_sleep(seconds) waits.
+os_start_timer(seconds) and os_cancel_timer(id) start or cancel a timer. os_set_alarm(time) and os_cancel_alarm(id) do the same for alarms.
+os_queue_event(name) queues an event with no arguments.
+os_shutdown() and os_reboot() turn the computer off or restart it.
+os_version() returns the version of CraftOS.
+os_pull_event(name, size) waits for any event, copies its name into name and returns how many arguments it has.
+os_pull_event_filter(filter, name, size) waits for an event with that name.
+os_pull_event_raw(name, size) is like os_pull_event but returns "terminate" events instead of stopping the program.
+os_wait_event(filter) waits for an event (any event when filter is NULL) and returns a cc_event with name, argc, argv and the fields described under Events.
+cc_event_count() returns how many arguments the last event had. cc_event_type(i), cc_event_number(i), cc_event_int(i), cc_event_bool(i) and cc_event_string(i) read argument i, counting from 1.
+keys_get_name(code) returns the name of a key code, such as "enter", or NULL.
+
+Redstone (sides are "top", "bottom", "left", "right", "front" and "back"):
+redstone_set_output(side, on), redstone_get_output(side) and redstone_get_input(side) work with on or off signals.
+redstone_set_analog_output(side, strength), redstone_get_analog_output(side) and redstone_get_analog_input(side) work with strengths from 0 to 15.
+redstone_set_bundled_output(side, colors), redstone_get_bundled_output(side), redstone_get_bundled_input(side) and redstone_test_bundled_input(side, color) work with bundled cables.
+
+Peripherals:
+peripheral_is_present(side) tells whether something is attached on that side or name.
+peripheral_get_type(side, buffer, size) copies its type, such as "monitor", and returns false when nothing is there.
+peripheral_get_names(names, max) fills an array of char[32] with the names of all peripherals and returns how many there are.
+peripheral_wrap(side) and peripheral_find(type) return the peripheral as a cc_value table (CC_NIL when there is none). Call its methods with cc_method_call.
+
+Rednet (open a modem first):
+rednet_open(side), rednet_close(side) and rednet_is_open(side) open, close or check a modem.
+rednet_send(id, message, protocol) sends a string to one computer. protocol may be NULL.
+rednet_broadcast(message, protocol) sends a string to every computer in range.
+rednet_receive(protocol, timeout, buffer, size) waits for a message, copies it into buffer and returns the sender's id, or -1 when the timeout runs out. A timeout of 0 waits forever.
+rednet_host(protocol, hostname) and rednet_lookup(protocol, hostname) register or find a computer. rednet_lookup returns -1 when nothing is found.
+
+Turtles (only on turtles; each returns whether it worked):
+turtle_forward(), turtle_back(), turtle_up(), turtle_down(), turtle_turn_left() and turtle_turn_right() move the turtle.
+turtle_dig(), turtle_place(), turtle_detect(), turtle_compare(), turtle_attack(), turtle_drop(count) and turtle_suck(count) act in front. The _up and _down versions, such as turtle_dig_up(), act above or below.
+turtle_select(slot) and turtle_get_selected_slot() choose or read the slot.
+turtle_get_item_count(slot) and turtle_get_item_space(slot) count items. turtle_get_item_name(slot, buffer, size) copies the item's id.
+turtle_transfer_to(slot, count) moves items to another slot.
+turtle_get_fuel_level() and turtle_get_fuel_limit() return the fuel (-1 when fuel is unlimited). turtle_refuel(count) uses items as fuel.
+turtle_equip_left(), turtle_equip_right() and turtle_craft(limit) equip tools or craft.
+turtle_inspect(name, size), turtle_inspect_up(name, size) and turtle_inspect_down(name, size) copy the id of the block there and return false when there is no block.
+
+Files and folders (read and write files with fopen):
+fs_exists(path), fs_is_dir(path) and fs_is_read_only(path) check a path.
+fs_make_dir(path), fs_delete(path), fs_copy(from, to) and fs_move(from, to) return whether they worked.
+fs_get_size(path) returns the size of a file (-1 if it does not exist). fs_get_free_space(path) returns the free space (-1 when unlimited).
+fs_list(path, names, max) fills an array of char[64] with the names in a folder and returns how many there are, or -1 when the folder cannot be listed.
+
+Other APIs:
+gps_locate(timeout, &x, &y, &z) finds the computer's position and returns false when no GPS host answers.
+shell_run(command) runs a shell command and returns whether it worked. shell_dir() returns the current directory.
+
+Devices:
+Each kind of peripheral has a handle type that holds its name, and functions named after it that take the handle first: cc_monitor (monitor_), cc_holoprojector (holoprojector_), cc_printer (printer_), cc_speaker (speaker_), cc_drive (drive_, disk drives), cc_modem (modem_), cc_redstone_relay (redstone_relay_), cc_computer (computer_, another computer or turtle), cc_command_block (command_block_), cc_quantum_relay (quantum_relay_), cc_workbench (workbench_), cc_inventory (inventory_), cc_fluid_storage (fluid_storage_) and cc_energy_storage (energy_storage_).
+Every kind has (shown for monitors) monitor_find(&mon), which finds the first one and returns false when there is none, monitor_find_all(array, max), which fills an array and returns how many there are, monitor_wrap(&mon, name), which returns false when that side or name is not a monitor, monitor_name(&mon), its peripheral name, and monitor_call(&mon, method, argc, argv, results, max_results), which calls any Lua method.
+The other functions are the Lua methods with C names: setTextScale becomes monitor_set_text_scale(&mon, scale). Two results go into pointers (monitor_get_size(&mon, &w, &h)). Text results are copied into a buffer, and the function returns false when there is none. Monitors and holoprojectors also have write_at(&mon, x, y, text, fg, bg) (0 keeps a colour). Palette colours are 0xRRGGBB numbers.
+inventory_list(&chest, items, max) fills cc_item structs (slot, count, name and the whole table as detail). fluid_storage_tanks fills cc_fluid structs (name, amount).
+commands_, pocket_, clipboard_set and disk_ are the commands, pocket, clipboard and disk APIs. See cc.h for every function.
+Strings are bytes: text is shown with the computer's own characters.
+
+Example (touch the monitor to count):
+#include <stdio.h>
+#include <string.h>
+#include <cc.h>
+int main(void) {
+    cc_monitor mon;
+    if (!monitor_find(&mon)) {
+        printf("No monitor attached\n");
+        return 1;
+    }
+    monitor_set_text_scale(&mon, 0.5);
+    monitor_clear(&mon);
+    int w, h;
+    monitor_get_size(&mon, &w, &h);
+    char text[32];
+    snprintf(text, sizeof text, "%dx%d, touch me", w, h);
+    monitor_write_at(&mon, 1, 1, text, COLOR_YELLOW, COLOR_BLACK);
+    cc_event ev;
+    for (int n = 1;; n++) {
+        os_pull_event_typed_filter(&ev, "monitor_touch");
+        snprintf(text, sizeof text, "%d", n);
+        monitor_write_at(&mon, ev.x, ev.y, text, 0, 0);
+    }
+}
+
+Events:
+os_pull_event_typed(&ev) waits for the next event and fills a cc_event: name, argc and argv, and the fields of its kind: ch (char), key and held (key, key_up), text (paste), button, x and y (mouse_click, mouse_up, mouse_drag), direction, x and y (mouse_scroll), side, x and y (monitor_touch), side (monitor_resize, peripheral, peripheral_detach, disk, disk_eject, speaker_audio_empty), id (timer, alarm), sender, message and protocol (rednet_message), side, channel, reply_channel, message, distance and has_distance (modem_message), id and success (task_complete). message is a cc_value: message.s is the text when message.type is CC_STRING.
+os_pull_event_typed_filter(&ev, filter) waits for that kind of event. Ctrl+T stops the program. os_pull_event_typed_raw(&ev) gives "terminate" as an event instead, so the program must stop by itself.
+Strings and tables in argv and message stay valid until the next typed pull. os_wait_event(filter) and os_wait_event_raw(filter) return the same cc_event, and keep their strings.
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines are devices too, with find, find_all, wrap, name and call like the others: cc_solar_panel (solar_panel_), cc_capacitor (capacitor_), cc_fusion_reactor (fusion_reactor_), cc_quantum_processor (quantum_processor_), cc_quantum_link (quantum_link_), cc_particle_collider (particle_collider_), cc_field_generator (field_generator_) and cc_ar_controller (ar_controller_).
+Energy is in FE, as a long long. Functions that can fail return false and copy the reason into a buffer, which may be NULL: fusion_reactor_ignite(&reactor, why, sizeof why). Records come in structs: cc_capacitor_outputs (north ... down), cc_amplitude (re, im), cc_circuit_result (gates, count and each measurement as bits), cc_partner (x, y, z, dimension), cc_collision (energy, kind, product, consumed, particle_count and particles) and cc_entity (name, type, x, y, z, distance). quantum_link_get_items fills cc_item.
+AR controller colours are 0xRRGGBB numbers. A colour, scale or alpha below 0, such as -1, gives the default: white text at scale 1. Each add function returns the element's id.
+Their events fill these cc_event fields: side (fusion_ignited), side and reason (fusion_quench, field_failed), side and fuel (fusion_low_fuel), side and message (quantum_message), side and result, a cc_collision (collision), side, player and wearing (ar_viewer).
+
+Example (keep a fusion reactor stable and show it on an AR lens):
+#include <stdio.h>
+#include <cc.h>
+int main(void) {
+    cc_fusion_reactor reactor;
+    cc_ar_controller hud;
+    char why[128];
+    if (!fusion_reactor_find(&reactor) || !ar_controller_find(&hud)) {
+        printf("Needs a fusion reactor and an AR controller\n");
+        return 1;
+    }
+    if (!fusion_reactor_ignite(&reactor, why, sizeof why)) {
+        printf("Cannot ignite: %s\n", why);
+        return 1;
+    }
+    ar_controller_clear(&hud);
+    int label = ar_controller_add_text(&hud, 10, 10, "Fusion", 0xFFFFFF, -1);
+    int bar = ar_controller_add_bar(&hud, 10, 22, 120, 6, 0, -1, -1);
+    char text[64];
+    while (fusion_reactor_is_ignited(&reactor)) {
+        if (fusion_reactor_get_stability(&reactor) < 0.5)
+            fusion_reactor_set_field_strength(&reactor, fusion_reactor_get_field_strength(&reactor) + 0.05);
+        double t = fusion_reactor_get_temperature(&reactor);
+        snprintf(text, sizeof text, "Fusion %.0f MK, %.0f FE/t", t, fusion_reactor_get_net_output(&reactor));
+        ar_controller_set_text(&hud, label, text);
+        ar_controller_set_value(&hud, bar, t / 150);
+        os_sleep(1);
+    }
+    printf("The reactor went out\n");
+    return 0;
+}
+
+Part 2 (power, industry and light) adds cc_boiler (boiler_), cc_steam_turbine (steam_turbine_), cc_wind_turbine (wind_turbine_), cc_hydro_turbine (hydro_turbine_), cc_fission_reactor (fission_reactor_), cc_rtg (rtg_), cc_battery_bank (battery_bank_), cc_grid_interface (grid_interface_), cc_lamp (lamp_), cc_machine (machine_) and cc_centrifuge (centrifuge_, with every machine_ function too).
+A Grid Interface next to the computer shows every machine and lamp on its power grid as a peripheral, with names such as lamp_0, so lamp_find_all and the other find functions reach them through the cable. machine_find finds any factory: an electric furnace, a crusher, an arc furnace or a centrifuge.
+Records come in structs: cc_fuel_rod (slot, burnup), cc_grid_device (name, type) and cc_recipe (energy, time, input_count, inputs and output, as cc_item). boiler_get_fuel fills a cc_item. machine_get_remaining is -1 when a machine has no count. machine_start and centrifuge_repair copy the reason into a buffer, which may be NULL. find_all(NULL, 0) only counts.
+Their events fill these cc_event fields: side and reason (turbine_trip, reactor_alarm, reactor_scram), side and damage (turbine_damaged), side, made and reason (machine_done), side (centrifuge_crash).
+
+Example (turn on every lamp at brightness 12, and hold a steam turbine near 1800 RPM by changing its load):
+#include <stdio.h>
+#include <stdlib.h>
+#include <cc.h>
+int main(void) {
+    int count = lamp_find_all(NULL, 0);
+    cc_lamp *lamps = malloc((count + 1) * sizeof(cc_lamp));
+    lamp_find_all(lamps, count);
+    for (int i = 0; i < count; i++) {
+        lamp_set_brightness(&lamps[i], 12);
+        lamp_set_on(&lamps[i], true);
+    }
+    printf("%d lamps on\n", count);
+    free(lamps);
+    cc_steam_turbine turbine;
+    if (!steam_turbine_find(&turbine)) {
+        printf("No steam turbine found\n");
+        return 1;
+    }
+    steam_turbine_set_valve(&turbine, 1);
+    for (;;) {
+        if (steam_turbine_is_tripped(&turbine)) steam_turbine_reset(&turbine);
+        double rpm = steam_turbine_get_rotor_speed(&turbine);
+        double load = steam_turbine_get_load(&turbine) + (rpm - 1800) / 4000;
+        if (load < 0) load = 0;
+        if (load > 1) load = 1;
+        steam_turbine_set_load(&turbine, load);
+        printf("%.0f RPM, load %.2f, %lld FE/t\n", rpm, load, steam_turbine_get_output(&turbine));
+        os_sleep(1);
+    }
+}
+
+Calling any Lua function:
+Values passed to and from Lua are cc_value structs: type (CC_NIL, CC_BOOL, CC_NUMBER, CC_STRING, CC_TABLE or CC_FUNCTION), b, n, s and ref.
+cc_nil(), cc_bool(b), cc_number(n), cc_string(s) and cc_new_table() make values.
+cc_lua_call(name, argc, argv, results, max_results) calls a global Lua function by name, such as "textutils.serialize" or "term.write", and returns how many values it returned. Up to max_results of them are stored in results.
+cc_method_call(object, method, argc, argv, results, max_results) calls a method of a table, such as a wrapped peripheral or a window.
+cc_call_value(function, argc, argv, results, max_results) calls a Lua function value.
+cc_lua_eval(code, results, max_results) runs a piece of Lua code and returns its results.
+cc_get_global(name) returns a global, such as "colors" or "math.pi".
+cc_get_field(table, key), cc_get_index(table, i), cc_set_field(table, key, value) and cc_set_index(table, i, value) read and change tables. cc_len(table) returns the length.
+cc_next(table, &key, &value) walks through a table. Start with key = cc_nil(); it returns 0 at the end.
+cc_release(value) frees a string or table you no longer need.
+
+See "help cpp" for C++.

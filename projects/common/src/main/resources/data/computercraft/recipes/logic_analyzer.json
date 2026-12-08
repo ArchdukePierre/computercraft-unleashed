@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "C": {
+      "item": "computercraft:cable"
+    }
+  },
+  "pattern": [
+    " G ",
+    "IRI",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:logic_analyzer"
+  },
+  "show_notification": true
+}

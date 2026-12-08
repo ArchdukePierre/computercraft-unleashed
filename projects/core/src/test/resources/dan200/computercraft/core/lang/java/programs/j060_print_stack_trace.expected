@@ -1,0 +1,14 @@
+caught wrapped cause=bad state 5
+main 23 Main
+end
+--- stderr ---
+java.lang.RuntimeException: wrapped
+	at Main.level1(Main.java:10)
+	at Main.main(Main.java:16)
+Caused by: java.lang.IllegalStateException: bad state 5
+	at Main.level2(Main.java:3)
+	at Main.level1(Main.java:8)
+	... 1 more
+java.lang.Exception: plain
+	at Main.main(Main.java:21)
+to stderr

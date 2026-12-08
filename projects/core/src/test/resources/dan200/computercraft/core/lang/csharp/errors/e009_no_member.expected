@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,36): error CS1061: 'string' does not contain a definition for 'Size' and no accessible extension method 'Size' accepting a first argument of type 'string' could be found (are you missing a using directive or an assembly reference?)

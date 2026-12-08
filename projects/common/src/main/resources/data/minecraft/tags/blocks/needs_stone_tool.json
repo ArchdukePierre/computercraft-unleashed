@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:tin_ore",
+    "computercraft:deepslate_tin_ore",
+    "computercraft:raw_tin_block",
+    "computercraft:tin_block",
+    "computercraft:lead_ore",
+    "computercraft:deepslate_lead_ore",
+    "computercraft:raw_lead_block",
+    "computercraft:lead_block",
+    "computercraft:lithium_ore",
+    "computercraft:deepslate_lithium_ore",
+    "computercraft:raw_lithium_block",
+    "computercraft:lithium_block",
+    "computercraft:bronze_block"
+  ]
+}

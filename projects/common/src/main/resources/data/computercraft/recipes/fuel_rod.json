@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "N": {
+      "item": "computercraft:steel_nugget"
+    },
+    "U": {
+      "item": "computercraft:enriched_uranium"
+    }
+  },
+  "pattern": [
+    "NUN",
+    "NUN",
+    "NUN"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:fuel_rod"
+  },
+  "show_notification": true
+}

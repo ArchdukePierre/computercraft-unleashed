@@ -1,0 +1,16 @@
+[{"id":1,"name":"box","tags":["a","b"],"price":1e+21,"note":"\u003cfragile\u003e \u0026 \"heavy\""},{"id":2,"name":"pin","price":0.000001,"meta":{"a":"2","z":"1"},"note":null}] <nil>
+{
+  "empty": [],
+  "list": [
+    1,
+    2
+  ],
+  "n": 1.5,
+  "nil": null
+}
+[q] true <nil>
+7 xé 2.5
+1000 [1 two false <nil> map[b:3]]
+float64 map[string]interface {}
+json: cannot unmarshal object into Go value of type []main.Item
+invalid character 'b' looking for beginning of object key string

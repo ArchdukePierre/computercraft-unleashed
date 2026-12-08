@@ -1,0 +1,17 @@
+[Hall] > you enter the Kitchen
+[Kitchen] > the cellar door is locked
+[Kitchen] > you enter the Hall
+[Hall] > you enter the Library
+[Library] > taken: key
+[Library] > nothing here
+[Library] > you enter the Hall
+[Hall] > you enter the Kitchen
+[Kitchen] > you enter the Cellar
+[Cellar] > taken: treasure
+[Cellar] > say something
+[Cellar] > unknown verb "dance"
+[Cellar] > go where?
+[Cellar] > you enter the Kitchen
+[Kitchen] > you cannot go nowhere
+[Kitchen] > 2 items
+[Kitchen] > moves: 7 treasure: true

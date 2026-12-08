@@ -1,0 +1,60 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <exception>
+#include <string>
+#include <string.h>
+#include <stdlib.h>
+namespace std {
+class logic_error : public exception {
+    char* _M_msg;
+public:
+    explicit logic_error(const char* m) : _M_msg(strdup(m)) {}
+    explicit logic_error(const string& m) : _M_msg(strdup(m.c_str())) {}
+    logic_error(const logic_error& o) noexcept : exception(o), _M_msg(strdup(o._M_msg)) {}
+    logic_error& operator=(const logic_error& o) noexcept {
+        if (this != &o) {
+            free(_M_msg);
+            _M_msg = strdup(o._M_msg);
+        }
+        return *this;
+    }
+    ~logic_error() noexcept override { free(_M_msg); }
+    const char* what() const noexcept override { return _M_msg; }
+};
+class runtime_error : public exception {
+    char* _M_msg;
+public:
+    explicit runtime_error(const char* m) : _M_msg(strdup(m)) {}
+    explicit runtime_error(const string& m) : _M_msg(strdup(m.c_str())) {}
+    runtime_error(const runtime_error& o) noexcept : exception(o), _M_msg(strdup(o._M_msg)) {}
+    runtime_error& operator=(const runtime_error& o) noexcept {
+        if (this != &o) {
+            free(_M_msg);
+            _M_msg = strdup(o._M_msg);
+        }
+        return *this;
+    }
+    ~runtime_error() noexcept override { free(_M_msg); }
+    const char* what() const noexcept override { return _M_msg; }
+};
+#define __CXX_ERROR(name, base) \
+    class name : public base { \
+    public: \
+        explicit name(const char* m) : base(m) {} \
+        explicit name(const string& m) : base(m) {} \
+    };
+__CXX_ERROR(domain_error, logic_error)
+__CXX_ERROR(invalid_argument, logic_error)
+__CXX_ERROR(length_error, logic_error)
+__CXX_ERROR(out_of_range, logic_error)
+__CXX_ERROR(range_error, runtime_error)
+__CXX_ERROR(overflow_error, runtime_error)
+__CXX_ERROR(underflow_error, runtime_error)
+#undef __CXX_ERROR
+[[noreturn]] inline void __throw_out_of_range(const char* m) { throw out_of_range(m); }
+[[noreturn]] inline void __throw_length_error(const char* m) { throw length_error(m); }
+[[noreturn]] inline void __throw_invalid_argument(const char* m) { throw invalid_argument(m); }
+[[noreturn]] inline void __throw_logic_error(const char* m) { throw logic_error(m); }
+[[noreturn]] inline void __throw_runtime_error(const char* m) { throw runtime_error(m); }
+}

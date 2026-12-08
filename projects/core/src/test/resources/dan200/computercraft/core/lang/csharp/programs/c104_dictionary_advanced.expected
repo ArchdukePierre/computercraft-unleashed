@@ -1,0 +1,12 @@
+2 11 True One,two
+False True True 11
+missing 0
+1=one 2=two 3=three 5=five one 5
+An item with the same key has already been added. Key: [2, again]
+The given key '42' was not present in the dictionary.
+a5,b2,r2,c1,d1
+1:cd 2:br 5:a
+0,1,11,3,10,5,12
+apple,fig,pear 1 1 True
+a{x=2,y=1} b{x=1}
+--- stderr ---

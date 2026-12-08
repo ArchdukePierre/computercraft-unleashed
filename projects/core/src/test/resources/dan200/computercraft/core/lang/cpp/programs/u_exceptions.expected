@@ -1,0 +1,27 @@
+-- mode 0
+acquire level2
+acquire level3
+level3 ok
+release level3
+release level2
+-- mode 1
+acquire level2
+acquire level3
+release level3
+release level2
+AppError connection reset code 104
+-- mode 2
+acquire level2
+acquire level3
+release level3
+level2 caught logic_error: bad state, rethrowing
+release level2
+std::exception bad state
+-- mode 3
+acquire level2
+acquire level3
+release level3
+release level2
+int 42
+inner index 7
+outer wrapped: index 7

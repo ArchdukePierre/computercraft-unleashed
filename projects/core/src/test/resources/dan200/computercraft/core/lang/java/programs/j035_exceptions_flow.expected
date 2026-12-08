@@ -1,0 +1,20 @@
+finally x=3
+2
+42
+java.lang.UnsupportedOperationException: deep failure
+retry after attempt 1
+cleanup 1
+retry after attempt 2
+cleanup 2
+succeeded on 3
+cleanup 3
+count 3
+i=0
+leaving 0
+leaving 1
+java.lang.Error: custom error
+NullPointerException
+-> java.lang.Exception: top
+-> java.lang.RuntimeException: middle
+-> java.lang.IllegalArgumentException: root
+--- stderr ---

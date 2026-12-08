@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: array required, but int found
+        System.out.println(n[0]);
+                            ^
+1 error

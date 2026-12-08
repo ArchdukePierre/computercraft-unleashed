@@ -1,0 +1,9 @@
+ALARM too hot: 31
+ALARM too hot: 35.5
+0->20.5 20.5->25 25->31 31->35.5 35.5->18 count=5
+ALARM too hot: 40
+count=5 lines=6
+abc
+abc 3
+50
+--- stderr ---

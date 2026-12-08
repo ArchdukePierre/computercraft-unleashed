@@ -1,0 +1,3 @@
+int | str int | None list[int] | dict True True False
+{'x': int | None, 'return': str | bytes}
+got 'captured\n'

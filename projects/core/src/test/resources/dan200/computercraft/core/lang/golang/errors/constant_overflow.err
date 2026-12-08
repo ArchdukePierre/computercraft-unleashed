@@ -1,0 +1,1 @@
+6:15: cannot use 256 (untyped int constant) as byte value in variable declaration (overflows)

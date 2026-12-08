@@ -1,0 +1,21 @@
+{1 x}
+{A:1 b:x}
+main.Inner{A:1, b:"x"}
+&{1 x} &{A:1 b:x}
+[1 2]
+[]int{1, 2} map[string]int{"k":1} "o"
+bad 3.5 true
+<nil> <nil> [] []
+42 "s" 3 []string{"a"}
+Green 1 1 477265656e
+[Red Green] map[Red:1 Green:2]
+[true false] {1 2}
+main.Outer *main.Inner map[string]int func()
+true|    42|ab    |-00042
+G 'G' U+0047 U+0047 'G' 47 47 107 0o107 1000111
+   he|"h"|6869|6869|68 69
+%!d(string=str) %!s(int=12)
+1 %!d(MISSING)
+1
+%!(EXTRA int=2)%!!(MISSING)
+%!z(int=3)

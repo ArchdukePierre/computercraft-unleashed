@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(3,17): error CS0177: The out parameter 'x' must be assigned to before control leaves the current method

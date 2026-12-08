@@ -1,0 +1,14 @@
+42 13 -1
+log: saved
+audit: SAVED
+True
+12 11 42
++=13 -=5 *=36 /=2.25 
+0 1 2 
+True FF a,bb,ccc A,B
+3
+ababab
+4,16,36,64,100
+124
+1548008755920
+--- stderr ---

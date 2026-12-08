@@ -1,0 +1,10 @@
+[1, 2, 3, 4] count=3
+len 4
+leaf parent = None
+leaf parent = Some(5)
+branch children = [3]
+hits 2
+fib 80 = 23416728348467685
+10 true
+hi there 8
+hi there new

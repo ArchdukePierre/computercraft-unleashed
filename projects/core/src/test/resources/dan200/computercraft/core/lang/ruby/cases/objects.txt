@@ -1,0 +1,616 @@
+# SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+#
+# SPDX-License-Identifier: MPL-2.0
+
+# Classes, modules, objects.
+
+#=== class basics
+class Point
+  attr_accessor :x, :y
+
+  def initialize(x, y)
+    @x = x
+    @y = y
+  end
+
+  def to_s = "(#{x}, #{y})"
+
+  def +(other) = Point.new(x + other.x, y + other.y)
+
+  def ==(other) = other.is_a?(Point) && x == other.x && y == other.y
+
+  def [](i) = i == 0 ? x : y
+
+  def -@ = Point.new(-x, -y)
+end
+a = Point.new(1, 2)
+b = Point.new(3, 4)
+puts a + b
+puts a == Point.new(1, 2), a == b, a != b
+puts a[0], a[1]
+puts(-a)
+a.x = 10
+puts a.x
+puts a.class, a.is_a?(Point), a.instance_of?(Object), Point.ancestors.first(3).inspect
+puts a.respond_to?(:x), a.respond_to?(:nope)
+puts a.instance_variables.inspect
+puts a.instance_variable_get(:@y)
+#---
+(4, 6)
+true
+false
+true
+1
+2
+(-1, -2)
+10
+Point
+true
+false
+[Point, Object, Kernel]
+true
+false
+[:@x, :@y]
+2
+
+#=== inspect formats
+class Foo
+  def initialize
+    @a = 1
+    @b = "two"
+  end
+end
+s = Foo.new.inspect
+puts s.sub(/0x[0-9a-f]+/, "ADDR")
+class Empty; end
+puts Empty.new.inspect.sub(/0x[0-9a-f]+/, "ADDR")
+puts Empty.new.to_s =~ /\A#<Empty:0x[0-9a-f]{16}>\z/ ? "ok" : "bad"
+o = Object.new
+puts o.inspect == o.inspect
+puts Foo, Foo.name, Foo.class, Foo.inspect
+puts Class.new.name.inspect
+#---
+#<Foo:ADDR @a=1, @b="two">
+#<Empty:ADDR>
+ok
+true
+Foo
+Foo
+Class
+Foo
+nil
+
+#=== inheritance and super
+class Animal
+  attr_reader :name
+
+  def initialize(name)
+    @name = name
+  end
+
+  def speak = "..."
+
+  def describe = "#{name} says #{speak}"
+
+  def self.create(*args) = new(*args)
+end
+class Dog < Animal
+  def initialize(name, breed)
+    super(name)
+    @breed = breed
+  end
+
+  def speak = "Woof"
+
+  def describe
+    super + " (#{@breed})"
+  end
+end
+class Puppy < Dog
+  def speak
+    super.downcase + "!"
+  end
+end
+d = Dog.new("Rex", "lab")
+puts d.describe
+puts Puppy.new("Bit", "pug").describe
+puts Dog.superclass, Dog.superclass.superclass, Puppy.ancestors.take(4).inspect
+puts Dog.create("A", "b").name
+puts Dog < Animal, Animal < Dog, Dog <= Dog
+class Base
+  def greet(greeting = "Hi", name: "you")
+    "#{greeting}, #{name}"
+  end
+end
+class Child < Base
+  def greet(greeting = "Hey", name: "kid")
+    super
+  end
+end
+puts Child.new.greet
+puts Child.new.greet("Yo", name: "Al")
+#---
+Rex says Woof (lab)
+Bit says woof! (pug)
+Animal
+Object
+[Puppy, Dog, Animal, Object]
+A
+true
+false
+true
+Hey, kid
+Yo, Al
+
+#=== modules and mixins
+module Greet
+  def greet = "Hello from #{self.class}"
+end
+module Loud
+  def greet = super.upcase
+end
+class Person
+  include Greet
+  include Loud
+end
+puts Person.new.greet
+puts Person.ancestors.take(4).inspect
+puts Person.include?(Greet)
+module Util
+  PI2 = 6.28
+  def self.double(x) = x * 2
+  def helper = "helped"
+  module_function :helper
+end
+puts Util.double(4), Util::PI2, Util.helper
+module Countable
+  def self.included(base)
+    base.extend(ClassMethods)
+  end
+  module ClassMethods
+    def count = 42
+  end
+end
+class Widget
+  include Countable
+end
+puts Widget.count
+module Pre
+  def run = "pre(" + super + ")"
+end
+class Job
+  prepend Pre
+  def run = "job"
+end
+puts Job.new.run
+puts Job.ancestors.first(2).inspect
+obj = Object.new
+obj.extend(Greet)
+puts obj.greet
+#---
+HELLO FROM PERSON
+[Person, Loud, Greet, Object]
+true
+8
+6.28
+helped
+42
+pre(job)
+[Pre, Job]
+Hello from Object
+
+#=== class methods and singleton
+class Config
+  @settings = {}
+  class << self
+    attr_reader :settings
+
+    def set(k, v)
+      @settings[k] = v
+      self
+    end
+  end
+end
+Config.set(:a, 1).set(:b, 2)
+p Config.settings
+s = "str"
+def s.shout = upcase + "!"
+puts s.shout
+puts s.singleton_methods.inspect
+class Counter
+  @@count = 0
+  def self.increment = @@count += 1
+  def self.count = @@count
+end
+Counter.increment
+Counter.increment
+puts Counter.count
+puts Counter.class_variable_get(:@@count)
+#---
+{a: 1, b: 2}
+STR!
+[:shout]
+2
+2
+
+#=== visibility
+class Secret
+  def public_m = "pub #{private_m} #{prot}"
+
+  def compare(other) = other.prot
+
+  private
+
+  def private_m = "priv"
+
+  protected
+
+  def prot = "prot"
+end
+s = Secret.new
+puts s.public_m
+puts s.compare(Secret.new)
+begin
+  s.private_m
+rescue NoMethodError => e
+  puts e.message.sub(/0x\h+/, "")
+end
+class Secret
+  public :private_m
+end
+puts s.private_m
+class Other
+  private def hidden = 1
+  def self.make = new.send(:hidden)
+end
+puts Other.make
+begin
+  Other.new.hidden
+rescue NoMethodError => e
+  puts e.class
+end
+def top_level = "top"
+puts top_level
+begin
+  1.top_level
+rescue NoMethodError => e
+  puts e.message
+end
+#---
+pub priv prot
+prot
+private method 'private_m' called for an instance of Secret
+priv
+1
+NoMethodError
+top
+private method 'top_level' called for an instance of Integer
+
+#=== method_missing and respond_to
+class Ghost
+  def method_missing(name, *args, &blk)
+    if name.to_s.start_with?("get_")
+      "got #{name.to_s.sub("get_", "")} #{args.inspect}"
+    else
+      super
+    end
+  end
+
+  def respond_to_missing?(name, include_private = false)
+    name.to_s.start_with?("get_") || super
+  end
+end
+g = Ghost.new
+puts g.get_x
+puts g.get_y(1, 2)
+puts g.respond_to?(:get_z), g.respond_to?(:other)
+begin
+  g.other
+rescue NoMethodError => e
+  puts e.message
+end
+#---
+got x []
+got y [1, 2]
+true
+false
+undefined method 'other' for an instance of Ghost
+
+#=== no method errors
+begin
+  nil.upcase
+rescue NoMethodError => e
+  puts e.message
+end
+begin
+  5.nope
+rescue NoMethodError => e
+  puts e.message
+end
+begin
+  undefined_thing
+rescue NameError => e
+  puts e.message
+  puts e.class
+end
+begin
+  undefined_call(1)
+rescue NameError => e
+  puts e.message
+  puts e.class
+end
+begin
+  Integer.nope
+rescue NoMethodError => e
+  puts e.message
+end
+begin
+  Kernel.nope
+rescue NoMethodError => e
+  puts e.message
+end
+begin
+  NotAConstant
+rescue NameError => e
+  puts e.message
+end
+module Outer
+  def self.find = Missing
+end
+begin
+  Outer.find
+rescue NameError => e
+  puts e.message
+end
+#---
+undefined method 'upcase' for nil
+undefined method 'nope' for an instance of Integer
+undefined local variable or method 'undefined_thing' for main
+NameError
+undefined method 'undefined_call' for main
+NoMethodError
+undefined method 'nope' for class Integer
+undefined method 'nope' for module Kernel
+uninitialized constant NotAConstant
+uninitialized constant Outer::Missing
+
+#=== comparable and enumerable
+class Version
+  include Comparable
+  attr_reader :major, :minor
+
+  def initialize(s)
+    @major, @minor = s.split(".").map(&:to_i)
+  end
+
+  def <=>(other) = [major, minor] <=> [other.major, other.minor]
+
+  def to_s = "#{major}.#{minor}"
+end
+vs = %w[1.10 1.2 0.9].map { Version.new(_1) }
+puts vs.sort.join(" "), vs.max, vs.min
+puts Version.new("1.2") < Version.new("1.10"), Version.new("1.2") == Version.new("1.2")
+puts Version.new("1.5").between?(Version.new("1.0"), Version.new("2.0"))
+puts Version.new("3.0").clamp(Version.new("1.0"), Version.new("2.0"))
+class NumberList
+  include Enumerable
+
+  def initialize(*n)
+    @n = n
+  end
+
+  def each
+    @n.each { |x| yield x }
+    self
+  end
+end
+l = NumberList.new(3, 1, 2)
+p l.sort, l.map { _1 * 2 }, l.select(&:odd?), l.include?(2), l.min, l.max, l.sum, l.to_a
+p l.sort_by { -_1 }, l.first, l.first(2), l.inject(:+), l.each_with_index.to_a
+p l.min_by { _1 }, l.group_by(&:odd?), l.reduce(1) { |a, b| a * b }, l.count, l.sort.reverse
+p l.each_slice(2).to_a, l.zip([4, 5, 6]), l.find { _1 > 1 }, l.reject(&:odd?), l.entries
+p l.lazy.map { _1 + 1 }.to_a, l.tally, l.minmax, l.sum { _1 * 10 }, l.uniq, l.to_set.size
+#---
+0.9 1.2 1.10
+1.10
+0.9
+true
+true
+true
+2.0
+[1, 2, 3]
+[6, 2, 4]
+[3, 1]
+true
+1
+3
+6
+[3, 1, 2]
+[3, 2, 1]
+3
+[3, 1]
+6
+[[3, 0], [1, 1], [2, 2]]
+1
+{true => [3, 1], false => [2]}
+6
+3
+[3, 2, 1]
+[[3, 1], [2]]
+[[3, 4], [1, 5], [2, 6]]
+3
+[2]
+[3, 1, 2]
+[4, 2, 3]
+{3 => 1, 1 => 1, 2 => 1}
+[1, 3]
+60
+[3, 1, 2]
+3
+
+#=== struct
+Point = Struct.new(:x, :y) do
+  def dist = Math.sqrt(x * x + y * y)
+end
+pt = Point.new(3, 4)
+p pt
+puts pt.dist, pt.x, pt[1], pt[:x], pt.to_a.inspect, pt.to_h
+pt.x = 6
+p pt, pt == Point.new(6, 4), pt.members
+KW = Struct.new(:a, :b, keyword_init: true)
+p KW.new(a: 1, b: 2)
+P3 = Struct.new(:a, :b)
+p P3.new(a: 1, b: 2), P3.new(1)
+x, y = *Point.new(7, 8)
+p [x, y]
+h = { Point.new(1, 2) => "found" }
+p h[Point.new(1, 2)]
+case Point.new(1, 5)
+in { x: 1, y: }
+  puts "y is #{y}"
+end
+#---
+#<struct Point x=3, y=4>
+5.0
+3
+4
+3
+[3, 4]
+{x: 3, y: 4}
+#<struct Point x=6, y=4>
+true
+[:x, :y]
+#<struct KW a=1, b=2>
+#<struct P3 a=1, b=2>
+#<struct P3 a=1, b=nil>
+[7, 8]
+"found"
+y is 5
+
+#=== define_method send and reflection
+class Dyn
+  %w[a b].each_with_index do |name, i|
+    define_method("get_#{name}") { i }
+    define_method("add_#{name}") { |x, y = 1| x + y + i }
+  end
+end
+d = Dyn.new
+puts d.get_a, d.get_b, d.add_b(10), d.add_a(1, 2)
+puts d.send(:get_b), d.public_send(:add_a, 5)
+puts Dyn.instance_methods(false).sort.inspect
+puts Dyn.method_defined?(:get_a), d.respond_to?(:get_b)
+puts 5.send(:+, 3)
+m = [3, 1, 2].method(:sort)
+p m.call
+class Dyn
+  alias_method :first_value, :get_a
+  alias second_value get_b
+end
+puts d.first_value, d.second_value
+o = Object.new
+o.instance_variable_set(:@z, 9)
+puts o.instance_variable_get(:@z)
+o.define_singleton_method(:hi) { "hi #{@z}" }
+puts o.hi
+puts Dyn.new.frozen?, "lit".frozen?, :sym.frozen?, 1.frozen?, nil.frozen?
+#---
+0
+1
+12
+3
+1
+6
+[:add_a, :add_b, :get_a, :get_b]
+true
+true
+8
+[1, 2, 3]
+0
+1
+9
+hi 9
+false
+false
+true
+true
+true
+
+#=== freeze dup clone
+s = "abc".freeze
+puts s.frozen?
+begin
+  s << "d"
+rescue FrozenError => e
+  puts e.message
+end
+t = s.dup
+t << "d"
+puts t, t.frozen?, s.clone.frozen?
+a = [1, 2].freeze
+begin
+  a << 3
+rescue => e
+  puts e.class, e.message
+end
+h = { a: 1 }.freeze
+begin
+  h[:b] = 2
+rescue FrozenError => e
+  puts e.message
+end
+class Pt
+  attr_accessor :v
+  def initialize(v) = @v = v
+end
+pt = Pt.new([1])
+c = pt.dup
+c.v << 2
+puts pt.v.inspect
+pt.freeze
+begin
+  pt.v = 3
+rescue FrozenError => e
+  puts e.class
+end
+puts pt.frozen?, pt.dup.frozen?, pt.clone.frozen?
+CONST_LIST = %w[a b].freeze
+puts CONST_LIST.frozen?
+#---
+true
+can't modify frozen String: "abc"
+abcd
+false
+true
+FrozenError
+can't modify frozen Array: [1, 2]
+can't modify frozen Hash: {a: 1}
+[1, 2]
+FrozenError
+true
+false
+true
+true
+
+#=== object equality and hash
+class Key
+  attr_reader :k
+  def initialize(k) = @k = k
+  def ==(o) = o.is_a?(Key) && k == o.k
+  alias eql? ==
+  def hash = k.hash
+end
+h = { Key.new(1) => "one" }
+puts h[Key.new(1)]
+puts [Key.new(1), Key.new(1), Key.new(2)].uniq.size
+puts 1 == 1.0, 1.eql?(1.0), 1.equal?(1), "a".equal?("a"), :a.equal?(:a)
+puts 17.hash == 17.hash, "x".hash == "x".hash
+#---
+one
+2
+true
+false
+true
+false
+true
+true
+true

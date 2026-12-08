@@ -1,0 +1,3 @@
+done
+caught: maximum recursion depth exceeded
+caught repr: RecursionError

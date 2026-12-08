@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "computercraft:block/quantum_teleporter_side",
+    "top": "computercraft:block/quantum_teleporter_top",
+    "bottom": "computercraft:block/quantum_teleporter_bottom"
+  }
+}

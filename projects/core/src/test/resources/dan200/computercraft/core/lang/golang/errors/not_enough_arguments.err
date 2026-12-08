@@ -1,0 +1,3 @@
+6:4: not enough arguments in call to f
+	have (number)
+	want (int, string)

@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": {
+      "item": "computercraft:turbine_blade"
+    },
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    }
+  },
+  "pattern": [
+    "TBT",
+    "CKC",
+    "GBG"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:hydro_turbine"
+  },
+  "show_notification": true
+}

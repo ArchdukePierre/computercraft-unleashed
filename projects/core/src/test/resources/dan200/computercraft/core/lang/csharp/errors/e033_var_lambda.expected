@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(5,17): error CS8917: The delegate type could not be inferred.

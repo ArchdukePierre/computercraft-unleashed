@@ -1,0 +1,9 @@
+c1 a2 b2
+point False
+(3, 4) (10, 4) 7
+(1, two, 3, 4, True, 6)
+4 6
+Zed is 40
+-1 True
+(x, 1)
+--- stderr ---

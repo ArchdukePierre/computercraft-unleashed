@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(2,17): error CS0509: 'Derived': cannot derive from sealed type 'Base'

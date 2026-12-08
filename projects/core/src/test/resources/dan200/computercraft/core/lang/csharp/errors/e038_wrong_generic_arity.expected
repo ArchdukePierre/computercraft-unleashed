@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,21): error CS0305: Using the generic type 'Dictionary<TKey, TValue>' requires 2 type arguments

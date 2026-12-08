@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "facing=north,on=false": {"model": "computercraft:block/holoprojector"},
+        "facing=north,on=true": {"model": "computercraft:block/holoprojector_on"},
+        "facing=east,on=false": {"model": "computercraft:block/holoprojector", "y": 90},
+        "facing=east,on=true": {"model": "computercraft:block/holoprojector_on", "y": 90},
+        "facing=south,on=false": {"model": "computercraft:block/holoprojector", "y": 180},
+        "facing=south,on=true": {"model": "computercraft:block/holoprojector_on", "y": 180},
+        "facing=west,on=false": {"model": "computercraft:block/holoprojector", "y": 270},
+        "facing=west,on=true": {"model": "computercraft:block/holoprojector_on", "y": 270}
+    }
+}

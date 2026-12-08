@@ -1,0 +1,6 @@
+true false { 2}
+false [a b] [a c]
+2 2
+true
+true true
+true

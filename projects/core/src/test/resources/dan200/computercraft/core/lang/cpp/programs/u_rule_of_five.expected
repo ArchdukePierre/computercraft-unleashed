@@ -1,0 +1,21 @@
+construct alpha
+copy alpha
+move alpha
+a=0 b=alpha c=alpha
+construct delta
+copy-assign alpha
+copy alpha
+destroy delta
+construct echo
+move-assign echo
+move echo
+destroy alpha
+destroy (empty)
+move-assign alpha
+move alpha
+destroy alpha
+b=alpha c=0 d=echo
+destroy echo
+destroy (empty)
+destroy alpha
+destroy (empty)

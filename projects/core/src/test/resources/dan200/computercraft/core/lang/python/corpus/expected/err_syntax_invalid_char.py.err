@@ -1,0 +1,4 @@
+  File "/err_syntax_invalid_char.py", line 1
+    x = "éé" + §
+               ^
+SyntaxError: invalid character '§' (U+00A7)

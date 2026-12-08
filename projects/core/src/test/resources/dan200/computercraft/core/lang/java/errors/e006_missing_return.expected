@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:8: error: missing return statement
+    }
+    ^
+1 error

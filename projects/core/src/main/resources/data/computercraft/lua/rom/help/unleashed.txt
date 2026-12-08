@@ -1,0 +1,26 @@
+ComputerCraft: Unleashed is an unofficial fork of CC: Tweaked. Everything from CC: Tweaked still works the same way; this is what it adds.
+
+Computers keep running when you walk away. A computer or turtle that is on keeps its own chunk loaded, at the lightest level that still runs blocks, so its programs, redstone and machines carry on with no one near. Server owners set how many chunks each player may keep. "/computercraft kept" lists them.
+
+Programs in other languages: Python, Ruby, Rust, Go, Java, C#, C and C++, each with every block of the mod as a typed device. Type "help languages".
+
+Everything new is run from your programs. A machine does nothing until a program tells it to, and remembers what it was told.
+
+Power and light:
+progress - the four tiers: what to mine and build, in order
+power - cables, the Grid Interface, and how a grid shares its energy
+generators - Boilers, Steam, Wind and Hydro Turbines, RTGs and the Battery Bank
+fission - the Fission Reactor: control rods, xenon, cooling and shielding
+lighting - bulbs, lamps, chandeliers and light panels
+factories - the Electric Furnace, Crusher, Arc Furnace and Centrifuge
+materials - the new ores and metals, and what each is for
+
+Machines from the first part:
+energy - Photovoltaic Panels and Capacitor Banks
+fusion - the Fusion Reactor, which your program has to keep stable
+quantum - the Quantum Processor, and Quantum Links that reach anywhere
+collider - the Particle Collider, which can make Exotic Matter
+fieldgenerator - force fields
+ar - the AR Controller and the goggles that show its drawing
+
+Type "help" and one of those names, such as "help fission". The "grid" program lists everything on a grid.

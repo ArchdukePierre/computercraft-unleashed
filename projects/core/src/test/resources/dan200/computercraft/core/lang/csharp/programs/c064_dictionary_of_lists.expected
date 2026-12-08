@@ -1,0 +1,9 @@
+a -> [b,c]
+b -> [d]
+c -> [d]
+d -> [e]
+e -> []
+x -> [y]
+y -> []
+topo: a x b c y d e
+--- stderr ---

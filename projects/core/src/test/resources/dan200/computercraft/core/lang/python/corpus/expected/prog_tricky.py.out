@@ -1,0 +1,23 @@
+2880067194370816120 fib Fibonacci. 91
+Vec(4, 6) Vec(8, 12) Vec(2.0, 3.0) False [4, 6] {Vec(1, 1)} False
+'Vec' object has no attribute 'z'
+0 [1, 2, 3, 4] a b c
+[1, 2, 6, 24] [('a', 'b'), ('a', 'c'), ('b', 'a'), ('b', 'c')]
+[('a', 3), ('b', 1), ('c', 2), ('d', 2)]
+mail example at bob now ['1', '22', '333']
+speed 12 {'key': 'speed', 'val': '12'} (8, 10)
+abcdefghij Hello World    r
+[9, 8, 5, 3] 1 None [9, 8, 5, 3] [3, 8] 1
+{'a': 1, 'c': 3} 0 1 2 [('a', 1), ('c', 3)] ['c', 'a']
+hello, world dlroW ,olleH ['Hello', 'World'] ('Hello,', ' ', 'World') ****Hello, World**** b'Hello' 3
+      'Hello, World' len(s)=12 ab      |  2.35|ff
+5 15
+returned 15
+[1, 2, 3] {'a': 0, 'b': 1} generator
+KeyError('missing') ('missing',)
+invalid literal for int() with base 10: '12x'
+None a 5050 True True
+True True True float True 0x
+[(1, 'z'), (2, 'a'), (2, 'b')] ['A', 'B', 'a', 'b'] ['a', 'A', 'b', 'B']
+2.67 1000000000000000 3.5 0.25 100000000000000000000 18446744073709551615 -9223372036854775808 inf
+1e+16 1e-05 1.2345678901234568e+17 0.14285714285714285 0.30000000000000004 3.14j (1+2j)

@@ -1,0 +1,4 @@
+CustomSmartPointers created.
+Dropping CustomSmartPointer with data `my stuff`!
+CustomSmartPointer dropped before the end of main.
+Dropping CustomSmartPointer with data `other stuff`!

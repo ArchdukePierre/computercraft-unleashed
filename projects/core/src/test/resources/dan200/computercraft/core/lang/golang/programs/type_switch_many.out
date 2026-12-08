@@ -1,0 +1,15 @@
+nil
+integer 42
+integer 7
+float 3.14
+string of length 5
+slice of 2 ints
+map with 1 keys
+error: bad
+animal says woof
+animal says tom meows
+func returning 9
+yes
+other int32
+other struct {}
+other main.Cat

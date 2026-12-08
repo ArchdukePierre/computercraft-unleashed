@@ -1,0 +1,48 @@
+3.141592653589793 2.718281828459045 6.283185307179586
+inf -inf nan
+3 -4 4 -3 -3
+int 100000000000000000000
+2.0 4.0 1.4142135623730951 1000000000000000
+1.0 2.718281828459045 1.0 2.0 3.0
+10.0 3.0 0.0 0.0
+230.25850929940458 50.0 200.0
+1024.0 0.5 2.0
+0.0 1.0 0.0 1.5707963267948966 0.0 0.7853981633974483
+0.7853981633974483 -2.356194490192345 3.141592653589793
+180.0 3.141592653589793 5.0 3.0
+5.0 1.7320508075688772
+-3.0 2.0 1.0 -1.0 1.0
+(0.5, 4) (0.8, -3) 8.0 (0.25, 3.0) (-0.5, -2.0)
+True True True False
+True False True
+1 120 15511210043330985984000000
+120 2598960 0 20 120 0
+6 0 2 0 3
+12 1 105 0
+24 1 5.0 1200
+1.0 0.9999999999999999 1.0
+0.520499877813 0.479500122187 52.342777785 13.940625219
+24.0 1.0 0.0 0.0
+1.0000000000000002 0.9999999999999999 2.220446049250313e-16 5e-324
+-1 0 2 0.0 -0.0
+0.0 1.0 0.0 0.0 0.0 0.0
+ValueError math domain error
+ValueError math domain error
+ValueError math domain error
+ValueError math domain error
+ValueError factorial() not defined for negative values
+TypeError 'float' object cannot be interpreted as an integer
+OverflowError math range error
+ValueError isqrt() argument must be nonnegative
+ValueError n must be a non-negative integer
+TypeError must be real number, not str
+ValueError math domain error
+ValueError math domain error
+OverflowError math range error
+TypeError 'float' object cannot be interpreted as an integer
+1.5 5040 no floor
+floored ceiled truncated
+1 7 1 1
+True True True False
+True -1.0
+3.1415926536 2.718e+00 1.41421

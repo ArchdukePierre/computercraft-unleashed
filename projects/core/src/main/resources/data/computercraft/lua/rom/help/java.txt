@@ -1,0 +1,83 @@
+java compiles and runs a Java program on this computer. Write the program in a file ending in .java and run it with "java <file> [arguments]". The class with "public static void main(String[] args)" runs, and the arguments arrive in args.
+
+ex:
+"java Hello.java" runs Hello.java.
+"java Hello.java one two" runs it with args {"one", "two"}.
+
+Most of Java 21 works: classes, interfaces, enums, records, generics, lambdas and method references, switch expressions and patterns, text blocks, var, exceptions, and threads (they take turns). The library includes String, StringBuilder, Math, the wrapper classes, java.util collections (HashMap and HashSet print in the same order as on a real JVM), streams and Collectors, Optional, Scanner and BufferedReader on System.in, Random (same numbers as Java for the same seed), BigInteger, BigDecimal, regular expressions, String.format and printf.
+
+System.out prints to the terminal and System.err prints in red. Scanner and BufferedReader read lines typed at the computer. Thread.sleep waits without blocking other programs.
+
+Compile errors look like javac's, with the line and a caret under the problem, and the program does not run. An exception that is not caught prints its stack trace in red, like Java.
+
+Using the computer from Java:
+Add "import cc.*;" and use the classes named after the computer's APIs, with the same method names as in Lua: Term, Turtle, Os, Fs, Peripheral, Redstone, Rednet, Colors, Keys, Textutils, Http, Gps, Settings, Parallel, Disk and Shell.
+
+ex:
+Term.clear();
+Term.setCursorPos(1, 1);
+Term.write("Hello");
+int id = Os.getComputerID();
+boolean moved = Turtle.forward();
+Object[] event = Os.pullEvent("key");
+
+Functions which return several values in Lua return an Object[] in Java. Peripheral.wrap("left") gives a LuaObject: call any method with call("name", args...), which returns the results as an Object[], or callOne for just the first result.
+
+Devices:
+Each block has its own class in cc: Monitor, Holoprojector, Printer, Speaker, DiskDrive, Modem, RedstoneRelay, Computer, CommandBlock, QuantumRelay, Workbench, Inventory, FluidStorage and EnergyStorage. Monitor.find() gives the first monitor the computer can see (next to it or through a wired modem), Monitor.findAll() gives all of them, and Monitor.wrap("right") gives the one on that side or with that name. Each gives null when there is none, so check before using it. The methods have the same names as in Lua, in both spellings of colour (setTextColour and setTextColor). Two results come back as an int[] (getSize, getCursorPos), and getName() is the name events give as the side. call("method", args...) reaches any other Lua method. Inventory.list() gives a Map from slot to Item, and an Item has name, count and details (the whole Lua table). Commands, Pocket and Clipboard reach the commands, pocket and clipboard APIs.
+
+ex:
+Monitor mon = Monitor.find();
+if (mon == null) { System.out.println("No monitor"); return; }
+mon.setTextScale(0.5);
+mon.clear();
+mon.writeAt(1, 1, "Hello", Colors.WHITE, Colors.BLUE);
+int[] size = mon.getSize();
+
+Events:
+Event.pull() waits for the next event and gives an Event with its name, its values, and fields named after what it carries: monitor_touch has side, x and y; key has key and held; char has ch (a String); mouse_click has button, x and y; timer has id; modem_message has side, channel, replyChannel, message and distance; rednet_message has sender, message and protocol. Event.pull("monitor_touch") waits for that event only. Ctrl+T stops the program as in Lua; Event.pullRaw() gives "terminate" as an event instead, and then the program must stop itself. Os.pullEvent still gives an Object[].
+
+ex:
+while (true) {
+    Event e = Event.pull();
+    if (e.name.equals("monitor_touch")) mon.writeAt(e.x, e.y, "X");
+    if (e.name.equals("key") && e.key == Keys.Q) break;
+}
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines have classes too: SolarPanel, Capacitor, FusionReactor, QuantumProcessor, QuantumLink, ParticleCollider, FieldGenerator and ArController. Find them the same way, such as FusionReactor.find(). Energy is in FE and comes back as a long. Tables come back as small classes: run gives a CircuitResult (measurements and gates), getAmplitudes a List of Amplitude (re and im), getLastCollision a Collision (energy, kind, product, consumed and particles), getPartner a Partner, getTargets a FieldTargets and getEntities a List of FieldEntity. Their events fill more Event fields, each with side as well: fusion_quench and field_failed have reason, fusion_low_fuel has fuel, quantum_message has message, collision has result (a Collision), and ar_viewer has player and wearing.
+
+ex:
+FusionReactor reactor = FusionReactor.find();
+if (reactor == null) { System.out.println("No fusion reactor"); return; }
+Object[] lit = reactor.ignite();
+if (!(Boolean) lit[0]) { System.out.println("Cannot ignite: " + lit[1]); return; }
+while (reactor.isIgnited()) {
+    reactor.setFieldStrength(Math.min(1, reactor.getRequiredField() + 0.05));
+    System.out.printf("%.1f MK, %d FE%n", reactor.getTemperature(), reactor.getEnergy());
+    Os.startTimer(1);
+    Event e = Event.pull();
+    if (e.name.equals("fusion_quench")) System.out.println("Quench: " + e.reason);
+}
+
+Part 2 adds power, factories and lights: Boiler, SteamTurbine, WindTurbine, HydroTurbine, FissionReactor, Rtg, BatteryBank, GridInterface, Lamp, Machine (the electric furnace, crusher and arc furnace) and Centrifuge (a Machine with a rotor). A Grid Interface next to the computer makes every machine and lamp on its cables a peripheral, so find() reaches them through the cable too. Machine.find() gives a Centrifuge for a centrifuge, so instanceof Centrifuge works. start and repair give an Object[] like ignite. getRecipe gives a Recipe (inputs, output, energy and time), a boiler's getFuel an Item, a fission reactor's getFuel a List of FuelRod (slot and burnup), and getDevices a List of GridDevice (name and type). Their events: turbine_trip, reactor_alarm and reactor_scram have reason, turbine_damaged has damage, machine_done has made and reason, and centrifuge_crash has only side.
+
+ex:
+for (Lamp lamp : Lamp.findAll()) {
+    lamp.setBrightness(12);
+    lamp.setOn(true);
+}
+SteamTurbine turbine = SteamTurbine.find();
+if (turbine == null) { System.out.println("No steam turbine"); return; }
+turbine.setValve(1);
+while (true) {
+    if (turbine.isTripped()) turbine.reset();
+    double rpm = turbine.getRotorSpeed();
+    turbine.setLoad(Math.max(0, Math.min(1, turbine.getLoad() + (rpm - 1800) / 2000)));
+    System.out.printf("%.0f RPM, %d FE/t%n", rpm, turbine.getOutput());
+    Os.sleep(0.5);
+}
+
+To call any Lua function, use Lua.call("term.write", "hi"), which returns an Object[] of the results, or Lua.global("term") for the value itself. Strings, numbers, booleans, null, lists, maps and arrays turn into Lua values and back. Tables full of functions, like peripherals and windows, become LuaObjects.
+
+Not supported: reflection, files through java.io (use Fs), networking through java.net (use Http), and -0.0 (it prints as 0.0). Strings are bytes, so a character outside ASCII counts as more than one, and toUpperCase and toLowerCase only change ASCII letters.

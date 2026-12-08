@@ -1,0 +1,9 @@
+not buffered (prints first)
+buffered 1
+second line
+xé
+"alpha\n" <nil>
+"beta\n" <nil>
+"gamma" EOF
+<a><b><c>
+5

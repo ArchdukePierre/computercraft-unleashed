@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "facing=north,lit=false": {"model": "computercraft:block/boiler"},
+        "facing=north,lit=true": {"model": "computercraft:block/boiler_lit"},
+        "facing=east,lit=false": {"model": "computercraft:block/boiler", "y": 90},
+        "facing=east,lit=true": {"model": "computercraft:block/boiler_lit", "y": 90},
+        "facing=south,lit=false": {"model": "computercraft:block/boiler", "y": 180},
+        "facing=south,lit=true": {"model": "computercraft:block/boiler_lit", "y": 180},
+        "facing=west,lit=false": {"model": "computercraft:block/boiler", "y": 270},
+        "facing=west,lit=true": {"model": "computercraft:block/boiler_lit", "y": 270}
+    }
+}

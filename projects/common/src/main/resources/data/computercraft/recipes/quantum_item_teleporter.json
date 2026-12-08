@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "Q": {
+      "item": "computercraft:quantum_processor"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "SES",
+    "QHQ",
+    "SRS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:quantum_item_teleporter"
+  },
+  "show_notification": true
+}

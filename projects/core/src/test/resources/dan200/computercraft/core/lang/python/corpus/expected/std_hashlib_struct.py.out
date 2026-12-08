@@ -1,0 +1,19 @@
+md5 5eb63bbbe01eeed093cb22bb8f5acdc3 16 64 md5
+sha1 2aae6c35c94fcfb415dbe95f408b9ce91ee846ed 20 64 sha1
+sha224 2f05477fc24bb4faefd86517156dafdecec45b8ad3cf2522a563582b 28 64 sha224
+sha256 b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9 32 64 sha256
+sha512 309ecc489c12d6eb4cc40f50c902f2b4d0ed77ee511a7c7a9bcd3ca86d4cd86f989dd35bc5ff499670da34255b45b0cfd830e81f605dcf7dc5542e93ae9cd76f 64 128 sha512
+d41d8cd98f00b204e9800998ecf8427e 41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3
+True b'*\xael5'
+TypeError: Strings must be encoded before hashing
+b'\x01\x00\x00\x00' b'\x00\x00\x00\x01' b'\xfe\xff\xff\xff\xff' b'\xff\xff\xff\xff\xff\xff\xff\xfb'
+(1,) (-2, 2) (3.25,)
+b'\x00\x00\xc0?' (1.5,) 10 8 b'\x01\x00\x00\x00\x02\x00\x00\x00'
+b'abc' b'ab\x00\x00\x00' (b'hi', True) b'z\x00\x00'
+[(1,), (2,)] (5,) 4
+b'\x00\x00\x01\x02' (258,) >I
+struct.error: ubyte format requires 0 <= number <= 255
+struct.error: pack expected 1 items for packing (got 2)
+struct.error: unpack requires a buffer of 4 bytes
+struct.error: required argument is not an integer
+struct.error: bad char in struct format

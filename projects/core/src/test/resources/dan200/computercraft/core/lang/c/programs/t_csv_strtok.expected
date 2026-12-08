@@ -1,0 +1,6 @@
+header: name,qty,price
+bolt       120 x 0.05 =    6.00
+nut        300 x 0.02 =    6.00
+washer      75 x 0.01 =    0.75
+total 12.75 over 3 rows
+0:usr 1:local 2:share 3:doc 

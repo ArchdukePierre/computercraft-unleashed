@@ -1,0 +1,33 @@
+The Fission Reactor is a core block with nine fuel rod slots. A Steam Turbine on top turns its heat into energy. peripheral.getType() returns "fission_reactor".
+
+Its 3x3x3 shell decides how it behaves:
+- water source blocks cool it and carry its heat away as steam (with too little water it overheats)
+- graphite blocks moderate it: more reactivity
+- water, lead and steel blocks shield it. Unshielded, a running reactor gives radiation sickness to everyone within 8 blocks.
+
+The control rods start fully in. They move a tenth of their travel a second toward where you set them. Pull them out slowly: the power rises over seconds while the reactivity stays below 0.0065, but above that (prompt critical) it runs away in moments. As the fuel heats up its reactivity falls, which steadies the reactor.
+
+Xenon builds up while the reactor runs and eats neutrons. Drop the power and xenon keeps rising for a few minutes (the "xenon pit"): pull the rods further out to hold power, or wait.
+
+Over 1200 K the reactor raises an alarm. Over 1600 K the core melts: it turns into corium, a glowing, radioactive block that has to be mined out, and the fuel is lost. (On servers with meltdowns turned off, it shuts itself down at 1500 K instead.) scram() drops every rod at once.
+
+Fuel rods burn up in about two days at full power and turn into depleted fuel rods, which run an RTG. Hoppers and turtles fill the slots; fresh rods can only come out while the reactor is shut down.
+
+setControlRods( value ) - 0 (all out) to 1 (all in); getControlRods() - where they are now
+scram()
+getPower() - fraction of full power, getReactivity(), getTemperature() - the fuel's, in kelvin, getMaxTemperature()
+getSteamRate(), getXenon(), getFuelRods(), getFuel() - each rod's burnup
+getCoolant(), getModerators(), getShielding(), getRadiation()
+
+Events: reactor_alarm (side, reason: "temperature", "radiation" or "fuel") and reactor_scram (side, reason).
+
+Hold the reactor at 90% power:
+  local reactor = peripheral.find("fission_reactor")
+  local rods = reactor.getControlRods()
+  while true do
+    local power = reactor.getPower()
+    rods = math.max(0, math.min(1, rods + (power - 0.9) * 0.02))
+    if reactor.getTemperature() > 1100 then rods = math.min(1, rods + 0.05) end
+    reactor.setControlRods(rods)
+    sleep(0.1)
+  end

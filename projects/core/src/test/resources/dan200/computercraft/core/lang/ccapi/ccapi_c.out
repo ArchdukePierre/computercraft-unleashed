@@ -1,0 +1,95 @@
+size 51 19
+[term.setCursorPos 3 4]
+cursor 3 4
+before [term.write direct]
+
+[term.setTextColour 16384]
+[term.setBackgroundColour 32768]
+colors 16384 32768 1
+[term.blit ab 01 ff]
+[term.clear]
+[term.clearLine]
+[term.scroll 2]
+[term.setCursorBlink true]
+blink 1
+[term.setPaletteColour 16384 1 0.5 0.25]
+id 7
+label 0
+label 'a very long lab'
+clock 12.5 time 6.25 day 3 epoch 1700000000123
+[os.startTimer 1.5]
+timer 11
+[os.cancelTimer 11]
+[os.setAlarm 6.5]
+alarm 12
+[os.cancelAlarm 12]
+version CraftOS 1.9
+[os.sleep 0.5]
+event custom 0
+key 2 count 2 code 28 held 0 types 2 1
+key enter (null)
+char 1 q q
+raw terminate 0
+[redstone.setOutput top true]
+out 1 0 in 1 0
+[redstone.setAnalogOutput top 7]
+analog 9 15
+[redstone.setBundledOutput back 5]
+bundled 5 6 1 0
+present 1 0
+type modem
+type of right 0
+name left
+name monitor_0
+wireless 1 1 1
+[modem.transmit 1 2 hi]
+find 4 0
+[rednet.open left]
+open 1 0
+[rednet.send 5 ping chat]
+sent 1
+[rednet.broadcast hello nil]
+from 5 pong
+timeout -1
+[rednet.host chat server]
+lookup 9 -1
+[rednet.close left]
+[turtle.forward]
+forward 1 back 0
+[turtle.turnLeft]
+[turtle.digDown]
+slot 3 count 4 space 60
+item minecraft:coal
+item 2 0
+fuel 80 limit -1
+[turtle.refuel 1]
+[turtle.drop 5]
+[turtle.suckUp 64]
+[turtle.transferTo 4 10]
+craft 0
+front minecraft:stone
+up 0
+down minecraft:dirt
+exists 1 0 dir 1 ro 1
+[fs.makeDir logs]
+mkdir 1 1
+[fs.delete old.txt]
+delete 0 1
+[fs.copy a b]
+[fs.move b c]
+copy 1 move 1
+size 120 -1 free 1000000
+list 2: data.txt rom
+list missing -1
+gps 10 64 -3
+[shell.run ls]
+[shell.run fail]
+run 1 0 dir home
+rep 1 ababab
+pair 2 13 42
+eval 4 3 x 0 1
+len 2 name box first 10 missing 0
+pairs 3 sum 30
+pi 3.14159
+max 1 9 type 5
+global 1

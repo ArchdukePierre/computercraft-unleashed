@@ -1,0 +1,6 @@
+(3, three) (2, two) (1, one)
+one
+(4, four) (1, one) (3, three)
+miss
+(3, THREE) (4, four) (1, one)
+--- stderr ---

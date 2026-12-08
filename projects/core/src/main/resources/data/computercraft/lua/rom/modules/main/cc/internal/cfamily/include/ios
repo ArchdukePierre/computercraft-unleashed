@@ -1,0 +1,160 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stddef.h>
+#include <stdio.h>
+#include <string>
+#include <exception>
+#include <typeinfo>
+namespace std {
+typedef long streamsize;
+typedef long streamoff;
+typedef long streampos;
+
+class ios_base {
+public:
+    typedef unsigned fmtflags;
+    static const fmtflags boolalpha = 1;
+    static const fmtflags dec = 2;
+    static const fmtflags fixed = 4;
+    static const fmtflags hex = 8;
+    static const fmtflags internal = 16;
+    static const fmtflags left = 32;
+    static const fmtflags oct = 64;
+    static const fmtflags right = 128;
+    static const fmtflags scientific = 256;
+    static const fmtflags showbase = 512;
+    static const fmtflags showpoint = 1024;
+    static const fmtflags showpos = 2048;
+    static const fmtflags skipws = 4096;
+    static const fmtflags unitbuf = 8192;
+    static const fmtflags uppercase = 16384;
+    static const fmtflags adjustfield = 32 | 128 | 16;
+    static const fmtflags basefield = 2 | 64 | 8;
+    static const fmtflags floatfield = 256 | 4;
+    typedef unsigned iostate;
+    static const iostate goodbit = 0;
+    static const iostate badbit = 1;
+    static const iostate eofbit = 2;
+    static const iostate failbit = 4;
+    typedef unsigned openmode;
+    static const openmode app = 1;
+    static const openmode ate = 2;
+    static const openmode binary = 4;
+    static const openmode in = 8;
+    static const openmode out = 16;
+    static const openmode trunc = 32;
+    typedef int seekdir;
+    static const seekdir beg = 0;
+    static const seekdir cur = 1;
+    static const seekdir end = 2;
+    class failure : public exception {
+    public:
+        const char* what() const noexcept override { return "basic_ios::clear: iostream error"; }
+    };
+    class Init {
+    public:
+        Init() {}
+    };
+
+    fmtflags _M_flags;
+    streamsize _M_precision;
+    streamsize _M_width;
+    iostate _M_state;
+    char _M_fill;
+    void* _M_tie;
+
+    ios_base() : _M_flags(skipws | dec), _M_precision(6), _M_width(0), _M_state(0), _M_fill(' '), _M_tie(nullptr) {}
+    virtual ~ios_base() {}
+    fmtflags flags() const { return _M_flags; }
+    fmtflags flags(fmtflags f) {
+        fmtflags old = _M_flags;
+        _M_flags = f;
+        return old;
+    }
+    fmtflags setf(fmtflags f) {
+        fmtflags old = _M_flags;
+        _M_flags |= f;
+        return old;
+    }
+    fmtflags setf(fmtflags f, fmtflags mask) {
+        fmtflags old = _M_flags;
+        _M_flags = (_M_flags & ~mask) | (f & mask);
+        return old;
+    }
+    void unsetf(fmtflags mask) { _M_flags &= ~mask; }
+    streamsize precision() const { return _M_precision; }
+    streamsize precision(streamsize p) {
+        streamsize old = _M_precision;
+        _M_precision = p;
+        return old;
+    }
+    streamsize width() const { return _M_width; }
+    streamsize width(streamsize w) {
+        streamsize old = _M_width;
+        _M_width = w;
+        return old;
+    }
+    char fill() const { return _M_fill; }
+    char fill(char c) {
+        char old = _M_fill;
+        _M_fill = c;
+        return old;
+    }
+    iostate rdstate() const { return _M_state; }
+    void clear(iostate s = goodbit) { _M_state = s; }
+    void setstate(iostate s) { _M_state |= s; }
+    bool good() const { return _M_state == 0; }
+    bool eof() const { return (_M_state & eofbit) != 0; }
+    bool fail() const { return (_M_state & (failbit | badbit)) != 0; }
+    bool bad() const { return (_M_state & badbit) != 0; }
+    explicit operator bool() const { return !fail(); }
+    bool operator!() const { return fail(); }
+    iostate exceptions() const { return 0; }
+    void exceptions(iostate) {}
+    static bool sync_with_stdio(bool = true) { return true; }
+    ios_base& copyfmt(const ios_base& o) {
+        _M_flags = o._M_flags;
+        _M_precision = o._M_precision;
+        _M_width = o._M_width;
+        _M_fill = o._M_fill;
+        return *this;
+    }
+};
+typedef ios_base ios;
+
+inline ios_base& boolalpha(ios_base& s) { s.setf(ios_base::boolalpha); return s; }
+inline ios_base& noboolalpha(ios_base& s) { s.unsetf(ios_base::boolalpha); return s; }
+inline ios_base& showbase(ios_base& s) { s.setf(ios_base::showbase); return s; }
+inline ios_base& noshowbase(ios_base& s) { s.unsetf(ios_base::showbase); return s; }
+inline ios_base& showpoint(ios_base& s) { s.setf(ios_base::showpoint); return s; }
+inline ios_base& noshowpoint(ios_base& s) { s.unsetf(ios_base::showpoint); return s; }
+inline ios_base& showpos(ios_base& s) { s.setf(ios_base::showpos); return s; }
+inline ios_base& noshowpos(ios_base& s) { s.unsetf(ios_base::showpos); return s; }
+inline ios_base& skipws(ios_base& s) { s.setf(ios_base::skipws); return s; }
+inline ios_base& noskipws(ios_base& s) { s.unsetf(ios_base::skipws); return s; }
+inline ios_base& uppercase(ios_base& s) { s.setf(ios_base::uppercase); return s; }
+inline ios_base& nouppercase(ios_base& s) { s.unsetf(ios_base::uppercase); return s; }
+inline ios_base& unitbuf(ios_base& s) { s.setf(ios_base::unitbuf); return s; }
+inline ios_base& nounitbuf(ios_base& s) { s.unsetf(ios_base::unitbuf); return s; }
+inline ios_base& internal(ios_base& s) { s.setf(ios_base::internal, ios_base::adjustfield); return s; }
+inline ios_base& left(ios_base& s) { s.setf(ios_base::left, ios_base::adjustfield); return s; }
+inline ios_base& right(ios_base& s) { s.setf(ios_base::right, ios_base::adjustfield); return s; }
+inline ios_base& dec(ios_base& s) { s.setf(ios_base::dec, ios_base::basefield); return s; }
+inline ios_base& hex(ios_base& s) { s.setf(ios_base::hex, ios_base::basefield); return s; }
+inline ios_base& oct(ios_base& s) { s.setf(ios_base::oct, ios_base::basefield); return s; }
+inline ios_base& fixed(ios_base& s) { s.setf(ios_base::fixed, ios_base::floatfield); return s; }
+inline ios_base& scientific(ios_base& s) { s.setf(ios_base::scientific, ios_base::floatfield); return s; }
+inline ios_base& hexfloat(ios_base& s) { s.setf(ios_base::fixed | ios_base::scientific, ios_base::floatfield); return s; }
+inline ios_base& defaultfloat(ios_base& s) { s.unsetf(ios_base::floatfield); return s; }
+
+class streambuf {
+public:
+    virtual ~streambuf() {}
+    virtual void __write(const char* s, size_t n) {}
+    virtual int __getc() { return -1; }
+    virtual int __peekc() { return -1; }
+    virtual void __ungetc(int c) {}
+    virtual void __flush() {}
+};
+}

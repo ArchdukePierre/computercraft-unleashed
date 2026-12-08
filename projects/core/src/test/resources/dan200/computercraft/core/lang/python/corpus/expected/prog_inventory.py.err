@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/prog_inventory.py", line 79, in <module>
+    inv.add("sand", 10 ** 4)
+  File "/prog_inventory.py", line 43, in add
+    raise OverflowError("inventory full")
+OverflowError: inventory full

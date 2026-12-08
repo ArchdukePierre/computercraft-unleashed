@@ -1,0 +1,21 @@
+5 1 5 2 15
+7 seven 7.5
+1cstr 3
+42
+13
+11
+42
+1 123 0 -1
+caught bad optional access
+5 0
+1
+0 10
+1 text 1
+double 2.5
+caught std::get: wrong index for variant
+1;two;3;
+4 3.5 1024 2
+2147483647 -2147483648 255
+2.22045e-16 9223372036854775807
+11
+3 2.5

@@ -1,0 +1,6 @@
+name: Name is required
+ok
+--- stderr ---
+Unhandled exception. ValidationException: Age -2 is negative
+   at Validator.Check(String name, Int32 age) in /Program.cs:line 14
+   at Program.Main() in /Program.cs:line 26

@@ -1,0 +1,12 @@
+in a
+deferred 2
+deferred 1
+5 <nil>
+0 recovered: runtime error: integer divide by zero
+2 1 0 
+got boom
+recover: assignment to entry in nil map
+recover: runtime error: index out of range [5] with length 3
+recover: runtime error: invalid memory address or nil pointer dereference
+recover: interface conversion: interface {} is string, not int
+<nil>

@@ -1,0 +1,1 @@
+2:12: call to undeclared function 'do_something'; ISO C99 and later do not support implicit function declarations

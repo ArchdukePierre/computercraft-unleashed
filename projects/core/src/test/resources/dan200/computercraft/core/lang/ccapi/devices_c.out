@@ -1,0 +1,50 @@
+right 57 38
+1 0 1
+> right.setTextScale(0.5)
+0.5
+> right.clear()
+> right.write(hi)
+> right.setCursorPos(2, 3)
+> right.setTextColour(1)
+> right.setBackgroundColour(32768)
+> right.write(there)
+> right.setCursorPos(1, 1)
+> right.write(keep)
+> right.blit(ab, 01, ff)
+4 5 1 1
+ff8000
+> right.setPaletteColour(16384, 16711680)
+2 57 38
+0
+25 21 1 64
+> left.setPageTitle(Menu)
+> left.setPageTitle(nil)
+chest_0 27 2
+slot 1 minecraft:dirt 5
+slot 3 minecraft:stone 64
+minecraft:stone 64 Stone
+0
+> chest_0.pushItems(left, 1, 8, 2)
+7
+> chest_0.pushItems(left, 1, nil, nil)
+7
+1 minecraft:water 1000
+3 1
+> top.transmit(5, 6, hello)
+> top.callRemote(chest_0, size, chest_0)
+2 a 2
+2 chest_0 tank_0
+> back.playNote(harp, 1, 1)
+1
+0
+turtle_1 12 1 miner
+> turtle_1.turnOn()
+touch right 3 4
+key 65 0
+char a
+modem top 5 6 hi 12.5 1
+detach left
+weird 2 1 x
+click 2 10 11 3
+task_complete 4 4 1 done
+terminate

@@ -1,0 +1,20 @@
+1 2 3
+Inventory(4 stacks) [Stack(count=2, name='cobblestone'), Stack(count=3, name='dirt'), Stack(count=64, name='cobblestone'), Stack(count=64, name='cobblestone')] Stack(count=64, name='cobblestone')
+{'cobblestone': 130, 'dirt': 3} {"cobblestone": 130, "dirt": 3}
+Stack(count=10, name='cobblestone') Stack(count=54, name='cobblestone')
+error: cannot take 1000 from 64
+Item(name='cobblestone', count=54, slot=0) {'name': 'cobblestone', 'count': 54, 'slot': 0} 3
+   3.142|33.33333%|12_345_678|   x   |-0042|3|1e-07|11111111
+0 0 0 0 0
+0 1 2 3 4
+0 2 4 6 8
+0 3 6 9 2
+(0, 0, 0, 0)
+(0, 1, 2, 3)
+(0, 2, 4, 6)
+(0, 3, 6, 9)
+(0, 4, 8, 2)
+(-4, 1) -4 1 0 2 0 False True
+['brown', 'jumps', 'quick', 'lazy', 'over', 'dog', 'fox', 'the']
+{'the': 2}
+[(1, 'a'), (2, 'b'), (3, 'c')] [2, 1, 0] [1, 'a']

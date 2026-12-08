@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "lit=false": {"model": "computercraft:block/chandelier"},
+        "lit=true": {"model": "computercraft:block/chandelier_lit"}
+    }
+}

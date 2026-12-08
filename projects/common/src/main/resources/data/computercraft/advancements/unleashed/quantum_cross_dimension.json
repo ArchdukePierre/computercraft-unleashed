@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/entangled",
+  "display": {
+    "icon": {
+      "item": "computercraft:quantum_link"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.quantum_cross_dimension.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.quantum_cross_dimension.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quantum_cross_dimension": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "quantum_link_cross_dimension"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

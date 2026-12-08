@@ -1,0 +1,53 @@
+{
+    "parent": "block/block",
+    "textures": {
+        "particle": "computercraft:block/wind_turbine_tower",
+        "tube": "computercraft:block/wind_turbine_tower_tube",
+        "tower_end": "computercraft:block/wind_turbine_tower_end"
+    },
+    "elements": [
+        {
+            "name": "tube",
+            "from": [3.6239, 0, 2],
+            "to": [12.3761, 16, 5],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "north": {"uv": [4, 0, 8, 16], "texture": "#tube"},
+                "south": {"uv": [4, 0, 8, 16], "texture": "#tube"}
+            }
+        },
+        {
+            "name": "tube",
+            "from": [12.043, 0, 3.6747],
+            "to": [15.9655, 16, 6.6747],
+            "rotation": {"origin": [16.419, 8, 3.6747], "axis": "y", "angle": -22.5},
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "north": {"uv": [8, 0, 12, 16], "texture": "#tube"},
+                "south": {"uv": [8, 0, 12, 16], "texture": "#tube"}
+            }
+        },
+        {
+            "name": "tube",
+            "from": [0.0345, 0, 3.6747],
+            "to": [3.957, 16, 6.6747],
+            "rotation": {"origin": [-0.419, 8, 3.6747], "axis": "y", "angle": 22.5},
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "down"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#tower_end", "cullface": "up"},
+                "north": {"uv": [8, 0, 12, 16], "texture": "#tube"},
+                "south": {"uv": [8, 0, 12, 16], "texture": "#tube"}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

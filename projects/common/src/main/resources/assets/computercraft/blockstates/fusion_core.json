@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "plasma=0": {"model": "computercraft:block/fusion_core"},
+        "plasma=1": {"model": "computercraft:block/fusion_core_plasma_1"},
+        "plasma=2": {"model": "computercraft:block/fusion_core_plasma_2"},
+        "plasma=3": {"model": "computercraft:block/fusion_core_plasma_3"}
+    }
+}

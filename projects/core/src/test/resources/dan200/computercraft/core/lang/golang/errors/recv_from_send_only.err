@@ -1,0 +1,1 @@
+5:4: invalid operation: cannot receive from send-only channel ch (variable of type chan<- int)

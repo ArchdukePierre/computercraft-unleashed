@@ -1,0 +1,10 @@
+A B C F 
+vowel,consonant,space,digit,
+two
+three (fallthrough)
+default (fallthrough)
+between 20
+evaluated
+matched 1
+int 3
+done

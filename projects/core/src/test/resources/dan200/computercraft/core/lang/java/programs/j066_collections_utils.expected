@@ -1,0 +1,16 @@
+[1, 3, 3, 5, 7, 9] 4 -4
+[9, 7, 5, 3, 3, 1] 9 1 2
+[1, 7, 5, 3, 3, 9] [ab, ab, ab] [] [9]
+[7, 1, 3, 9, 3, 5]
+[3, 5, 7, 1, 3, 9]
+unsupported
+immutable
+[Alpha, Bravo, charlie, delta]
+[Alpha, Bravo, delta, charlie]
+[delta, charlie, Bravo, Alpha]
+[DELTA, BRAVO, ALPHA] true 1
+[3, 2, 1] [3, 2, 1] [2, 3]
+[1, 4, 7, 9] [4, 7] 2 true
+[[1, 2], [3, 4]] 994 994 21
+ehllo 21
+--- stderr ---

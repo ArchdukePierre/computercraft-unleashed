@@ -1,0 +1,8 @@
+ok 12
+ok logic error: empty
+ok parse error at 7: negative: -3
+ok code 42
+ok 99
+caught inner, rethrowing
+outer caught inner
+catch-all

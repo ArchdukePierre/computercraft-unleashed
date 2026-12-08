@@ -1,0 +1,9 @@
+Circle { Kind = circle, Area = 12.566370614359172, R = 2 }
+True
+Point { X = 3, Y = 4, Dist = 5 } 5 Point { X = 4, Y = 5, Dist = 6.4031242374328485 }
+True
+Money { Amount = 3.75, Currency = EUR }
+currency mismatch
+2
+one
+--- stderr ---

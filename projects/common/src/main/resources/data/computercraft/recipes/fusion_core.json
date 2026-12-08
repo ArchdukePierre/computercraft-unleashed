@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": {
+      "item": "computercraft:tungsten_block"
+    },
+    "S": {
+      "item": "computercraft:superconductor_cable"
+    },
+    "X": {
+      "item": "computercraft:steel_block"
+    },
+    "E": {
+      "item": "minecraft:end_crystal"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "TST",
+    "XEX",
+    "TRT"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:fusion_core"
+  },
+  "show_notification": true
+}

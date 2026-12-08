@@ -1,0 +1,10 @@
+empty
+one 5
+two 1,2
+starts with zero
+two 3,9
+ends with nine
+first 1 last 5 middle 3
+h...o
+second is big
+--- stderr ---

@@ -1,0 +1,15 @@
+unwind 0
+unwind 1
+unwind 2
+unwind 3
+caught bottom reached at depth 4
+null arg | Value cannot be null. (Parameter 'x')
+arg: y | bad (Parameter 'y')
+invalid op | Operation is not valid due to the current state of the object.
+FormatException | f
+NotImplementedException | The method or operation is not implemented.
+inner finally
+handled first
+root
+System.InvalidOperationException
+--- stderr ---

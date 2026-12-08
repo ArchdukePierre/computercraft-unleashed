@@ -1,0 +1,11 @@
+Rect#1 area=8.00 | wide rect
+Square(3)#2 area=9.00 | square 3
+Circle#3 area=12.57 | big circle 2
+Circle#4 area=0.79 | other
+Rect#5 area=5.00 | rect
+5
+True False True Rect Rect
+hidden Circle#3 area=12.57
+4, 5, 1, 2, 3
+InvalidCastException
+--- stderr ---

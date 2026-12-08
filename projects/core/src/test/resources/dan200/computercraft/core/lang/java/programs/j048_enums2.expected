@@ -1,0 +1,17 @@
+MERCURY 3.70
+EARTH 9.80
+JUPITER 24.81
+ADD + 13 class Main$Op$1 Op
+MUL * 42 class Main$Op$2 Op
+LOW 1 2 LOW
+No enum constant Main.Level.NONE
+{LOW=1, HIGH=3} false
+[LOW, HIGH] [LOW, MEDIUM, HIGH] [] [MEDIUM]
+[LOW, MEDIUM]
+penny=1
+dime=10
+m true true
+not low
+[LOW, LOW, MEDIUM, HIGH]
+[LOW, MEDIUM, HIGH] 3
+--- stderr ---

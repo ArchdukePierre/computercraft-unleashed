@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,13): error CS0128: A local variable or function named 'x' is already defined in this scope

@@ -1,0 +1,17 @@
+5
+Caught: / by zero
+java.lang.ArithmeticException: / by zero
+finally
+Withdrew 50.0
+Not enough money short by 50.0
+Index 5 out of bounds for length 3
+NPE caught
+CCE caught
+For input string: "abc"
+multi: bad state
+finally before return
+1
+inner finally
+outer caught inner
+cause
+--- stderr ---

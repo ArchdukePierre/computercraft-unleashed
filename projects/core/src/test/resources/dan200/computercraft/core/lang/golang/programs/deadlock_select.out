@@ -1,0 +1,6 @@
+fatal error: all goroutines are asleep - deadlock!
+
+goroutine 1 [select (no cases)]:
+main.main()
+	/test.go:4 +0x1d
+exit status 2

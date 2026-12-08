@@ -1,0 +1,1 @@
+4:13: member reference type 'struct point' is not a pointer; did you mean to use '.'?

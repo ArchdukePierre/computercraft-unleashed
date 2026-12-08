@@ -1,0 +1,4 @@
+  File "/err_syntax_wide_char.py", line 1
+    x = "יי" + \u20ac
+               ^
+SyntaxError: invalid character '\u20ac' (U+20AC)

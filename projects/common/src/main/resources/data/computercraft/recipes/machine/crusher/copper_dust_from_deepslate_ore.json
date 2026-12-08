@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "minecraft:deepslate_copper_ore"
+    }
+  ],
+  "output": {
+    "item": "computercraft:copper_dust",
+    "count": 2
+  },
+  "energy": 2400,
+  "time": 100
+}

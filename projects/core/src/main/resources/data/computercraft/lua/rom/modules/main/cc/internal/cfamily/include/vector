@@ -1,0 +1,415 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/stl_algobase.h>
+#include <stddef.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <initializer_list>
+#include <utility>
+#include <memory>
+#include <bits/iterator_base.h>
+#include <bits/functexcept.h>
+#include <stdexcept>
+namespace std {
+template <class T, class Alloc = allocator<T>> class vector {
+    T* _M_start;
+    T* _M_finish;
+    T* _M_end_of_storage;
+
+    static T* _M_allocate(size_t n) { return n ? (T*)malloc(n * sizeof(T)) : nullptr; }
+    static void _M_deallocate(T* p) {
+        if (p) free(p);
+    }
+    static void _M_destroy(T* first, T* last) {
+        for (; first != last; ++first) first->~T();
+    }
+    static constexpr bool _S_use_relocate() { return __cxx_is_nothrow_move_constructible<T>(); }
+    static T* _M_relocate(T* first, T* last, T* d) {
+        if constexpr (_S_use_relocate()) {
+            for (; first != last; ++first, ++d) {
+                ::new ((void*)d) T(static_cast<T&&>(*first));
+                first->~T();
+            }
+        } else {
+            for (; first != last; ++first, ++d) ::new ((void*)d) T(static_cast<const T&>(*first));
+        }
+        return d;
+    }
+    size_t _M_check_len(size_t n, const char* s) const {
+        if (max_size() - size() < n) __throw_length_error(s);
+        size_t len = size() + (size() > n ? size() : n);
+        return (len < size() || len > max_size()) ? max_size() : len;
+    }
+    void _M_range_check(size_t n) const {
+        if (n >= size()) {
+            char buf[160];
+            snprintf(buf, sizeof buf, "vector::_M_range_check: __n (which is %zu) >= this->size() (which is %zu)", n, size());
+            __throw_out_of_range(buf);
+        }
+    }
+    void _M_reallocate(size_t n) {
+        T* old_start = _M_start;
+        T* old_finish = _M_finish;
+        T* p = _M_allocate(n);
+        T* f = _M_relocate(old_start, old_finish, p);
+        if constexpr (!_S_use_relocate()) _M_destroy(old_start, old_finish);
+        _M_deallocate(old_start);
+        _M_start = p;
+        _M_finish = f;
+        _M_end_of_storage = p + n;
+    }
+    template <class... A> void _M_realloc_insert(T* pos, A&&... args) {
+        size_t len = _M_check_len(1, "vector::_M_realloc_insert");
+        T* old_start = _M_start;
+        T* old_finish = _M_finish;
+        size_t before = pos - old_start;
+        T* p = _M_allocate(len);
+        ::new ((void*)(p + before)) T(std::forward<A>(args)...);
+        T* f = _M_relocate(old_start, pos, p);
+        ++f;
+        f = _M_relocate(pos, old_finish, f);
+        if constexpr (!_S_use_relocate()) _M_destroy(old_start, old_finish);
+        _M_deallocate(old_start);
+        _M_start = p;
+        _M_finish = f;
+        _M_end_of_storage = p + len;
+    }
+    void _M_default_append(size_t n) {
+        if (n == 0) return;
+        if ((size_t)(_M_end_of_storage - _M_finish) >= n) {
+            for (size_t i = 0; i < n; i++, ++_M_finish) ::new ((void*)_M_finish) T();
+            return;
+        }
+        size_t len = _M_check_len(n, "vector::_M_default_append");
+        size_t sz = size();
+        T* p = _M_allocate(len);
+        for (size_t i = 0; i < n; i++) ::new ((void*)(p + sz + i)) T();
+        _M_relocate(_M_start, _M_finish, p);
+        if constexpr (!_S_use_relocate()) _M_destroy(_M_start, _M_finish);
+        _M_deallocate(_M_start);
+        _M_start = p;
+        _M_finish = p + sz + n;
+        _M_end_of_storage = p + len;
+    }
+public:
+    typedef T value_type;
+    typedef Alloc allocator_type;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef T& reference;
+    typedef const T& const_reference;
+    typedef T* pointer;
+    typedef const T* const_pointer;
+    typedef T* iterator;
+    typedef const T* const_iterator;
+    typedef std::reverse_iterator<T*> reverse_iterator;
+    typedef std::reverse_iterator<const T*> const_reverse_iterator;
+
+    vector() noexcept : _M_start(nullptr), _M_finish(nullptr), _M_end_of_storage(nullptr) {}
+    explicit vector(const Alloc&) noexcept : _M_start(nullptr), _M_finish(nullptr), _M_end_of_storage(nullptr) {}
+    explicit vector(size_t n) : _M_start(_M_allocate(n)) {
+        _M_finish = _M_start;
+        _M_end_of_storage = _M_start + n;
+        for (size_t i = 0; i < n; i++, ++_M_finish) ::new ((void*)_M_finish) T();
+    }
+    vector(size_t n, const T& v) : _M_start(_M_allocate(n)) {
+        _M_finish = _M_start;
+        _M_end_of_storage = _M_start + n;
+        for (size_t i = 0; i < n; i++, ++_M_finish) ::new ((void*)_M_finish) T(v);
+    }
+    vector(size_t n, const T& v, const Alloc&) : vector(n, v) {}
+    template <class It, class = enable_if_t<!is_integral_v<It>>> vector(It first, It last) : _M_start(nullptr), _M_finish(nullptr), _M_end_of_storage(nullptr) {
+        if constexpr (is_base_of_v<forward_iterator_tag, typename iterator_traits<It>::iterator_category>) {
+            size_t n = (size_t)std::distance(first, last);
+            _M_start = _M_finish = _M_allocate(n);
+            _M_end_of_storage = _M_start + n;
+            for (; first != last; ++first, ++_M_finish) ::new ((void*)_M_finish) T(*first);
+        } else {
+            for (; first != last; ++first) emplace_back(*first);
+        }
+    }
+    vector(initializer_list<T> il) : _M_start(_M_allocate(il.size())) {
+        _M_finish = _M_start;
+        _M_end_of_storage = _M_start + il.size();
+        for (const T* p = il.begin(); p != il.end(); ++p, ++_M_finish) ::new ((void*)_M_finish) T(*p);
+    }
+    vector(initializer_list<T> il, const Alloc&) : vector(il) {}
+    vector(const vector& o) : _M_start(_M_allocate(o.size())) {
+        _M_finish = _M_start;
+        _M_end_of_storage = _M_start + o.size();
+        for (const T* p = o._M_start; p != o._M_finish; ++p, ++_M_finish) ::new ((void*)_M_finish) T(*p);
+    }
+    vector(vector&& o) noexcept : _M_start(o._M_start), _M_finish(o._M_finish), _M_end_of_storage(o._M_end_of_storage) {
+        o._M_start = o._M_finish = o._M_end_of_storage = nullptr;
+    }
+    ~vector() {
+        _M_destroy(_M_start, _M_finish);
+        _M_deallocate(_M_start);
+    }
+    vector& operator=(const vector& o) {
+        if (this == &o) return *this;
+        size_t xlen = o.size();
+        if (xlen > capacity()) {
+            T* p = _M_allocate(xlen);
+            T* d = p;
+            for (const T* s = o._M_start; s != o._M_finish; ++s, ++d) ::new ((void*)d) T(*s);
+            _M_destroy(_M_start, _M_finish);
+            _M_deallocate(_M_start);
+            _M_start = p;
+            _M_end_of_storage = p + xlen;
+        } else if (size() >= xlen) {
+            T* d = _M_start;
+            for (const T* s = o._M_start; s != o._M_finish; ++s, ++d) *d = *s;
+            _M_destroy(d, _M_finish);
+        } else {
+            size_t sz = size();
+            for (size_t i = 0; i < sz; i++) _M_start[i] = o._M_start[i];
+            for (size_t i = sz; i < xlen; i++) ::new ((void*)(_M_start + i)) T(o._M_start[i]);
+        }
+        _M_finish = _M_start + xlen;
+        return *this;
+    }
+    vector& operator=(vector&& o) noexcept {
+        T* s = _M_start;
+        T* f = _M_finish;
+        _M_start = o._M_start;
+        _M_finish = o._M_finish;
+        _M_end_of_storage = o._M_end_of_storage;
+        o._M_start = o._M_finish = o._M_end_of_storage = nullptr;
+        _M_destroy(s, f);
+        _M_deallocate(s);
+        return *this;
+    }
+    vector& operator=(initializer_list<T> il) {
+        assign(il.begin(), il.end());
+        return *this;
+    }
+    void assign(size_t n, const T& v) {
+        vector tmp(n, v);
+        swap(tmp);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> void assign(It first, It last) {
+        vector tmp(first, last);
+        *this = static_cast<vector&&>(tmp);
+    }
+    void assign(initializer_list<T> il) { assign(il.begin(), il.end()); }
+    Alloc get_allocator() const noexcept { return Alloc(); }
+
+    T* begin() noexcept { return _M_start; }
+    const T* begin() const noexcept { return _M_start; }
+    T* end() noexcept { return _M_finish; }
+    const T* end() const noexcept { return _M_finish; }
+    const T* cbegin() const noexcept { return _M_start; }
+    const T* cend() const noexcept { return _M_finish; }
+    reverse_iterator rbegin() noexcept { return reverse_iterator(_M_finish); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(_M_finish); }
+    reverse_iterator rend() noexcept { return reverse_iterator(_M_start); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(_M_start); }
+    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(_M_finish); }
+    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(_M_start); }
+
+    size_t size() const noexcept { return _M_finish - _M_start; }
+    size_t max_size() const noexcept { return 0x7fffffffffffffffUL / sizeof(T); }
+    size_t capacity() const noexcept { return _M_end_of_storage - _M_start; }
+    bool empty() const noexcept { return _M_start == _M_finish; }
+    void reserve(size_t n) {
+        if (n > max_size()) __throw_length_error("vector::reserve");
+        if (n > capacity()) _M_reallocate(n);
+    }
+    void shrink_to_fit() {
+        if (capacity() > size()) _M_reallocate(size());
+    }
+    void resize(size_t n) {
+        if (n > size()) _M_default_append(n - size());
+        else if (n < size()) {
+            _M_destroy(_M_start + n, _M_finish);
+            _M_finish = _M_start + n;
+        }
+    }
+    void resize(size_t n, const T& v) {
+        if (n > size()) insert(end(), n - size(), v);
+        else if (n < size()) {
+            _M_destroy(_M_start + n, _M_finish);
+            _M_finish = _M_start + n;
+        }
+    }
+
+    T& operator[](size_t i) noexcept { return _M_start[i]; }
+    const T& operator[](size_t i) const noexcept { return _M_start[i]; }
+    T& at(size_t i) {
+        _M_range_check(i);
+        return _M_start[i];
+    }
+    const T& at(size_t i) const {
+        _M_range_check(i);
+        return _M_start[i];
+    }
+    T& front() noexcept { return *_M_start; }
+    const T& front() const noexcept { return *_M_start; }
+    T& back() noexcept { return *(_M_finish - 1); }
+    const T& back() const noexcept { return *(_M_finish - 1); }
+    T* data() noexcept { return _M_start; }
+    const T* data() const noexcept { return _M_start; }
+
+    void push_back(const T& v) {
+        if (_M_finish != _M_end_of_storage) {
+            ::new ((void*)_M_finish) T(v);
+            ++_M_finish;
+        } else {
+            _M_realloc_insert(_M_finish, v);
+        }
+    }
+    void push_back(T&& v) { emplace_back(static_cast<T&&>(v)); }
+    template <class... A> T& emplace_back(A&&... args) {
+        if (_M_finish != _M_end_of_storage) {
+            ::new ((void*)_M_finish) T(std::forward<A>(args)...);
+            ++_M_finish;
+        } else {
+            _M_realloc_insert(_M_finish, std::forward<A>(args)...);
+        }
+        return back();
+    }
+    void pop_back() noexcept {
+        --_M_finish;
+        _M_finish->~T();
+    }
+    template <class... A> T* emplace(const T* cpos, A&&... args) {
+        T* pos = const_cast<T*>(cpos);
+        size_t n = pos - _M_start;
+        if (_M_finish != _M_end_of_storage) {
+            if (pos == _M_finish) {
+                ::new ((void*)_M_finish) T(std::forward<A>(args)...);
+                ++_M_finish;
+            } else {
+                T tmp(std::forward<A>(args)...);
+                ::new ((void*)_M_finish) T(static_cast<T&&>(*(_M_finish - 1)));
+                ++_M_finish;
+                for (T* p = _M_finish - 2; p != pos; --p) *p = static_cast<T&&>(*(p - 1));
+                *pos = static_cast<T&&>(tmp);
+            }
+        } else {
+            _M_realloc_insert(pos, std::forward<A>(args)...);
+        }
+        return _M_start + n;
+    }
+    T* insert(const T* pos, const T& v) {
+        size_t n = pos - _M_start;
+        if (_M_finish != _M_end_of_storage && pos == _M_finish) {
+            ::new ((void*)_M_finish) T(v);
+            ++_M_finish;
+        } else if (_M_finish != _M_end_of_storage) {
+            T copy(v);
+            emplace(pos, static_cast<T&&>(copy));
+        } else {
+            _M_realloc_insert(const_cast<T*>(pos), v);
+        }
+        return _M_start + n;
+    }
+    T* insert(const T* pos, T&& v) { return emplace(pos, static_cast<T&&>(v)); }
+    T* insert(const T* cpos, size_t count, const T& v) {
+        size_t n = cpos - _M_start;
+        if (count == 0) return _M_start + n;
+        vector tail(_M_start + n, _M_finish);
+        _M_destroy(_M_start + n, _M_finish);
+        _M_finish = _M_start + n;
+        if (capacity() < size() + count + tail.size()) {
+            size_t len = _M_check_len(count + tail.size(), "vector::_M_fill_insert");
+            _M_reallocate(len < size() + count + tail.size() ? size() + count + tail.size() : len);
+        }
+        for (size_t i = 0; i < count; i++, ++_M_finish) ::new ((void*)_M_finish) T(v);
+        for (size_t i = 0; i < tail.size(); i++, ++_M_finish) ::new ((void*)_M_finish) T(static_cast<T&&>(tail[i]));
+        return _M_start + n;
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> T* insert(const T* cpos, It first, It last) {
+        size_t n = cpos - _M_start;
+        vector mid(first, last);
+        if (mid.empty()) return _M_start + n;
+        vector tail(_M_start + n, _M_finish);
+        _M_destroy(_M_start + n, _M_finish);
+        _M_finish = _M_start + n;
+        if (capacity() < size() + mid.size() + tail.size()) {
+            size_t len = _M_check_len(mid.size() + tail.size(), "vector::_M_range_insert");
+            _M_reallocate(len < size() + mid.size() + tail.size() ? size() + mid.size() + tail.size() : len);
+        }
+        for (size_t i = 0; i < mid.size(); i++, ++_M_finish) ::new ((void*)_M_finish) T(static_cast<T&&>(mid[i]));
+        for (size_t i = 0; i < tail.size(); i++, ++_M_finish) ::new ((void*)_M_finish) T(static_cast<T&&>(tail[i]));
+        return _M_start + n;
+    }
+    T* insert(const T* pos, initializer_list<T> il) { return insert(pos, il.begin(), il.end()); }
+    T* erase(const T* cpos) {
+        T* pos = const_cast<T*>(cpos);
+        for (T* p = pos; p + 1 != _M_finish; ++p) *p = static_cast<T&&>(*(p + 1));
+        --_M_finish;
+        _M_finish->~T();
+        return pos;
+    }
+    T* erase(const T* cfirst, const T* clast) {
+        T* first = const_cast<T*>(cfirst);
+        T* last = const_cast<T*>(clast);
+        if (first == last) return first;
+        T* d = first;
+        for (T* s = last; s != _M_finish; ++s, ++d) *d = static_cast<T&&>(*s);
+        _M_destroy(d, _M_finish);
+        _M_finish = d;
+        return first;
+    }
+    void clear() noexcept {
+        _M_destroy(_M_start, _M_finish);
+        _M_finish = _M_start;
+    }
+    void swap(vector& o) noexcept {
+        T* a = _M_start;
+        T* b = _M_finish;
+        T* c = _M_end_of_storage;
+        _M_start = o._M_start;
+        _M_finish = o._M_finish;
+        _M_end_of_storage = o._M_end_of_storage;
+        o._M_start = a;
+        o._M_finish = b;
+        o._M_end_of_storage = c;
+    }
+};
+template <class T, class A> bool operator==(const vector<T, A>& a, const vector<T, A>& b) {
+    if (a.size() != b.size()) return false;
+    for (size_t i = 0; i < a.size(); i++) if (!(a[i] == b[i])) return false;
+    return true;
+}
+template <class T, class A> bool operator!=(const vector<T, A>& a, const vector<T, A>& b) { return !(a == b); }
+template <class T, class A> bool operator<(const vector<T, A>& a, const vector<T, A>& b) {
+    size_t n = a.size() < b.size() ? a.size() : b.size();
+    for (size_t i = 0; i < n; i++) {
+        if (a[i] < b[i]) return true;
+        if (b[i] < a[i]) return false;
+    }
+    return a.size() < b.size();
+}
+template <class T, class A> bool operator>(const vector<T, A>& a, const vector<T, A>& b) { return b < a; }
+template <class T, class A> bool operator<=(const vector<T, A>& a, const vector<T, A>& b) { return !(b < a); }
+template <class T, class A> bool operator>=(const vector<T, A>& a, const vector<T, A>& b) { return !(a < b); }
+template <class T, class A> void swap(vector<T, A>& a, vector<T, A>& b) noexcept { a.swap(b); }
+template <class T, class A, class U> size_t erase(vector<T, A>& c, const U& v) {
+    T* d = c.begin();
+    for (T* s = c.begin(); s != c.end(); ++s) {
+        if (!(*s == v)) {
+            if (d != s) *d = static_cast<T&&>(*s);
+            ++d;
+        }
+    }
+    size_t n = c.end() - d;
+    c.erase(d, c.end());
+    return n;
+}
+template <class T, class A, class P> size_t erase_if(vector<T, A>& c, P pred) {
+    T* d = c.begin();
+    for (T* s = c.begin(); s != c.end(); ++s) {
+        if (!pred(*s)) {
+            if (d != s) *d = static_cast<T&&>(*s);
+            ++d;
+        }
+    }
+    size_t n = c.end() - d;
+    c.erase(d, c.end());
+    return n;
+}
+}

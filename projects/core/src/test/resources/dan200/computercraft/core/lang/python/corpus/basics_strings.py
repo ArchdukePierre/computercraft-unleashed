@@ -1,0 +1,37 @@
+s = "Hello, World"
+print(s, len(s), s[0], s[-1], s[1:5], s[::-1], s[::2], s[7:], s[:-6])
+print(s.upper(), s.lower(), s.title(), s.swapcase(), s.capitalize())
+print(s.find("o"), s.rfind("o"), s.find("z"), s.index("W"), s.count("l"), s.count(""))
+print(s.replace("l", "L"), s.replace("l", "L", 2), s.replace("", "-"))
+print(s.split(", "), "a b  c".split(), "a,b,,c".split(","), "a b c d".split(" ", 2), "a b c d".rsplit(" ", 1))
+print("  pad  ".strip(), "  pad  ".lstrip(), "  pad  ".rstrip(), "xxpadxx".strip("x"))
+print(s.startswith("Hell"), s.endswith("ld"), s.startswith(("a", "H")), "abc".endswith(("c", "z")))
+print("-".join(["a", "b", "c"]), "".join(str(i) for i in range(5)))
+print("abc".center(9, "*"), "abc".ljust(6, "."), "abc".rjust(6), "42".zfill(5), "-42".zfill(6))
+print("a\tb".expandtabs(4), "line1\nline2\r\nline3".splitlines(), "x\ny\n".splitlines(True))
+print("abc".isalpha(), "123".isdigit(), "a1".isalnum(), "   ".isspace(), "ABC".isupper(), "abc".islower(), "Title Case".istitle())
+print("a=b=c".partition("="), "a=b=c".rpartition("="), "abc".partition("x"))
+print(repr("it's"), repr('say "hi"'), repr("both ' and \""), repr("tab\there"), repr("nl\n"), repr("\\"))
+print("%d items cost %.2f" % (3, 4.5), "%s and %r" % ("x", "y"), "%5d|%-5d|%05d" % (42, 42, 42), "%x %X %o" % (255, 255, 8))
+print("%(name)s is %(age)d" % {"name": "Bob", "age": 30}, "%c%c" % (72, "i"), "100%%" % ())
+print("{} {}".format(1, 2), "{1} {0}".format("a", "b"), "{name}!".format(name="hi"), "{:>8}".format("r"), "{:^8}".format("c"))
+print("{:.3f} {:e} {:g} {:%}".format(3.14159, 12345.678, 0.00001234, 0.25))
+print("{:,} {:_} {:08.3f} {:+d} {: d}".format(1234567, 1234567, 3.14159, 5, 5))
+print("{:x} {:X} {:o} {:b} {:#x} {:#o} {:#b}".format(255, 255, 8, 5, 255, 8, 5))
+print("{0[0]} {0[1]} {1.real}".format([10, 20], 5))
+name, value = "pi", 3.14159
+print(f"{name} = {value:.2f}", f"{value!r}", f"{name!r:>6}", f"{2 + 3}", f"{'nested'}", f"{value=}", f"{name = }")
+width = 10
+print(f"{'x':>{width}}|", f"{value:{width}.{3}}|", f"{{literal}}")
+print("abc" * 3, 3 * "ab", "a" + "b", "abc" < "abd", "Z" < "a", "abc" == "abc", "a" in "abc", "z" not in "abc")
+print(ord("A"), chr(65), str(42), str(3.5), str(None), str(True), repr(1.0))
+print("hello world".title(), "they're bill's".title(), "x".join("abc"))
+print("tEsT".casefold(), "abc".removeprefix("a"), "abc".removesuffix("c"), "abcabc".removeprefix("x"))
+print("ab cd".translate(str.maketrans("ab", "xy")), "hello".translate({ord("l"): None}))
+print(str(b"bytes"), b"abc", b"a\x00b", list(b"hi"), b"abc"[1], b"abc".decode())
+print("\x41\101\u0042", len("\n\t"), "a\
+b")
+print(r"raw\nstring", R"C:\path", "con" "cat" 'ena' "tion")
+print("""triple
+quoted""", '''another
+one''')

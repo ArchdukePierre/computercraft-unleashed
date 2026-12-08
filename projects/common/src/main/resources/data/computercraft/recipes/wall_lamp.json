@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "B": {
+      "item": "computercraft:light_bulb"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "GI",
+    "BI"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:wall_lamp"
+  },
+  "show_notification": true
+}

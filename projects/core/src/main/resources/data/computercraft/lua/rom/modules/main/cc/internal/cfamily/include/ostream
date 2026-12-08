@@ -1,0 +1,241 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <string>
+#include <string_view>
+namespace std {
+class ostream : public ios_base {
+public:
+    streambuf* _M_buf;
+    explicit ostream(streambuf* b) : _M_buf(b) {}
+    ostream(const ostream&) = delete;
+    streambuf* rdbuf() const { return _M_buf; }
+    streambuf* rdbuf(streambuf* b) {
+        streambuf* old = _M_buf;
+        _M_buf = b;
+        return old;
+    }
+    ostream* tie() const { return nullptr; }
+    ostream* tie(ostream*) { return nullptr; }
+    ostream& put(char c) {
+        if (_M_buf) _M_buf->__write(&c, 1);
+        return *this;
+    }
+    ostream& write(const char* s, streamsize n) {
+        if (_M_buf) _M_buf->__write(s, n);
+        return *this;
+    }
+    ostream& flush() {
+        if (_M_buf) _M_buf->__flush();
+        return *this;
+    }
+    streampos tellp() { return 0; }
+
+    void _M_pad(const char* s, size_t n, size_t prefix) {
+        size_t w = _M_width > 0 ? (size_t)_M_width : 0;
+        _M_width = 0;
+        if (n >= w) {
+            write(s, n);
+        } else {
+            size_t pad = w - n;
+            fmtflags adj = _M_flags & adjustfield;
+            if (adj == left) {
+                write(s, n);
+                for (size_t i = 0; i < pad; i++) put(_M_fill);
+            } else if (adj == internal) {
+                write(s, prefix);
+                for (size_t i = 0; i < pad; i++) put(_M_fill);
+                write(s + prefix, n - prefix);
+            } else {
+                for (size_t i = 0; i < pad; i++) put(_M_fill);
+                write(s, n);
+            }
+        }
+        if (_M_flags & unitbuf) flush();
+    }
+    void _M_integer(unsigned long long bits, bool neg, bool isSigned) {
+        char buf[80];
+        char* p = buf;
+        fmtflags base = _M_flags & basefield;
+        size_t prefix = 0;
+        if (base == oct) {
+            if ((_M_flags & showbase) && bits != 0) *p++ = '0';
+            p += snprintf(p, 40, "%llo", bits);
+        } else if (base == hex) {
+            bool up = (_M_flags & uppercase) != 0;
+            if ((_M_flags & showbase) && bits != 0) {
+                *p++ = '0';
+                *p++ = up ? 'X' : 'x';
+                prefix = 2;
+            }
+            p += snprintf(p, 40, up ? "%llX" : "%llx", bits);
+        } else if (neg) {
+            *p++ = '-';
+            prefix = 1;
+            p += snprintf(p, 40, "%llu", bits);
+        } else {
+            if (isSigned && (_M_flags & showpos)) {
+                *p++ = '+';
+                prefix = 1;
+            }
+            p += snprintf(p, 40, "%llu", bits);
+        }
+        _M_pad(buf, p - buf, prefix);
+    }
+    void _M_float(double v, bool isLong) {
+        char fmt[16];
+        char* f = fmt;
+        *f++ = '%';
+        if (_M_flags & showpos) *f++ = '+';
+        if (_M_flags & showpoint) *f++ = '#';
+        fmtflags ff = _M_flags & floatfield;
+        bool up = (_M_flags & uppercase) != 0;
+        char conv;
+        if (ff == fixed) conv = up ? 'F' : 'f';
+        else if (ff == scientific) conv = up ? 'E' : 'e';
+        else if (ff == (fixed | scientific)) conv = up ? 'A' : 'a';
+        else conv = up ? 'G' : 'g';
+        if (ff != (fixed | scientific)) {
+            *f++ = '.';
+            *f++ = '*';
+        }
+        *f++ = conv;
+        *f = 0;
+        char small[64];
+        char* buf = small;
+        int prec = (int)_M_precision;
+        if (prec < 0) prec = 6;
+        int n = ff == (fixed | scientific) ? snprintf(buf, 64, fmt, v) : snprintf(buf, 64, fmt, prec, v);
+        if (n >= 64) {
+            buf = (char*)malloc(n + 1);
+            if (ff == (fixed | scientific)) snprintf(buf, n + 1, fmt, v);
+            else snprintf(buf, n + 1, fmt, prec, v);
+        }
+        size_t prefix = (buf[0] == '-' || buf[0] == '+') ? 1 : 0;
+        if (ff == (fixed | scientific) && buf[prefix] == '0' && (buf[prefix + 1] == 'x' || buf[prefix + 1] == 'X')) prefix += 2;
+        _M_pad(buf, n, prefix);
+        if (buf != small) free(buf);
+    }
+    ostream& operator<<(bool b) {
+        if (_M_flags & boolalpha) {
+            if (b) _M_pad("true", 4, 0);
+            else _M_pad("false", 5, 0);
+        } else {
+            _M_integer(b ? 1 : 0, false, false);
+        }
+        return *this;
+    }
+    ostream& operator<<(short v) {
+        _M_integer(v < 0 && (_M_flags & basefield) != oct && (_M_flags & basefield) != hex ? (unsigned long long)(-(long long)v) : (unsigned long long)(unsigned short)v, v < 0 && (_M_flags & basefield) != oct && (_M_flags & basefield) != hex, true);
+        return *this;
+    }
+    ostream& operator<<(unsigned short v) {
+        _M_integer(v, false, false);
+        return *this;
+    }
+    ostream& operator<<(int v) {
+        bool dec10 = (_M_flags & basefield) != oct && (_M_flags & basefield) != hex;
+        if (v < 0 && dec10) _M_integer((unsigned long long)(-(long long)v), true, true);
+        else _M_integer(dec10 ? (unsigned long long)(long long)v : (unsigned long long)(unsigned)v, false, true);
+        return *this;
+    }
+    ostream& operator<<(unsigned int v) {
+        _M_integer(v, false, false);
+        return *this;
+    }
+    ostream& operator<<(long v) {
+        bool dec10 = (_M_flags & basefield) != oct && (_M_flags & basefield) != hex;
+        if (v < 0 && dec10) _M_integer(0ULL - (unsigned long long)v, true, true);
+        else _M_integer((unsigned long long)v, false, true);
+        return *this;
+    }
+    ostream& operator<<(unsigned long v) {
+        _M_integer(v, false, false);
+        return *this;
+    }
+    ostream& operator<<(long long v) {
+        bool dec10 = (_M_flags & basefield) != oct && (_M_flags & basefield) != hex;
+        if (v < 0 && dec10) _M_integer(0ULL - (unsigned long long)v, true, true);
+        else _M_integer((unsigned long long)v, false, true);
+        return *this;
+    }
+    ostream& operator<<(unsigned long long v) {
+        _M_integer(v, false, false);
+        return *this;
+    }
+    ostream& operator<<(float v) {
+        _M_float(v, false);
+        return *this;
+    }
+    ostream& operator<<(double v) {
+        _M_float(v, false);
+        return *this;
+    }
+    ostream& operator<<(long double v) {
+        _M_float((double)v, true);
+        return *this;
+    }
+    ostream& operator<<(const void* p) {
+        char buf[32];
+        int n = p ? snprintf(buf, sizeof buf, "0x%lx", (unsigned long)p) : snprintf(buf, sizeof buf, "0");
+        _M_pad(buf, n, p ? 2 : 0);
+        return *this;
+    }
+    ostream& operator<<(decltype(nullptr)) {
+        _M_pad("nullptr", 7, 0);
+        return *this;
+    }
+    ostream& operator<<(ostream& (*f)(ostream&)) { return f(*this); }
+    ostream& operator<<(ios_base& (*f)(ios_base&)) {
+        f(*this);
+        return *this;
+    }
+    ostream& operator<<(streambuf* sb) {
+        int c;
+        while ((c = sb->__getc()) != -1) put((char)c);
+        return *this;
+    }
+};
+inline ostream& operator<<(ostream& os, char c) {
+    os._M_pad(&c, 1, 0);
+    return os;
+}
+inline ostream& operator<<(ostream& os, signed char c) { return os << (char)c; }
+inline ostream& operator<<(ostream& os, unsigned char c) { return os << (char)c; }
+inline ostream& operator<<(ostream& os, const char* s) {
+    if (!s) {
+        os.setstate(ios_base::badbit);
+        return os;
+    }
+    os._M_pad(s, strlen(s), 0);
+    return os;
+}
+inline ostream& operator<<(ostream& os, const signed char* s) { return os << (const char*)s; }
+inline ostream& operator<<(ostream& os, const unsigned char* s) { return os << (const char*)s; }
+inline ostream& operator<<(ostream& os, const string& s) {
+    os._M_pad(s.data(), s.size(), 0);
+    return os;
+}
+inline ostream& operator<<(ostream& os, string_view s) {
+    os._M_pad(s.data(), s.size(), 0);
+    return os;
+}
+template <class T> ostream& operator<<(ostream&& os, const T& v) {
+    os << v;
+    return os;
+}
+inline ostream& endl(ostream& os) {
+    os.put('\n');
+    os.flush();
+    return os;
+}
+inline ostream& ends(ostream& os) {
+    os.put('\0');
+    return os;
+}
+inline ostream& flush(ostream& os) {
+    os.flush();
+    return os;
+}
+}

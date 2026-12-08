@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "powered=false": {"model": "computercraft:block/field_coil"},
+        "powered=true": {"model": "computercraft:block/field_coil_powered"}
+    }
+}

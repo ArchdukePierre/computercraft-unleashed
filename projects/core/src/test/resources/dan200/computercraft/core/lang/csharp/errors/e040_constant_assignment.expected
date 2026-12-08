@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,9): error CS0131: The left-hand side of an assignment must be a variable, property or indexer

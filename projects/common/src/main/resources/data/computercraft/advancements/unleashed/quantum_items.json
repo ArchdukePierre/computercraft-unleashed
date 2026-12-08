@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/entangled",
+  "display": {
+    "icon": {
+      "item": "computercraft:quantum_item_teleporter"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.quantum_items.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.quantum_items.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "quantum_items": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "quantum_items"
+      }
+    }
+  }
+}

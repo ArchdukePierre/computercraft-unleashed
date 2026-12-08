@@ -1,0 +1,11 @@
+Base(default)
+Base()
+Middle()
+--
+field initializer
+Base(n5)
+Middle(5)
+Leaf()
+hello from base n5
+and from leaf 1
+--- stderr ---

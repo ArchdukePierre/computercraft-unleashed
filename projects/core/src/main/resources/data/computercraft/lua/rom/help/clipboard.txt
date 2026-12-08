@@ -1,0 +1,9 @@
+Functions in the clipboard API:
+clipboard.set( text )
+
+Copies text to the clipboard of the player using this computer: whoever typed on it in the last few seconds, while they still have its screen open. Returns true if the text was sent, false if nobody is typing on the computer or the last copy was less than a quarter of a second ago. The server can turn this off for everyone, and each player can turn it off for themselves. Programs cannot read the clipboard: text only arrives when the player pastes it.
+
+Pasting with Ctrl+V sends a "paste" event. Its first argument is the first line of the text, as before (at most 512 characters). Its second argument is the whole text, with every line:
+local _, firstLine, fullText = os.pullEvent( "paste" )
+
+Ctrl+Shift+V writes the clipboard straight to a file instead. That, the file browser and file import only work for the computer's owner (the player who placed it), unless the server allows more.

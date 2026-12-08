@@ -1,0 +1,67 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <chrono>
+#include <functional>
+#include <utility>
+void __cxx_sleep_ms(double ms) __asm__("cxx_sleep");
+namespace std {
+class thread {
+public:
+    class id {
+        unsigned long _M_id;
+    public:
+        id() noexcept : _M_id(0) {}
+        explicit id(unsigned long v) noexcept : _M_id(v) {}
+        friend bool operator==(id a, id b) noexcept { return a._M_id == b._M_id; }
+        friend bool operator!=(id a, id b) noexcept { return a._M_id != b._M_id; }
+        friend bool operator<(id a, id b) noexcept { return a._M_id < b._M_id; }
+        friend ostream& operator<<(ostream& os, id i) { return os << i._M_id; }
+    };
+private:
+    id _M_id;
+    static unsigned long& _S_next() {
+        static unsigned long n = 2;
+        return n;
+    }
+public:
+    thread() noexcept {}
+    template <class F, class... A, class = enable_if_t<!is_same_v<decay_t<F>, thread>>> explicit thread(F&& f, A&&... a) : _M_id(_S_next()++) {
+        std::invoke(std::forward<F>(f), std::forward<A>(a)...);
+    }
+    thread(const thread&) = delete;
+    thread(thread&& o) noexcept : _M_id(o._M_id) { o._M_id = id(); }
+    thread& operator=(thread&& o) noexcept {
+        _M_id = o._M_id;
+        o._M_id = id();
+        return *this;
+    }
+    bool joinable() const noexcept { return _M_id != id(); }
+    void join() { _M_id = id(); }
+    void detach() { _M_id = id(); }
+    id get_id() const noexcept { return _M_id; }
+    void swap(thread& o) noexcept { std::swap(_M_id, o._M_id); }
+    static unsigned int hardware_concurrency() noexcept { return 1; }
+};
+class jthread {
+    thread _M_t;
+public:
+    jthread() noexcept {}
+    template <class F, class... A, class = enable_if_t<!is_same_v<decay_t<F>, jthread>>> explicit jthread(F&& f, A&&... a) : _M_t(std::forward<F>(f), std::forward<A>(a)...) {}
+    bool joinable() const noexcept { return _M_t.joinable(); }
+    void join() { _M_t.join(); }
+    void detach() { _M_t.detach(); }
+    thread::id get_id() const noexcept { return _M_t.get_id(); }
+};
+namespace this_thread {
+inline thread::id get_id() noexcept { return thread::id(1); }
+inline void yield() noexcept { __cxx_sleep_ms(0); }
+template <class R, class P> void sleep_for(const chrono::duration<R, P>& d) {
+    __cxx_sleep_ms((double)chrono::duration_cast<chrono::duration<double, milli>>(d).count());
+}
+template <class C, class D> void sleep_until(const chrono::time_point<C, D>& t) {
+    auto now = C::now();
+    if (t > now) sleep_for(t - now);
+}
+}
+}

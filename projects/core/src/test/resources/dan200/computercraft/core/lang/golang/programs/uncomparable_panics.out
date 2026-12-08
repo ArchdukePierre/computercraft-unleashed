@@ -1,0 +1,10 @@
+compare slices in interfaces -> runtime error: comparing uncomparable type []int
+false
+different types -> <nil>
+map key slice -> runtime error: hash of unhashable type []int
+map key func -> runtime error: hash of unhashable type func()
+struct with slice -> runtime error: comparing uncomparable type main.S
+map value lookup -> runtime error: hash of unhashable type []string
+true
+arrays of any -> <nil>
+array holding slice -> runtime error: comparing uncomparable type []int

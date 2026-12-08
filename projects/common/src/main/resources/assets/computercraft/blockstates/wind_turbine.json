@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": {"model": "computercraft:block/wind_turbine"},
+        "facing=east": {"model": "computercraft:block/wind_turbine", "y": 90},
+        "facing=south": {"model": "computercraft:block/wind_turbine", "y": 180},
+        "facing=west": {"model": "computercraft:block/wind_turbine", "y": 270}
+    }
+}

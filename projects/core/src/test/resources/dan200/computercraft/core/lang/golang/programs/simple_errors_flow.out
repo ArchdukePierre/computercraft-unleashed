@@ -1,0 +1,4 @@
+age 42
+negative: parseAge("-1"): negative value
+not a number: old
+not a number: 

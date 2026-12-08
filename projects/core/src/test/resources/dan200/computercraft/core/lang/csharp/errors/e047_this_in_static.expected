@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,34): error CS0026: Keyword 'this' is not valid in a static property, static method, or static field initializer

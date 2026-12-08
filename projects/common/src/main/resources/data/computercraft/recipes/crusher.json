@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "H": {
+      "item": "minecraft:hopper"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    },
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    }
+  },
+  "pattern": [
+    "FHF",
+    "CKC",
+    "BPB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:crusher"
+  },
+  "show_notification": true
+}

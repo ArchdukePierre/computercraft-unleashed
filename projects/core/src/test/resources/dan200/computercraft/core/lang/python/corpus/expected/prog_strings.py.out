@@ -1,0 +1,39 @@
+['The', 'Quick', 'brown FOX, jumps over the lazy dog.  '] ['  The Quick brown FOX, jumps over the', 'lazy', 'dog.'] ['The Quick brown FOX', 'jumps over the lazy dog.'] 3 29 14
+The Quick Brown Fox, Jumps Over The Lazy Dog.   tHE qUICK BROWN fox, JUMPS OVER THE LAZY DOG.   The quick brown fox, jumps over the lazy dog. False True True
+a       b       c --x--- x... 007 -007 +007
+['one', 'two', 'three', 'four'] ['a', 'b', 'c', 'd']
+xyzxyz Jeo
+      ab|ab      |   ab   |0003.142|1,234,567|'q'|fmt:%Y
+9-3.0-v x    |    1
+Al is 007 Hi abc +1.2e+04
+left      |     right|3.14|   10|'x'|12|1_234.50
+     3.142| nested {braces} {} call 2
+The quick brown fox jumps over
+the lazy dog The quick brown
+fox jumps over the lazy dog
+The quick brown fox jumps over
+the lazy dog
+
+indented
+  more
+back Hello [...] > a
+> b
+tim likes kung pao 0123456789 !"#$%
+def abc aaabnn 0-1-2-3-4 
+True True True pear ['a', 'b', 'C']
+233 é É SS strasse 5 é b'na\xefve'
+('x=1', ';', 'y=2') ('no-sep', '', '') ['a.b', 'c'] x  | y
+True True bc a
+True True False True False True True
+[('i', 4), ('s', 4)] 4 0 ['i', 'i', 'i', 'i', 'm'] Counter({'s': 6, 'i': 4, 'p': 2, 'm': 1}) Counter({'s': 4, 'p': 2, 'm': 1})
+? {'a': 1, 'b': '?'} ?
+OrderedDict([('c', 0), ('a', 0)]) ['b', 'c', 'a'] ('b', 0)
+deque([0, 5, 1, 2, 3], maxlen=5) 5 3 1 5
+1 3 {'a': 1, 'b': 3} 2 {'a': 2, 'b': 3}
+['a', 'b', 1, 2] [10, 15, 20] [('a', 'x'), ('b', 'y'), ('-', 'z')]
+[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')] [(0, 1), (0, 2), (0, 3)] ['a', 'c']
+[1, 2] [5, 1] [8, 9]
+[('a', 'b'), ('b', 'c'), ('c', 'd')] ['x', 'x', 'x'] ['a', 'b'] x
+{'a': 0, 'b': 1, 'c': 2} {'a': 1, 'b': 2} [0, 1, 2, 'a', 'b'] True [3, 8]
+[('b', 2), ('a', 1)] {'y': 1, 'z': 0}
+{'x'} {'y'} [1, 2] True True

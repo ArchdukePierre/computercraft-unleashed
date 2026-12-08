@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": {
+      "item": "computercraft:turbine_blade"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "A": {
+      "item": "computercraft:advanced_casing"
+    },
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "CAC",
+    "SGS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:wind_turbine"
+  },
+  "show_notification": true
+}

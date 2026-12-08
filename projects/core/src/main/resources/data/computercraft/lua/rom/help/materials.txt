@@ -1,0 +1,23 @@
+Five new ores are found in the overworld, in stone and deepslate:
+Tin - common and shallow, from y -16 to 112, like copper. Three copper ingots and one tin ingot make four bronze, the metal of the first machines.
+Lead - common, from y -32 to 64. Lead plates go into advanced casings and shield reactors; RTGs are cased in it.
+Tungsten - from y -48 to 32, needs an iron pickaxe. Its filaments light every bulb, its electrodes make the arc furnace's arc, and it armours reinforced casings.
+Lithium - from y -16 to 80. Battery banks, superconducting cable and D-T fusion fuel.
+Uranium - rare and deep, from y -64 to 0, needs an iron pickaxe. Its specks glow. Enrich it in a centrifuge for fuel rods.
+
+Raw ore smelts into ingots, or crushes into dust first for more. Nine ingots make a block, nine nuggets an ingot.
+
+Made in the arc furnace: Steel (iron and coal; steel plates, wind turbine towers, reactors), Silicon (quartz and coal; cut it into wafers in a stonecutter for microchips, LEDs and solar panels) and Graphite (coal; graphite blocks moderate reactors).
+
+Machine casings, one for each tier (type "help progress"):
+Basic Machine Casing - bronze and iron. Boilers, steam and hydro turbines, the electric furnace, crusher and arc furnace, capacitor banks.
+Advanced Machine Casing - steel plates, lead plates and a basic casing. Wind turbines, battery banks, centrifuges, RTGs, field generators.
+Reinforced Machine Casing - tungsten, steel plates and an advanced casing. Fission reactors, quantum processors, the particle collider and fusion.
+
+Parts: Copper Wire and Copper Coils (from copper and iron), Tungsten Filaments, LEDs, Microchips, Turbine Blades (iron), Wind Turbine Tower sections (steel plates, three from three).
+
+Nuclear: Enriched Uranium, Fuel Rods (enriched uranium in steel), Depleted Fuel Rods (spent fuel, for RTGs).
+
+Radiation sickness comes from unshielded reactors and from corium. It hurts through armour; milk cures it.
+
+Other mods' tin, bronze, lead, steel and so on work in these recipes where they share the usual tags (forge:ingots/tin, c:tin_ingots).

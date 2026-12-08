@@ -1,0 +1,13 @@
+Circle(1.0) -> 3.14
+Rect { w: 2.0, h: 3.5 } -> 7.00
+Triangle(3.0, 4.0, 5.0) -> 6.00
+Empty -> 0.00
+East true
+2
+got 5
+None -1
+Some(15)
+None
+ok 1
+err bad
+big ok 3

@@ -1,0 +1,85 @@
+size 51 19
+[term.setCursorPos 2 5]
+cursor 3 4
+before [term.write direct]
+
+[term.setTextColour 16384]
+[term.setBackgroundColour 32768]
+colors 16384 32768 1
+[term.blit hi e0 ff]
+[term.clear]
+[term.clearLine]
+[term.scroll 1]
+[term.setCursorBlink false]
+blink true
+[term.setPaletteColour 2048 0 0 1]
+id 7
+label 0
+label miner
+clock 12.5 time 6.25 day 3 epoch 1700000000123
+[os.startTimer 2]
+[os.cancelTimer 11]
+[os.setAlarm 7]
+[os.cancelAlarm 12]
+version CraftOS 1.9
+[os.sleep 0.25]
+event custom 0
+char z
+key 28 1 enter [] 0
+[redstone.setOutput front true]
+redstone 1115 9 1
+[redstone.setAnalogOutput front 3]
+[redstone.setBundledOutput front 32]
+5 6
+present 1 modem 0
+name left
+name monitor_0
+wireless 1 1
+[modem.transmit 1 2 msg]
+find 01
+[rednet.open left]
+open 1
+[rednet.send 5 ping nil]
+[rednet.broadcast all news]
+from 5 pong
+timeout 0
+[rednet.host chat server]
+lookup 9 -1
+[rednet.close left]
+[turtle.forward]
+turtle 10
+[turtle.up]
+[turtle.turnRight]
+[turtle.dig]
+[turtle.place]
+slot 2 6 58 minecraft:coal 0
+fuel 80 -1
+[turtle.refuel 64]
+[turtle.drop 3]
+[turtle.suck 64]
+[turtle.transferTo 5 64]
+[turtle.compareUp]
+[turtle.compareDown]
+[turtle.attackUp]
+[turtle.attackDown]
+[turtle.dropUp 2]
+[turtle.dropDown 1]
+[turtle.suckUp 3]
+[turtle.suckDown 64]
+[turtle.equipLeft]
+[turtle.equipRight]
+craft 0 inspect minecraft:stone air minecraft:dirt
+[fs.makeDir logs]
+[fs.copy a b]
+[fs.move b c]
+fs 1111011 120 1000000
+file data.txt
+file rom
+missing 0
+gps 10 64 -3
+shell [shell.run ls]
+1[shell.run fail]
+0 home
+rep 1 xyxy
+pair 9 20
+eval 2 3 20 list two 1

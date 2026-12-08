@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:3: error: cannot find symbol
+        Strng s = "x";
+        ^
+  symbol:   class Strng
+  location: class Main
+1 error

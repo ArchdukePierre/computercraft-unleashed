@@ -1,0 +1,32 @@
+Lamps light only when a program turns them on and their grid has power. They remember their settings, so a program can set them once. Kinds: Light Bulb (hangs, stands or sticks out of a wall), Table Lamp, Floor Lamp (two blocks tall), Ceiling Lamp, Chandelier, Wall Lamp and Light Panel (a full block in any colour). peripheral.getType() returns "lamp" for all of them.
+
+A lamp takes power from a cable touching it, or from a cable touching the block it is mounted on: run the cable above the ceiling. Light panels pass power to the panels next to them, so a whole wall of them needs one cable.
+
+setOn( on ), isOn()
+setBrightness( level ) - 0 to 15
+setColour( colour ) - 0xRRGGBB. The glowing part takes the colour; the light itself stays white, as all light in Minecraft does.
+getBrightness(), getColour()
+isPowered() - whether its grid has power, isLit()
+getKind() - "light_bulb", "table_lamp", "floor_lamp", "ceiling_lamp", "chandelier", "wall_lamp" or "light_panel"
+getPowerUse() - FE per tick while lit
+
+Changes show at the start of the next tick, all together, so a program can drive hundreds of lamps at once. A wall of light panels makes a screen:
+  local panels = { peripheral.find("lamp", function(name, lamp) return lamp.getKind() == "light_panel" end) }
+  local t = 0
+  while true do
+    for i, panel in ipairs(panels) do
+      local v = math.floor(127 + 127 * math.sin(t + i / 3))
+      panel.setColour(v * 0x10000 + (255 - v) * 0x100 + 255)
+      panel.setOn(true)
+    end
+    t = t + 0.2
+    sleep(0.05)
+  end
+
+A light switch is a program too:
+  local lamps = { peripheral.find("lamp") }
+  while true do
+    os.pullEvent("redstone")
+    local on = redstone.getInput("left")
+    for _, lamp in ipairs(lamps) do lamp.setOn(on) end
+  end

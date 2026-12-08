@@ -1,0 +1,82 @@
+{
+    "parent": "block/block",
+    "textures": {
+        "particle": "computercraft:block/holoprojector_top",
+        "front": "computercraft:block/holoprojector_front",
+        "side": "computercraft:block/holoprojector_side",
+        "top": "computercraft:block/holoprojector_top",
+        "bottom": "computercraft:block/holoprojector_bottom",
+        "emitter": "computercraft:block/holoprojector_emitter"
+    },
+    "elements": [
+        {
+            "name": "plinth",
+            "from": [0, 0, 0],
+            "to": [16, 2, 16],
+            "faces": {
+                "down": {"uv": [0, 0, 16, 16], "texture": "#bottom", "cullface": "down"},
+                "up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+                "north": {"uv": [0, 14, 16, 16], "texture": "#front", "cullface": "north"},
+                "south": {"uv": [0, 14, 16, 16], "texture": "#side", "cullface": "south"},
+                "west": {"uv": [0, 14, 16, 16], "texture": "#side", "cullface": "west"},
+                "east": {"uv": [0, 14, 16, 16], "texture": "#side", "cullface": "east"}
+            }
+        },
+        {
+            "name": "body",
+            "from": [1, 2, 1],
+            "to": [15, 5, 15],
+            "faces": {
+                "up": {"uv": [1, 1, 15, 15], "texture": "#top"},
+                "north": {"uv": [1, 11, 15, 14], "texture": "#front"},
+                "south": {"uv": [1, 11, 15, 14], "texture": "#side"},
+                "west": {"uv": [1, 11, 15, 14], "texture": "#side"},
+                "east": {"uv": [1, 11, 15, 14], "texture": "#side"}
+            }
+        },
+        {
+            "name": "collar",
+            "from": [5, 5, 5],
+            "to": [11, 6, 11],
+            "faces": {
+                "up": {"uv": [5, 5, 11, 11], "texture": "#emitter"},
+                "north": {"uv": [5, 10, 11, 11], "texture": "#emitter"},
+                "south": {"uv": [5, 10, 11, 11], "texture": "#emitter"},
+                "west": {"uv": [5, 10, 11, 11], "texture": "#emitter"},
+                "east": {"uv": [5, 10, 11, 11], "texture": "#emitter"}
+            }
+        },
+        {
+            "name": "lens",
+            "from": [6, 6, 6],
+            "to": [10, 7, 10],
+            "faces": {
+                "up": {"uv": [6, 6, 10, 10], "texture": "#emitter"},
+                "north": {"uv": [6, 9, 10, 10], "texture": "#emitter"},
+                "south": {"uv": [6, 9, 10, 10], "texture": "#emitter"},
+                "west": {"uv": [6, 9, 10, 10], "texture": "#emitter"},
+                "east": {"uv": [6, 9, 10, 10], "texture": "#emitter"}
+            }
+        },
+        {
+            "name": "status_strip",
+            "from": [4, 3, 0.8],
+            "to": [12, 4, 1],
+            "faces": {
+                "down": {"uv": [0, 0, 1, 1], "texture": "#emitter"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#emitter"},
+                "north": {"uv": [4, 12, 12, 13], "texture": "#emitter"},
+                "west": {"uv": [0, 0, 1, 1], "texture": "#emitter"},
+                "east": {"uv": [0, 0, 1, 1], "texture": "#emitter"}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 2, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

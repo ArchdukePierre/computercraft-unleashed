@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/prog_flow.py", line 182, in <module>
+    run()
+  File "/prog_flow.py", line 179, in run
+    outer()
+  File "/prog_flow.py", line 175, in outer
+    inner()
+  File "/prog_flow.py", line 174, in inner
+    raise ValueError("inner failed")
+ValueError: inner failed

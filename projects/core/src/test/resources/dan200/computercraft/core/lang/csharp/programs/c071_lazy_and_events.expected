@@ -1,0 +1,7 @@
+False
+84
+True 1
+ping 1
+ping 2 True
+done
+--- stderr ---

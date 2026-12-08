@@ -1,0 +1,32 @@
+{
+  "parent": "computercraft:unleashed/root",
+  "display": {
+    "icon": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.bronze.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.bronze.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bronze": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "computercraft:bronze_ingot"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.2,
+  "ingredient": {
+    "item": "computercraft:tin_dust"
+  },
+  "result": "computercraft:tin_ingot"
+}

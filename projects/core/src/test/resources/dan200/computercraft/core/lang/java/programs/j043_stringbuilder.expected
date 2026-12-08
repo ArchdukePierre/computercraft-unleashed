@@ -1,0 +1,19 @@
+abc1x2.5true10null!? 20
+STA99RT-abc1x2.5true10null!?
+T-abc1x2.5true10null!?
+-abc1x2.5true10null!? b 5 12
+Z[REPL]c1x2.5true10null!?
+Z[REP|5
+PER[Z
+world hello HELLO WORLD
+   1   2   3
+   2   4   6
+   3   6   9
+[] true 0
+a12345
+-1 false
+>buffer! 8
+65 90
+1+2=3
+bcd
+--- stderr ---

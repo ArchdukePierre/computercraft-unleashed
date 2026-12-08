@@ -1,0 +1,32 @@
+{
+  "parent": "computercraft:unleashed/steel",
+  "display": {
+    "icon": {
+      "item": "computercraft:raw_uranium"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.uranium.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.uranium.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "uranium": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "computercraft:raw_uranium"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

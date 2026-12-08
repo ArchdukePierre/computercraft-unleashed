@@ -1,0 +1,48 @@
+{
+    "schemaVersion": 1,
+    "id": "computercraft",
+    "name": "ComputerCraft: Unleashed",
+    "version": "${version}",
+    "description": "An unofficial fork of CC: Tweaked. Computers and turtles that keep running when you walk away, code in Lua, Python, Ruby, Rust, Go, Java, C#, C or C++, and machines for them to run: solar and fusion power, a quantum processor, quantum links, a particle collider, force fields and an AR lens.",
+    "license": "ComputerCraft Public License (https://raw.githubusercontent.com/dan200/ComputerCraft/master/LICENSE)",
+    "icon": "unleashed_icon.png",
+    "authors": [
+        "Archduke"
+    ],
+    "contributors": [
+        "Daniel Ratcliffe (ComputerCraft)",
+        "SquidDev (CC: Tweaked)",
+        "Aaron Mills"
+    ],
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "dan200.computercraft.shared.ComputerCraft::init"
+        ],
+        "client": [
+            "dan200.computercraft.client.ComputerCraftClient::init"
+        ],
+        "jei_mod_plugin": [
+            "dan200.computercraft.client.integration.jei.JEIComputerCraft"
+        ],
+        "rei_client": [
+            "dan200.computercraft.client.integration.rei.REIComputerCraft"
+        ],
+        "emi": [
+            "dan200.computercraft.client.integration.emi.EMIComputerCraft"
+        ]
+    },
+    "mixins": [
+        "computercraft.fabric.mixins.json",
+        {
+            "config": "computercraft-client.fabric.mixins.json",
+            "environment": "client"
+        }
+    ],
+    "depends": {
+        "fabricloader": ">=0.14.21",
+        "fabric-api": ">=0.86.1",
+        "minecraft": "=1.20.1"
+    },
+    "accessWidener": "computercraft.accesswidener"
+}

@@ -1,0 +1,11 @@
+hello from goroutine
+sum of squares: 55
+got 0
+got 1
+got 2
+ticks: 2
+2 2
+full
+1 true
+2 true
+0 false

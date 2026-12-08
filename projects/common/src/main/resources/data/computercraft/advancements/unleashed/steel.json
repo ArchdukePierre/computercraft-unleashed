@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/bronze",
+  "display": {
+    "icon": {
+      "item": "computercraft:steel_ingot"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.steel.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.steel.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "steel": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "steel"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/core_generators.py", line 124, in <module>
+    print(next(calls))
+StopIteration

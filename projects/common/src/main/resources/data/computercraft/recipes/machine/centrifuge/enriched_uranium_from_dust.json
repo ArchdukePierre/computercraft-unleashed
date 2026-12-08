@@ -1,0 +1,16 @@
+{
+  "type": "computercraft:machine",
+  "machine": "centrifuge",
+  "inputs": [
+    {
+      "item": "computercraft:uranium_dust",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "computercraft:enriched_uranium",
+    "count": 1
+  },
+  "energy": 19200,
+  "time": 400
+}

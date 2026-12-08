@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: local variables referenced from a lambda expression must be final or effectively final
+        Runnable r = () -> counter++;
+                           ^
+1 error

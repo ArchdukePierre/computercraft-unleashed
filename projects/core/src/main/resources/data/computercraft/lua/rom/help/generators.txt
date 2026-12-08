@@ -1,0 +1,54 @@
+Generators make energy for a grid (and pass it to machines touching them). None of them start on their own.
+
+Boiler: burns furnace fuel from its slot, as fast as setBurnRate says, and boils water into steam for the Steam Turbine on top. It needs water source blocks touching it (each gives 25 mB a tick). Lava touching it adds free heat. peripheral.getType() returns "boiler".
+setBurnRate( rate ) - 0 (not burning) to 1 (40 mB of steam a tick, fuel used four times as fast as a furnace)
+getBurnRate(), getTemperature() - it boils at 100
+getSteamRate() - mB a tick
+getWaterSources(), getLavaSources()
+getFuel() - the fuel waiting, getBurnTime() - ticks left of what is burning
+
+Steam Turbine: sits on a Boiler, a Fission Reactor or another turbine and turns steam into energy, best at 1800 RPM. Steam it does not take is left for the turbine above it. peripheral.getType() returns "steam_turbine".
+setValve( value ) - 0 to 1: how much steam it takes, up to 500 mB a tick
+setLoad( value ) - 0 to 1: how hard the generator pulls. More load makes more energy and slows the rotor.
+getRotorSpeed(), getEfficiency(), getSteamRate(), getOutput()
+isTripped(), reset() - at 2200 RPM it trips and shuts its valve; reset once below 2000
+Hold 1800 RPM:
+  local turbine = peripheral.find("steam_turbine")
+  turbine.setValve(1)
+  local load = 0.1
+  while true do
+    if turbine.isTripped() then turbine.reset() end
+    load = math.max(0, math.min(1, load + (turbine.getRotorSpeed() - 1800) * 0.00002))
+    turbine.setLoad(load)
+    sleep(0.5)
+  end
+
+Wind Turbine: stands on a tower of Wind Turbine Tower blocks and is sized like a real one. Each blade is 0.55 times the hub's height above the foot of the tower, so a tower of 48 blocks carries a rotor 54 blocks across. A bigger rotor makes more power and turns slower. It needs at least one tower block so the blades clear the ground. For a giant (40 blocks or more), build the tower 3 by 3: it joins into one round tube, as real ones are. Only the height changes the power. peripheral.getType() returns "wind_turbine".
+The wind grows with height above the ground, and is stronger on high ground and in rain, with gusts in thunderstorms. Every block the blades sweep must be clear, and the space in front of the rotor as clear as you can make it.
+It is placed with its brake on. Above 1.3 times its rated speed the blades take damage; fully damaged, it stops until you use a turbine blade on it. In a storm, a program must turn the blades out of the wind.
+setBrake( on ), getBrake()
+setPitch( degrees ) - 0 catches all the wind, 90 none
+getWindSpeed(), getRotorSpeed(), getOutput(), getDamage(), isBroken(), getObstruction()
+getBladeLength() - in blocks, getRatedSpeed() - RPM at full power, getRatedPower() - FE a tick in a 12 m/s wind
+Never overspeed:
+  local wind = peripheral.find("wind_turbine")
+  wind.setBrake(false)
+  local pitch = 0
+  while true do
+    local over = wind.getRotorSpeed() / wind.getRatedSpeed() - 1
+    pitch = math.max(0, math.min(90, pitch + over * 20))
+    wind.setPitch(pitch)
+    sleep(0.5)
+  end
+
+Hydro Turbine: 6 FE a tick for each block of flowing water beside it, 12 for water falling onto it. peripheral.getType() returns "hydro_turbine".
+setGate( value ) - 0 to 1, getGate(), getFlow(), getOutput()
+
+RTG: steady energy from the decay heat of depleted fuel rods, 10 FE a tick each at first, fading over five days. It needs no program. peripheral.getType() returns "rtg".
+getOutput(), getFuelRods(), getFuelLeft()
+
+Battery Bank: holds 16,000,000 FE. On its "auto" setting it charges from spare grid power and gives it back when the generators fall short. peripheral.getType() returns "battery_bank".
+setMode( mode ) - "auto", "charge", "discharge" (also feeds machines touching it) or "off"
+getMode(), getFill(), getInputRate(), getOutputRate()
+
+Every generator also answers getEnergy() and getEnergyCapacity(). Events: turbine_trip (side, reason) and turbine_damaged (side, damage).

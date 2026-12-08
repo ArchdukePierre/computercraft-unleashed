@@ -1,0 +1,10 @@
+ann@example.com user=ann domain=example at 9
+bob@test.org user=bob domain=test at 26
+True False
+Contact: ann@example.com, bob@test.org; phone XXX-1234 or XXX-9876.
+a|b|c|d
+True 2024/03/15
+Hello World
+3 f0d
+False
+--- stderr ---

@@ -1,0 +1,31 @@
+TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)
+TypeError: can assign only bytes, buffers, or iterables of ints in range(0, 256)
+TypeError: cannot convert 'NoneType' object to bytearray
+TypeError: 'str' object cannot be interpreted as an integer
+TypeError: can't extend bytearray with int
+ValueError: byte must be in range(0, 256)
+TypeError: 'str' object cannot be interpreted as an integer
+ValueError: byte must be in range(0, 256)
+IndexError: bytearray index out of range
+IndexError: bytearray index out of range
+IndexError: bytearray index out of range
+IndexError: pop index out of range
+ValueError: byte must be in range(0, 256)
+ValueError: attempt to assign bytes of size 3 to extended slice of size 2
+TypeError: can't concat str to bytes
+TypeError: can't concat int to bytes
+TypeError: can't concat str to bytearray
+TypeError: can't concat str to bytearray
+TypeError: string argument without an encoding
+ValueError: negative count
+[b'a', b'b']
+[b'a', b'b c']
+[bytearray(b'a'), bytearray(b'b')]
+2
+TypeError: sequence item 0: expected a bytes-like object, str found
+ValueError: subsection not found
+bytearray(b'AB')
+ValueError: byte must be in range(0, 256)
+b'abc'
+False
+TypeError: '<' not supported between instances of 'bytes' and 'str'

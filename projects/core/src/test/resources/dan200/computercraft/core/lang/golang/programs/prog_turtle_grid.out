@@ -1,0 +1,8 @@
+error: unknown command 'X'
+at {4 1} facing 0 fuel 9 dug 3
+#####
+#***T
+#****
+#***#
+#####
+11 [1,1 1,2 1,3]

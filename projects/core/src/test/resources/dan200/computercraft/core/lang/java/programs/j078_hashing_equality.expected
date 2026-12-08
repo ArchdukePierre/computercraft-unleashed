@@ -1,0 +1,11 @@
+2 true 994 30817
+origin false
+true false true false
+true false true true
+99162322 0 1231 256 1073217536
+true true true
+true false dflt null true
+must not be null
+{a=[1, 4], b=[0, 2, 5], c=[3]}
+{be=20, not=1, to=2}
+--- stderr ---

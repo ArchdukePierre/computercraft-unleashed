@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "C": {
+      "item": "computercraft:cable"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "CCC",
+    "GGG"
+  ],
+  "result": {
+    "count": 3,
+    "item": "computercraft:fiber_cable"
+  },
+  "show_notification": true
+}

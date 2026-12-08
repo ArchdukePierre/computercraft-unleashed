@@ -1,0 +1,1 @@
+2:10: incompatible integer to pointer conversion initializing 'int *' with an expression of type 'int'

@@ -1,0 +1,18 @@
+{
+  "type": "computercraft:machine",
+  "machine": "arc_furnace",
+  "inputs": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "tag": "minecraft:coals"
+    }
+  ],
+  "output": {
+    "item": "computercraft:silicon",
+    "count": 1
+  },
+  "energy": 12800,
+  "time": 200
+}

@@ -1,0 +1,24 @@
+Point(x=1, y=2) Point(x=5, y=0) True True 1 Point(x: int, y: int = 0)
+x ['x', 'y'] {'x': 1, 'y': 2} (1, 2) Point(x=1, y=9) True
+True [Version(major=1, minor=2, tags=()), Version(major=1, minor=10, tags=())] True {Version(major=1, minor=2, tags=())}
+FrozenInstanceError: cannot assign to field 'major'
+Inventory(items=['apple', 'apple'], owner=None) Inventory(items=[], owner='bob') {'apple': 2} 2 ['items', 'counts', 'owner']
+Rect(w=2, h=3, area=6) Rect(w=4, h=6, area=24)
+Child(a=1, b='b', c=1.5) Child(a=1, b='x', c=2.5) {'a': 7, 'b': 'b', 'c': 1.5}
+Opts(verbose=False, level=3) Opts(verbose=False, level=1)
+TypeError: Opts.__init__() takes 1 positional argument but 2 were given
+TypeError: Point.__init__() missing 1 required positional argument: 'x'
+TypeError: non-default argument 'b' follows default argument
+ValueError: mutable default <class 'list'> for field a is not allowed: use default_factory
+Pair(left=1, right=0) Pair(left=1, right=2)
+Tree(value=1, children=[Tree(value=2, children=[]), Tree(value=3, children=[Tree(value=4, children=[])])])
+{'value': 1, 'children': [{'value': 2, 'children': []}, {'value': 3, 'children': [{'value': 4, 'children': []}]}]}
+on y axis at 5
+positional 1 2
+typing.List[int] typing.Dict[str, typing.List[int]] typing.Optional[int] typing.Union[int, str] typing.Tuple[int, ...] typing.Callable[[int], str]
+typing.Any True <class 'int'> typing.List (<class 'str'>, <class 'int'>)
+~T typing.List[~T] <class 'list'>
+2 [1] (~T,)
+Employee(name='guido', id=3) guido#3 ('name', 'id') {'id': 3} {'name': <class 'str'>, 'id': <class 'int'>}
+hi a hi a {'name': <class 'str'>, 'times': <class 'int'>, 'return': <class 'str'>} {'name': <class 'str'>, 'times': <class 'int'>, 'return': <class 'str'>}
+x True True

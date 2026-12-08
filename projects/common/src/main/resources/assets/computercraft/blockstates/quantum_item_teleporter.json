@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "facing=north,linked=false": {
+      "model": "computercraft:block/quantum_item_teleporter"
+    },
+    "facing=north,linked=true": {
+      "model": "computercraft:block/quantum_item_teleporter_linked"
+    },
+    "facing=east,linked=false": {
+      "model": "computercraft:block/quantum_item_teleporter",
+      "y": 90
+    },
+    "facing=east,linked=true": {
+      "model": "computercraft:block/quantum_item_teleporter_linked",
+      "y": 90
+    },
+    "facing=south,linked=false": {
+      "model": "computercraft:block/quantum_item_teleporter",
+      "y": 180
+    },
+    "facing=south,linked=true": {
+      "model": "computercraft:block/quantum_item_teleporter_linked",
+      "y": 180
+    },
+    "facing=west,linked=false": {
+      "model": "computercraft:block/quantum_item_teleporter",
+      "y": 270
+    },
+    "facing=west,linked=true": {
+      "model": "computercraft:block/quantum_item_teleporter_linked",
+      "y": 270
+    }
+  }
+}

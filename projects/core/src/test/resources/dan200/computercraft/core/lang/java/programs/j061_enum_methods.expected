@@ -1,0 +1,11 @@
+ADD + 10 0 ADD
+SUB - 4 1 SUB
+MUL * 21 2 MUL
+42
+No enum constant Main.Op.DIV
+{MERCURY=0, EARTH=1, MARS=2}
+[MERCURY, VENUS] [EARTH, MARS] 4
+-1 1
+red
+inner
+--- stderr ---

@@ -1,0 +1,97 @@
+python runs programs written in Python 3. The code is compiled to Lua and runs on the computer like any other program.
+
+Usage:
+python hello.py [args...] runs a file. The arguments are in sys.argv.
+python -c "print(1 + 2)" runs a line of code.
+python on its own starts an interactive prompt. Blank lines end a block, the up arrow brings back earlier lines, and exit() leaves.
+
+What works:
+The Python 3.10 language: classes, inheritance, properties, generators, closures, decorators, comprehensions, f-strings, match statements, exceptions with tracebacks, unlimited size integers and much more. Output and error messages are written to match real Python.
+Most of the standard library you would use on a computer: math, random, time, string, re, json, collections, itertools, functools, operator, heapq, bisect, copy, dataclasses, enum, typing, abc, statistics, fractions, textwrap, os, os.path, io, sys, types, contextlib, traceback, warnings, base64 and more.
+open() reads and writes files on the computer. Other .py files in the program's folder can be imported.
+
+The computer's APIs:
+Every API is a module with Python names: import turtle, then turtle.forward(). Names written in snake_case work too, so term.set_cursor_pos(1, 1) calls term.setCursorPos.
+The same modules are also in the cc package: from cc import os as ccos keeps CraftOS's os apart from Python's os.
+Several results come back as a tuple: x, y = term.get_size(). An event is always a tuple, even one without parameters: name, *params = ccos.pull_event()
+Lua tables become dicts and lists, and peripherals and windows become objects whose methods you can call.
+The lua module calls any Lua code: lua.call("print", "hi"), lua.globals, lua.eval("1 + 1").
+time.sleep() and input() wait the way CraftOS programs do, so other programs keep running.
+Long computations pause for a moment about once a second, so the computer does not stop them for running too long. Events that arrive meanwhile are kept for the program.
+
+Devices:
+from cc import Monitor gives a class for each kind of block: Monitor, Holoprojector, Printer, Speaker, DiskDrive, Modem, RedstoneRelay, Computer, CommandBlock, QuantumRelay, Workbench, Inventory, FluidStorage and EnergyStorage. They are also in the cc.devices module.
+Monitor.find() gives the first monitor, or None. Monitor.find_all() gives every one, and Monitor.wrap("right") the one with that side or name.
+Methods have snake_case names: mon.set_text_scale(0.5), x, y = mon.get_cursor_pos(), mon.write_at(2, 3, "Hi", colors.WHITE). mon.name() is the device's name, and mon.call("anyLuaMethod", ...) calls any method by its Lua name.
+inv.list() gives a dict of slot number to Item. item.name and item.count work, and so does item["displayName"].
+from cc import clipboard and from cc import disk work on every computer, from cc import commands on command computers and from cc import pocket on pocket computers.
+
+Events:
+from cc import pull_event. pull_event() waits for the next event and gives an Event with the event's fields by name: ev.side, ev.x and ev.y for monitor_touch, ev.key and ev.held for key, ev.ch for char, ev.channel, ev.reply_channel and ev.message for modem_message. ev.name is the event's name and ev.values its values.
+pull_event("monitor_touch") waits for that event only. Ctrl+T stops the program. pull_event_raw() gives Ctrl+T as a "terminate" event instead, so the program must stop itself.
+ccos.pull_event() still gives a tuple, as before.
+
+A monitor which marks where it is touched:
+from cc import Monitor, pull_event, colors
+mon = Monitor.find()
+mon.set_text_scale(0.5)
+mon.clear()
+mon.write_at(1, 1, "Touch me", colors.YELLOW)
+while True:
+    ev = pull_event("monitor_touch")
+    if ev.side == mon.name():
+        mon.write_at(ev.x, ev.y, "X")
+
+Strings are bytes, so a drawing character is written as one byte, such as "\x8c".
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines have classes too: SolarPanel, Capacitor, FusionReactor, QuantumProcessor, QuantumLink, ParticleCollider, FieldGenerator and ArController. CapacitorBank and ARController are other names for two of them.
+A method which can fail gives two values: ok, why = reactor.ignite(). Tables come back as records, so qp.run("h 0; cx 0 1; measure").measurements and link.get_partner().dimension work.
+Their events have named fields: ev.reason for fusion_quench and field_failed, ev.fuel for fusion_low_fuel, ev.message for quantum_message, ev.result for collision, and ev.player and ev.wearing for ar_viewer.
+
+A fusion reactor with its readings on an AR lens:
+from cc import FusionReactor, ArController, pull_event
+from cc import os as ccos
+reactor = FusionReactor.find()
+hud = ArController.find()
+hud.clear()
+bar = hud.add_bar(10, 10, 160, 10, 0, 0x33CC33)
+label = hud.add_text(10, 24, "Reactor", 0xFFFFFF)
+ok, why = reactor.ignite()
+hud.set_text(label, "Lit" if ok else why)
+ccos.start_timer(1)
+while ok:
+    ev = pull_event()
+    if ev.name == "timer":
+        hud.set_value(bar, reactor.get_stability())
+        hud.set_text(label, f"{reactor.get_temperature():.0f} million K")
+        ccos.start_timer(1)
+    elif ev.name == "fusion_quench":
+        hud.set_text(label, "Stopped: " + ev.reason)
+        ok = False
+
+The power, factory and lighting blocks have classes too: Boiler, SteamTurbine, WindTurbine, HydroTurbine, FissionReactor, Rtg, BatteryBank, GridInterface, Lamp, Machine and Centrifuge. RTG is another name for Rtg. Machine finds every electric furnace, crusher, arc furnace and centrifuge, and a Centrifuge has every Machine method too.
+A Grid Interface next to the computer adds every device on its cables to peripheral.getNames(), with names like lamp_0, so Lamp.find_all() finds every lamp on the grid. A turbine's load is its generator field: more load slows the rotor.
+Their events have named fields: ev.reason for turbine_trip, reactor_alarm, reactor_scram and machine_done, ev.made for machine_done, and ev.damage for turbine_damaged.
+
+Every lamp on at brightness 12, and a steam turbine held near 1800 RPM:
+from cc import Lamp, SteamTurbine, pull_event
+from cc import os as ccos
+for lamp in Lamp.find_all():
+    lamp.set_brightness(12)
+    lamp.set_on(True)
+turbine = SteamTurbine.find()
+turbine.set_valve(1)
+load = turbine.get_load()
+ccos.start_timer(1)
+while True:
+    ev = pull_event()
+    if ev.name == "timer":
+        load = min(1, max(0, load + (turbine.get_rotor_speed() - 1800) / 2000))
+        turbine.set_load(load)
+        ccos.start_timer(1)
+    elif ev.name == "turbine_trip" and ev.side == turbine.name():
+        turbine.reset()
+
+What is missing:
+async and await, threads, and modules that need a real operating system (sockets, subprocess, ctypes). Strings are made of bytes, so characters outside the computer's character set behave differently from real Python.

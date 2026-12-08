@@ -1,0 +1,109 @@
+rust runs a program written in Rust.
+
+Usage: rust <file> [arguments]
+
+The file is checked first, the way rustc checks it. Mistakes are shown with the line and a marker under the place, and the program does not run until they are fixed. You can also type the file name on its own: the shell runs .rs files with rust.
+
+Example:
+  edit hello.rs
+  rust hello.rs
+
+What works
+Most of everyday Rust: structs, enums, traits, generics, closures, iterators, pattern matching, ? on Option and Result, modules, impl Trait, trait objects, String and &str, Vec, HashMap, HashSet, BTreeMap, BTreeSet, VecDeque, BinaryHeap, Rc, RefCell, Cell, Box, format! with widths and precision, {:?} and {:#?}, panics with Rust's messages, and integer overflow checks.
+
+Numbers: i64, u64, i128 and u128 are exact. Integer overflow stops the program with Rust's message, as a debug build does.
+
+Input and files: std::io::stdin().read_line reads a line typed on the computer. std::fs reads and writes the computer's files. std::env::args gives the program's arguments.
+
+The computer
+The cc crate talks to the computer:
+  use cc::{term, colours, os, redstone, peripheral};
+  term::set_text_colour(colours::LIME);
+  term::write("Hello");
+  let (width, height) = term::size();
+  redstone::set_output("back", true);
+  os::sleep(0.5);
+  let (event, values) = os::pull_event();
+  let names = peripheral::names();
+  let result = peripheral::call("left", "getItemDetail", vec![cc::Value::from(1)]);
+
+Turtles, modems and GPS:
+  use cc::{turtle, rednet, gps};
+  if turtle::detect() { turtle::dig(); }
+  if !turtle::forward() { turtle::turn_left(); }
+  if let Some(item) = turtle::item_detail(1) { println!("{} x{}", item.name, item.count); }
+  rednet::open("left");
+  rednet::send(5, "hello");
+  let (sender, message) = rednet::receive();
+  let position = gps::locate(2.0);
+Turtle actions return whether they worked. cc::keys has the key codes the key event gives.
+
+cc::call runs any Lua function of the computer by its name and gives back every value it returns:
+  let results = cc::call("turtle.getItemSpace", vec![cc::Value::from(1)]);
+
+Devices
+Every block you can attach has its own type: Monitor, Holoprojector, Printer, Speaker, DiskDrive, Modem, RedstoneRelay, Computer, CommandBlock, QuantumRelay, Workbench, Inventory, FluidStorage and EnergyStorage. Each has find() (the first one the computer can see, next to it or through a wired modem), find_all() and wrap("right"), all giving None when there is none, plus name() and call("anyLuaMethod", args).
+  use cc::{Monitor, colours};
+  let mon = Monitor::find().expect("no monitor");
+  mon.set_text_scale(0.5);
+  let (w, h) = mon.size();
+  mon.write_at(2, 2, "Hello", colours::YELLOW, colours::BLACK);
+  mon.set_palette_colour(colours::BLACK, 0x120B0E);
+Methods are the Lua ones in snake_case, without get_: size(), cursor_pos(), ink_level(), item_detail(3). Optional arguments are Options: speaker.play_note("harp", Some(1.0), None), chest.push_items("left", 1, None, None). Inventories give Item { name, count } and list() gives every filled slot. Monitors draw one row quickly with blit. Monitor text is bytes: keep to plain ASCII, or the computer's own characters.
+cc::commands, cc::pocket, cc::clipboard and cc::disk cover the command computer, the pocket computer's back slot, the clipboard and disks.
+
+Events
+cc::pull_event() waits for the next event and gives a cc::Event to match on:
+  match cc::pull_event() {
+      cc::Event::MonitorTouch { side, x, y } => println!("{} {} {}", side, x, y),
+      cc::Event::Key { key, .. } if key == cc::keys::ENTER => break,
+      _ => {}
+  }
+Ctrl+T stops the program as usual. cc::pull_event_raw() gives Event::Terminate instead, and cc::pull_event_named("timer") waits for one kind. Events without a case of their own come as Event::Other { name, values }. os::pull_event still gives the name and values as before.
+
+Unleashed machines
+The ComputerCraft: Unleashed machines have types too: SolarPanel, Capacitor, FusionReactor, QuantumProcessor, QuantumLink, ParticleCollider, FieldGenerator and ArController, with find(), find_all() and wrap() like the rest. Energy is in FE, as an i64. This keeps a fusion reactor burning and shows how it is doing on an AR lens:
+  use cc::{ArController, FusionReactor};
+  let reactor = FusionReactor::find().expect("no reactor");
+  let ar = ArController::find().expect("no AR controller");
+  let (ok, why) = reactor.ignite();
+  if !ok { println!("{:?}", why); return; }
+  let label = ar.add_text(10.0, 10.0, "Reactor", Some(0xFF8800), None);
+  let bar = ar.add_bar(10.0, 22.0, 120.0, 6.0, 0.0, None, None);
+  loop {
+      let field = reactor.required_field() + 0.08;
+      reactor.set_field_strength(if field > 1.0 { 1.0 } else { field });
+      reactor.set_heating(if reactor.temperature() < 140.0 { 1.0 } else { 0.0 });
+      reactor.set_injection_rate(if reactor.density() < 0.55 { 1.0 } else { 0.3 });
+      ar.set_text(label, &format!("Reactor {:.0} FE/t", reactor.net_output()));
+      ar.set_value(bar, reactor.stability());
+      cc::os::sleep(0.5);
+  }
+The quantum processor runs gates one at a time or a whole circuit: qpu.run("h 0; cnot 0 1; measure") gives a CircuitResult with the measurements and the number of gates. On the AR controller, move is called move_to, since move is a Rust keyword. Their events: FusionIgnited, FusionQuench { reason }, FusionLowFuel { fuel }, QuantumMessage { message }, Collision (then ask the collider for last_collision()), FieldFailed { reason } and ArViewer { player, wearing }, each with its side.
+
+Power, factories and lamps
+Part 2 adds Boiler, SteamTurbine, WindTurbine, HydroTurbine, FissionReactor, Rtg, BatteryBank, GridInterface, Lamp, Machine (an electric furnace, crusher or arc furnace) and Centrifuge. Nothing runs until a program tells it to. A Grid Interface next to the computer makes every machine and lamp on its cables a peripheral, so Lamp::find_all() finds them all by their grid names (lamp_0, lamp_1 ...). This turns every lamp on and holds a steam turbine near 1800 RPM:
+  use cc::{Lamp, SteamTurbine};
+  for lamp in Lamp::find_all() {
+      lamp.set_brightness(12);
+      lamp.set_on(true);
+  }
+  let turbine = SteamTurbine::find().expect("no steam turbine");
+  turbine.set_valve(1.0);
+  let mut load = 0.1;
+  loop {
+      if turbine.is_tripped() { turbine.reset(); }
+      load += (turbine.rotor_speed() - 1800.0) * 0.00002;
+      if load < 0.0 { load = 0.0; }
+      if load > 1.0 { load = 1.0; }
+      turbine.set_load(load);
+      cc::os::sleep(0.5);
+  }
+A factory starts with machine.start(Some(16)) (or None to run until its input runs out) and says why it stopped in a MachineDone { made, reason } event. The fission reactor's fuel() gives each FuelRod { slot, burnup }. Their events: TurbineTrip { reason }, TurbineDamaged { damage }, ReactorAlarm { reason }, ReactorScram { reason }, MachineDone { made, reason } and CentrifugeCrash, each with its side.
+
+The rand crate gives random numbers:
+  use rand::Rng;
+  let n = rand::thread_rng().gen_range(1..=6);
+
+What does not work
+There is no borrow checker and no lifetime checking, so some programs rustc refuses will run here. Macros you write yourself (macro_rules!), unsafe code, threads, async and crates other than std, cc and rand are not available. HashMap keeps keys in the order you added them, where Rust promises no order at all. Floating point numbers cannot be negative zero. A const generic parameter (const N: usize) can be used in types, but not as a value in the code. Drop runs when a variable goes out of scope and when you call drop(x), but not for temporary values or for a variable that is moved only some of the time, so Rc::strong_count can be higher than in Rust. RefCell does not check borrows while the program runs.

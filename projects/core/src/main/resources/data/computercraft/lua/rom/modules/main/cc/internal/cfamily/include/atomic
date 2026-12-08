@@ -1,0 +1,103 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <type_traits>
+namespace std {
+enum class memory_order : int { relaxed, consume, acquire, release, acq_rel, seq_cst };
+inline constexpr memory_order memory_order_relaxed = memory_order::relaxed;
+inline constexpr memory_order memory_order_consume = memory_order::consume;
+inline constexpr memory_order memory_order_acquire = memory_order::acquire;
+inline constexpr memory_order memory_order_release = memory_order::release;
+inline constexpr memory_order memory_order_acq_rel = memory_order::acq_rel;
+inline constexpr memory_order memory_order_seq_cst = memory_order::seq_cst;
+inline void atomic_thread_fence(memory_order) noexcept {}
+template <class T> struct atomic {
+    T _M_v;
+    static constexpr bool is_always_lock_free = true;
+    constexpr atomic() noexcept : _M_v() {}
+    constexpr atomic(T v) noexcept : _M_v(v) {}
+    atomic(const atomic&) = delete;
+    atomic& operator=(const atomic&) = delete;
+    T operator=(T v) noexcept {
+        _M_v = v;
+        return v;
+    }
+    bool is_lock_free() const noexcept { return true; }
+    void store(T v, memory_order = memory_order_seq_cst) noexcept { _M_v = v; }
+    T load(memory_order = memory_order_seq_cst) const noexcept { return _M_v; }
+    operator T() const noexcept { return _M_v; }
+    T exchange(T v, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = v;
+        return old;
+    }
+    bool compare_exchange_strong(T& expected, T desired, memory_order = memory_order_seq_cst, memory_order = memory_order_seq_cst) noexcept {
+        if (_M_v == expected) {
+            _M_v = desired;
+            return true;
+        }
+        expected = _M_v;
+        return false;
+    }
+    bool compare_exchange_weak(T& expected, T desired, memory_order o = memory_order_seq_cst, memory_order f = memory_order_seq_cst) noexcept {
+        return compare_exchange_strong(expected, desired, o, f);
+    }
+    T fetch_add(T d, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = _M_v + d;
+        return old;
+    }
+    T fetch_sub(T d, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = _M_v - d;
+        return old;
+    }
+    T fetch_and(T d, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = _M_v & d;
+        return old;
+    }
+    T fetch_or(T d, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = _M_v | d;
+        return old;
+    }
+    T fetch_xor(T d, memory_order = memory_order_seq_cst) noexcept {
+        T old = _M_v;
+        _M_v = _M_v ^ d;
+        return old;
+    }
+    T operator++() noexcept { return ++_M_v; }
+    T operator++(int) noexcept { return _M_v++; }
+    T operator--() noexcept { return --_M_v; }
+    T operator--(int) noexcept { return _M_v--; }
+    T operator+=(T d) noexcept { return _M_v += d; }
+    T operator-=(T d) noexcept { return _M_v -= d; }
+    T operator&=(T d) noexcept { return _M_v &= d; }
+    T operator|=(T d) noexcept { return _M_v |= d; }
+    T operator^=(T d) noexcept { return _M_v ^= d; }
+    void wait(T, memory_order = memory_order_seq_cst) const noexcept {}
+    void notify_one() noexcept {}
+    void notify_all() noexcept {}
+};
+struct atomic_flag {
+    bool _M_v = false;
+    constexpr atomic_flag() noexcept {}
+    bool test_and_set(memory_order = memory_order_seq_cst) noexcept {
+        bool old = _M_v;
+        _M_v = true;
+        return old;
+    }
+    bool test(memory_order = memory_order_seq_cst) const noexcept { return _M_v; }
+    void clear(memory_order = memory_order_seq_cst) noexcept { _M_v = false; }
+};
+typedef atomic<bool> atomic_bool;
+typedef atomic<char> atomic_char;
+typedef atomic<int> atomic_int;
+typedef atomic<unsigned int> atomic_uint;
+typedef atomic<long> atomic_long;
+typedef atomic<unsigned long> atomic_ulong;
+typedef atomic<long long> atomic_llong;
+typedef atomic<unsigned long long> atomic_ullong;
+typedef atomic<unsigned long> atomic_size_t;
+}

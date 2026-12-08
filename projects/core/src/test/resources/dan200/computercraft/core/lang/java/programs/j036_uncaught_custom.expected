@@ -1,0 +1,5 @@
+valid 5
+--- stderr ---
+Exception in thread "main" Main$ValidationException: age must be >= 0, got -2
+	at Main.validate(Main.java:10)
+	at Main.main(Main.java:17)

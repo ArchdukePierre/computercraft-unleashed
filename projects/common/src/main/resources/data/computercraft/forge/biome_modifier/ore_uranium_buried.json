@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": "computercraft:ore_uranium_buried",
+  "step": "underground_ores"
+}

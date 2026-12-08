@@ -1,0 +1,20 @@
+built engine
+built wheels
+built radio
+machine ready
+machine scrapped
+removed radio
+removed wheels
+removed engine
+--
+built engine
+built wheels
+removed wheels
+removed engine
+caught: cannot build radio
+--
+built engine
+built wheels
+removed wheels
+removed engine
+caught again: cannot build radio

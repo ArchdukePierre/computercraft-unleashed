@@ -1,0 +1,21 @@
+The AR Controller draws on the view of everyone wearing an AR Lens linked to it, anywhere on the server. Use a lens on the controller to link it, then wear it. peripheral.getType() returns "ar_controller".
+
+The canvas is 480 by 270 whatever the screen size, 0, 0 at the top left. Colours are numbers like 0xFF5555. Each add function returns an id to change or remove that element later.
+addText( x, y, text, colour, scale )
+addRect( x, y, width, height, colour, alpha )
+addLine( x1, y1, x2, y2, colour )
+addBar( x, y, width, height, value, colour, background ) - value from 0 to 1
+setText( id, text ), setValue( id, value ), setColour( id, colour ), move( id, x, y )
+remove( id ), clear()
+setVisible( on ), isVisible()
+getPlayers() - who is wearing a linked lens
+getSize(), getElementCount()
+
+An "ar_viewer" event comes when someone puts a linked lens on or takes it off.
+
+local ar = peripheral.find("ar_controller")
+local bar = ar.addBar(10, 10, 120, 8, 0)
+while true do
+  ar.setValue(bar, os.time() / 24)
+  sleep(1)
+end

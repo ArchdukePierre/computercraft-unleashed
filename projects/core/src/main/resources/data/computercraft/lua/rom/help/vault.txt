@@ -1,0 +1,11 @@
+vault finds anything in your storage and takes it.
+
+On a computer next to a Vault Core, what you take goes into the chest on top of the core. On a pocket computer with a Vault Link, it goes straight into your inventory, from anywhere.
+
+Type a few letters of an item's name to find it. Up and Down pick an item, Enter takes a stack, Tab takes one. Press Ctrl for the menu: Put away (empties the chest on top of the core into storage) or Link (tunes your Vault Link to the nearest Vault Core of yours).
+
+A Vault Core keeps a list of everything in the chests, barrels and shulker boxes within 16 blocks. Moving an item costs 1 FE; a delivery to your pocket costs more the further away you are.
+
+Programs use the same functions: find, list, count, take, pull, store and deliver. Read rom/programs/vault.lua: it is written to be copied and changed.
+
+Usage: vault

@@ -1,0 +1,7 @@
+fig date kiwi pear plum apple banana
+fig banana 7
+fig,date,kiwi,pear,plum,apple,banana
+banana apple plum pear kiwi date fig
+banana apple date fig kiwi plum pear
+bdac
+--- stderr ---

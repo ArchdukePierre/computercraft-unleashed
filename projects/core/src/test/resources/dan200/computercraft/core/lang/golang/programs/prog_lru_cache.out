@@ -1,0 +1,7 @@
+[c=3 b=2 a=1]
+1 true [a=1 c=3 b=2]
+evicted "b"
+[d=4 a=1 c=3]
+false true [c=30 d=4 a=1]
+evicted "a", len 3
+[e=5 c=30 d=4]

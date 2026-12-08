@@ -1,0 +1,31 @@
+{
+  "parent": "computercraft:unleashed/solar",
+  "display": {
+    "icon": {
+      "item": "computercraft:capacitor_bank"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.capacitor.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.capacitor.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "capacitor": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "computercraft:capacitor_bank"
+          }
+        ]
+      }
+    }
+  }
+}

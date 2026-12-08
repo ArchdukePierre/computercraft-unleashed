@@ -1,0 +1,2 @@
+crash_assert: crash_assert.c:5: checked: Assertion 'x > 0 && "x must be positive"' failed.
+Aborted

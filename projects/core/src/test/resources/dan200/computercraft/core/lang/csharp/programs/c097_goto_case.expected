@@ -1,0 +1,11 @@
+0: zero+two
+1: one+other
+2: two
+3: three+one+other
+4: other
+113 112 100 0
+low high high
+122
+big 5
+string case
+--- stderr ---

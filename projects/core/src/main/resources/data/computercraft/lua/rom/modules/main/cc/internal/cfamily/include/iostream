@@ -1,0 +1,35 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <ios>
+#include <ostream>
+#include <istream>
+namespace std {
+class __stdout_buf : public streambuf {
+public:
+    void __write(const char* s, size_t n) override { fwrite(s, 1, n, stdout); }
+    void __flush() override { fflush(stdout); }
+};
+class __stderr_buf : public streambuf {
+public:
+    void __write(const char* s, size_t n) override { fwrite(s, 1, n, stderr); }
+    void __flush() override { fflush(stderr); }
+};
+class __stdin_buf : public streambuf {
+public:
+    int __getc() override { return getchar(); }
+    int __peekc() override {
+        int c = getchar();
+        if (c != -1) ungetc(c, stdin);
+        return c;
+    }
+    void __ungetc(int c) override { ungetc(c, stdin); }
+};
+inline __stdout_buf __cout_buf;
+inline __stderr_buf __cerr_buf;
+inline __stdin_buf __cin_buf;
+inline ostream cout(&__cout_buf);
+inline ostream cerr(&__cerr_buf);
+inline ostream clog(&__cerr_buf);
+inline istream cin(&__cin_buf);
+}

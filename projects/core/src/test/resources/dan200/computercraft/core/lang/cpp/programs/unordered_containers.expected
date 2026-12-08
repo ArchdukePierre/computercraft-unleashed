@@ -1,0 +1,11 @@
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 
+buckets 64 size 20
+apple=1 cherry=3 banana=2 date=4 
+10 8
+apple cherry date 
+100 256129 512 0.195312
+3 3 3 1 1 2 | 3
+one two three five four 
+11831194018420276491
+10203658981158674303 12291987159633788032
+caught invalid unordered_map<K, T> key

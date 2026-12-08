@@ -1,0 +1,12 @@
+'a' Ltrue Ufalse Dfalse Nfalse Sfalse Pfalse Gtrue
+'Z' Ltrue Utrue Dfalse Nfalse Sfalse Pfalse Gtrue
+'5' Lfalse Ufalse Dtrue Ntrue Sfalse Pfalse Gtrue
+' ' Lfalse Ufalse Dfalse Nfalse Strue Pfalse Gtrue
+'!' Lfalse Ufalse Dfalse Nfalse Sfalse Ptrue Gtrue
+'é' Ltrue Ufalse Dfalse Nfalse Sfalse Pfalse Gtrue
+'世' Ltrue Ufalse Dfalse Nfalse Sfalse Pfalse Gtrue
+'Ⅻ' Lfalse Ufalse Dfalse Ntrue Sfalse Pfalse Gtrue
+'\t' Lfalse Ufalse Dfalse Nfalse Strue Pfalse Gfalse
+ǅ Ǆ true
+true false
+a K true

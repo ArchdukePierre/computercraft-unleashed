@@ -1,0 +1,54 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <stddef.h>
+#include <array>
+#include <type_traits>
+#include <bits/iterator_base.h>
+namespace std {
+inline constexpr size_t dynamic_extent = (size_t)-1;
+template <class T, size_t E = dynamic_extent> class span {
+    T* _M_p;
+    size_t _M_n;
+public:
+    typedef T element_type;
+    typedef remove_cv_t<T> value_type;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef T* pointer;
+    typedef T& reference;
+    typedef T* iterator;
+    typedef std::reverse_iterator<T*> reverse_iterator;
+    static constexpr size_t extent = E;
+    constexpr span() noexcept : _M_p(nullptr), _M_n(0) {}
+    constexpr span(T* p, size_t n) : _M_p(p), _M_n(n) {}
+    constexpr span(T* first, T* last) : _M_p(first), _M_n(last - first) {}
+    template <size_t N> constexpr span(T (&a)[N]) noexcept : _M_p(a), _M_n(N) {}
+    template <class U, size_t N> constexpr span(array<U, N>& a) noexcept : _M_p(a.data()), _M_n(N) {}
+    template <class U, size_t N> constexpr span(const array<U, N>& a) noexcept : _M_p(a.data()), _M_n(N) {}
+    template <class C, class = enable_if_t<!is_array_v<remove_cvref_t<C>> && !is_same_v<remove_cvref_t<C>, span>, decltype(declval<C&>().data())>>
+    constexpr span(C&& c) : _M_p(c.data()), _M_n(c.size()) {}
+    template <class U, size_t N2> constexpr span(const span<U, N2>& s) noexcept : _M_p(s.data()), _M_n(s.size()) {}
+    constexpr span(const span&) noexcept = default;
+    constexpr span& operator=(const span&) noexcept = default;
+    constexpr iterator begin() const noexcept { return _M_p; }
+    constexpr iterator end() const noexcept { return _M_p + _M_n; }
+    constexpr reverse_iterator rbegin() const noexcept { return reverse_iterator(end()); }
+    constexpr reverse_iterator rend() const noexcept { return reverse_iterator(begin()); }
+    constexpr T& front() const { return _M_p[0]; }
+    constexpr T& back() const { return _M_p[_M_n - 1]; }
+    constexpr T& operator[](size_t i) const { return _M_p[i]; }
+    constexpr T* data() const noexcept { return _M_p; }
+    constexpr size_t size() const noexcept { return _M_n; }
+    constexpr size_t size_bytes() const noexcept { return _M_n * sizeof(T); }
+    constexpr bool empty() const noexcept { return _M_n == 0; }
+    constexpr span<T> first(size_t n) const { return span<T>(_M_p, n); }
+    constexpr span<T> last(size_t n) const { return span<T>(_M_p + _M_n - n, n); }
+    constexpr span<T> subspan(size_t off, size_t n = dynamic_extent) const { return span<T>(_M_p + off, n == dynamic_extent ? _M_n - off : n); }
+};
+template <class T, size_t N> span(T (&)[N]) -> span<T, N>;
+template <class T, size_t N> span(array<T, N>&) -> span<T, N>;
+template <class T, size_t N> span(const array<T, N>&) -> span<const T, N>;
+template <class C> span(C&) -> span<typename C::value_type>;
+template <class C> span(const C&) -> span<const typename C::value_type>;
+}

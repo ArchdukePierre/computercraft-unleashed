@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(4,28): error CS0115: 'Dog.Sound()': no suitable method found to override

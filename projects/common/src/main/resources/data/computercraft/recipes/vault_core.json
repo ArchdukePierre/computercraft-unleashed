@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "RKR",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:vault_core"
+  },
+  "show_notification": true
+}

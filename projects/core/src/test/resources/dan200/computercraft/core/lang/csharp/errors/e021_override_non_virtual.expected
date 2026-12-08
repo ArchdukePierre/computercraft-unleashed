@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(4,28): error CS0506: 'Dog.Sound()': cannot override inherited member 'Animal.Sound()' because it is not marked virtual, abstract, or override

@@ -1,0 +1,7 @@
+Int32:1 Int64:2 Double:3.5 Single:4.5 Char:x Boolean:True String:s Decimal:5 Byte:6 Int16:7 UInt32:8 UInt64:9 
+84 True False True False
+4
+1 1
+59 4 3
+null object
+--- stderr ---

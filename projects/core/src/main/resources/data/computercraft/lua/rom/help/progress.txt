@@ -1,0 +1,22 @@
+The machines come in four tiers. Each tier needs the metals of the one before it, and each machine is built around the casing of its tier. Type "help materials" for where each ore is found.
+
+Tier 1, bronze and steam. Mine copper, iron and tin. Make bronze, then basic casings.
+Boiler and Steam Turbine: about 100 FE a tick for each boiler burning coal.
+Hydro Turbine: a small free trickle from moving water.
+Copper Cable, Grid Interface and Capacitor Bank: carry, switch and store the power.
+Electric Furnace (32 FE a tick) and Crusher (two dusts from each ore).
+Light bulbs and lamps need tungsten filaments: find tungsten with an iron pickaxe.
+
+Tier 2, steel and silicon. The Arc Furnace, with tungsten electrodes, makes steel, silicon and graphite. Steel plates and lead plates make advanced casings.
+Wind Turbine: sized from its tower of steel. A short tower gives a few FE a tick; a 48-block giant gives over a thousand in a good wind.
+Photovoltaic Panel: up to 40 FE a tick each in full sun.
+Battery Bank, Centrifuge, RTG, Field Generator, AR Controller and Light Panels.
+
+Tier 3, the atom. Tungsten and steel make reinforced casings. Enrich uranium in the centrifuge.
+Fission Reactor: thousands of FE a tick through steam turbines, if your program keeps it cool.
+Quantum Processor, Quantum Link and the Particle Collider.
+
+Tier 4, fusion. Exotic matter from the collider makes superconducting cable, and the cable makes field coils.
+Fusion Reactor: tens of thousands of FE a tick, while your program holds the plasma steady.
+
+Machines use energy only while they work: an Electric Furnace 32 FE a tick, a Crusher 24, a Centrifuge 48, an Arc Furnace about 64. A lamp uses a little while it is lit.

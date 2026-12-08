@@ -1,0 +1,15 @@
+nil
+integer 3 (int)
+integer 4 (int64)
+empty string
+string go
+error bad
+stringer T!
+slice of 2
+other float64
+other struct {}
+A B B C
+int two
+big 10
+fell through
+n = 4

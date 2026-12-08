@@ -1,0 +1,11 @@
+10
+1234
+[a b c]
+[-1 2.5]
+4 true false
+b a 2
+#1, #2, #3
+42 <nil>
+{0 nope}
+4.5 x
+*main.Set[int] main.List[string]

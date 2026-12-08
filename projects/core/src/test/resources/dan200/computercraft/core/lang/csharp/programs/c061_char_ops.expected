@@ -1,0 +1,7 @@
+2 8 3 4
+hELLO, wORLD! 123
+65 a 195 Z
+y Y True True
+cba a+b+c
+8 9 False
+--- stderr ---

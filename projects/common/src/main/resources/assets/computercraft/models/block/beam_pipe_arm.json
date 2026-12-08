@@ -1,0 +1,70 @@
+{
+    "parent": "block/block",
+    "textures": {
+        "particle": "computercraft:block/beam_pipe",
+        "case": "computercraft:block/beam_pipe",
+        "beam": "computercraft:block/beam_pipe_beam"
+    },
+    "elements": [
+        {
+            "name": "flange",
+            "from": [4, 4, 0],
+            "to": [12, 12, 1],
+            "faces": {
+                "down": {"uv": [3, 0, 4, 1], "texture": "#case"},
+                "up": {"uv": [2, 0, 3, 1], "texture": "#case"},
+                "north": {"uv": [0, 8, 8, 16], "texture": "#case", "cullface": "north"},
+                "south": {"uv": [0, 8, 8, 16], "texture": "#case"},
+                "west": {"uv": [2, 0, 3, 1], "texture": "#case"},
+                "east": {"uv": [3, 0, 4, 1], "texture": "#case"}
+            }
+        },
+        {
+            "name": "rail_dw",
+            "from": [5, 5, 1],
+            "to": [7, 7, 5],
+            "faces": {"down": {"uv": [1, 0, 2, 1], "texture": "#case"}, "west": {"uv": [0, 0, 1, 1], "texture": "#case"}}
+        },
+        {
+            "name": "rail_de",
+            "from": [9, 5, 1],
+            "to": [11, 7, 5],
+            "faces": {"down": {"uv": [1, 0, 2, 1], "texture": "#case"}, "east": {"uv": [1, 0, 2, 1], "texture": "#case"}}
+        },
+        {
+            "name": "rail_uw",
+            "from": [5, 9, 1],
+            "to": [7, 11, 5],
+            "faces": {"up": {"uv": [0, 0, 1, 1], "texture": "#case"}, "west": {"uv": [0, 0, 1, 1], "texture": "#case"}}
+        },
+        {
+            "name": "rail_ue",
+            "from": [9, 9, 1],
+            "to": [11, 11, 5],
+            "faces": {"up": {"uv": [0, 0, 1, 1], "texture": "#case"}, "east": {"uv": [1, 0, 2, 1], "texture": "#case"}}
+        },
+        {
+            "name": "slot_v",
+            "from": [7, 5, 1],
+            "to": [9, 11, 5],
+            "faces": {"down": {"uv": [0, 0, 2, 4], "texture": "#beam"}, "up": {"uv": [0, 4, 2, 0], "texture": "#beam"}}
+        },
+        {
+            "name": "slot_h",
+            "from": [5, 7, 1],
+            "to": [11, 9, 5],
+            "faces": {
+                "west": {"uv": [2, 0, 0, 4], "texture": "#beam", "rotation": 90},
+                "east": {"uv": [2, 4, 0, 0], "texture": "#beam", "rotation": 90}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+        "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+        "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+        "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+        "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]}
+    }
+}

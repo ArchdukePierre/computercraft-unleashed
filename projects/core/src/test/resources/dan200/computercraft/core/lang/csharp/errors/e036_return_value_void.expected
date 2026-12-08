@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(5,9): error CS0127: Since 'Program.Main()' returns void, a return keyword must not be followed by an object expression

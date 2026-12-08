@@ -1,0 +1,9 @@
+{<nil> map[] [] <nil> <nil> <nil> <nil>}
+{P:<nil> M:map[] L:[] E:<nil> F:<nil> C:<nil> I:<nil>}
+[] map[] 0 0
+[]int(nil) map[string]int(nil)
+[]int{} map[string]int{}
+<nil> true
+x x
+true true true
+false <nil>

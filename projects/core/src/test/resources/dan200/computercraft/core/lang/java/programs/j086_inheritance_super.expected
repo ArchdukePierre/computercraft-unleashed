@@ -1,0 +1,11 @@
+Savings[1000, 1000.00] withdraw 120: true -> Savings[1000, 880.00]
+Checking[1001, 100.00] overdraft=50.0 withdraw 120: true -> Checking[1001, -20.00] overdraft=50.0
+Account[1002, 10.00] withdraw 120: false -> Account[1002, 10.00]
+Savings[1000, 905.50] interest 4.5275
+Checking[1001, 5.50] overdraft=50.0 interest 0.0000
+Account[1002, 35.50] interest 0.0000
+amount must be positive
+checking 50.0
+true
+true
+--- stderr ---

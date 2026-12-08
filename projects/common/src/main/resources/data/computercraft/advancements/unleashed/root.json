@@ -1,0 +1,30 @@
+{
+  "display": {
+    "icon": {
+      "item": "computercraft:fusion_core"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.root.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.root.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false,
+    "background": "minecraft:textures/block/deepslate_tiles.png"
+  },
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "tag": "computercraft:computer"
+          }
+        ]
+      }
+    }
+  }
+}

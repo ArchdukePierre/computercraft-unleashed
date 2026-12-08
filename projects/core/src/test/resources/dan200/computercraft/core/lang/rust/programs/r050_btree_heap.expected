@@ -1,0 +1,19 @@
+amy  [95, 88] avg 91.5
+bob  [82] avg 82.0
+cat  [60] avg 60.0
+zed  [70, 91] avg 80.5
+["amy", "bob", "cat", "zed"]
+Some(("amy", [95, 88]))
+["bob", "cat"]
+Some(9) 6
+[9, 8, 5, 3, 2, 1]
+Some(1)
+[1, 4, 7]
+{'i', 'm', 'p', 's'}
+Some('i') Some('s')
+[Some(0), Some(3), Some(1), Some(4), None]
+{1: "a", 2: "b", 3: "c"}
+Some("b")
+Some("a") None
+Some((3, "c"))
+true

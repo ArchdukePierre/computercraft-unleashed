@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:tin_ore",
+    "computercraft:deepslate_tin_ore"
+  ]
+}

@@ -1,0 +1,16 @@
+1 A
+2 static block
+main 1 2
+3 instance field
+4 instance block
+5 constructor
+6 constructor(int) 5
+7 Holder init
+lazy 7
+lazy 7
+Base sees derived name=null
+Derived derived
+17
+21
+[2, 2, 3] 2
+--- stderr ---

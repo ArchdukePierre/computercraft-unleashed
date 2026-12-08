@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "on=false": {"model": "computercraft:block/quantum_processor"},
+        "on=true": {"model": "computercraft:block/quantum_processor_on"}
+    }
+}

@@ -1,0 +1,107 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/iterator_base.h>
+#include <utility>
+#include <istream>
+#include <ostream>
+#include <string>
+namespace std {
+template <class T, class Ch = char, class Tr = char_traits<Ch>, class D = ptrdiff_t> class istream_iterator {
+    istream* _M_stream;
+    T _M_value;
+    bool _M_ok;
+    void _M_read() {
+        _M_ok = _M_stream && (*_M_stream >> _M_value) ? true : false;
+        if (!_M_ok) _M_stream = nullptr;
+    }
+public:
+    typedef input_iterator_tag iterator_category;
+    typedef T value_type;
+    typedef D difference_type;
+    typedef const T* pointer;
+    typedef const T& reference;
+    istream_iterator() : _M_stream(nullptr), _M_value(), _M_ok(false) {}
+    istream_iterator(istream& s) : _M_stream(&s), _M_value(), _M_ok(false) { _M_read(); }
+    const T& operator*() const { return _M_value; }
+    const T* operator->() const { return &_M_value; }
+    istream_iterator& operator++() {
+        _M_read();
+        return *this;
+    }
+    istream_iterator operator++(int) {
+        istream_iterator t = *this;
+        _M_read();
+        return t;
+    }
+    friend bool operator==(const istream_iterator& a, const istream_iterator& b) { return a._M_stream == b._M_stream; }
+    friend bool operator!=(const istream_iterator& a, const istream_iterator& b) { return a._M_stream != b._M_stream; }
+};
+
+template <class T, class Ch = char, class Tr = char_traits<Ch>> class ostream_iterator {
+    ostream* _M_stream;
+    const char* _M_delim;
+public:
+    typedef output_iterator_tag iterator_category;
+    typedef void value_type;
+    typedef ptrdiff_t difference_type;
+    typedef void pointer;
+    typedef void reference;
+    ostream_iterator(ostream& s) : _M_stream(&s), _M_delim(nullptr) {}
+    ostream_iterator(ostream& s, const char* d) : _M_stream(&s), _M_delim(d) {}
+    ostream_iterator& operator=(const T& v) {
+        *_M_stream << v;
+        if (_M_delim) *_M_stream << _M_delim;
+        return *this;
+    }
+    ostream_iterator& operator*() { return *this; }
+    ostream_iterator& operator++() { return *this; }
+    ostream_iterator& operator++(int) { return *this; }
+};
+
+template <class Ch = char, class Tr = char_traits<Ch>> class istreambuf_iterator {
+    istream* _M_stream;
+public:
+    typedef input_iterator_tag iterator_category;
+    typedef char value_type;
+    typedef ptrdiff_t difference_type;
+    typedef char* pointer;
+    typedef char reference;
+    istreambuf_iterator() noexcept : _M_stream(nullptr) {}
+    istreambuf_iterator(istream& s) noexcept : _M_stream(&s) {
+        if (_M_stream->peek() == EOF) _M_stream = nullptr;
+    }
+    char operator*() const { return (char)_M_stream->peek(); }
+    istreambuf_iterator& operator++() {
+        _M_stream->get();
+        if (_M_stream->peek() == EOF) _M_stream = nullptr;
+        return *this;
+    }
+    istreambuf_iterator operator++(int) {
+        istreambuf_iterator t = *this;
+        ++*this;
+        return t;
+    }
+    bool equal(const istreambuf_iterator& o) const { return (_M_stream == nullptr) == (o._M_stream == nullptr); }
+    friend bool operator==(const istreambuf_iterator& a, const istreambuf_iterator& b) { return a.equal(b); }
+    friend bool operator!=(const istreambuf_iterator& a, const istreambuf_iterator& b) { return !a.equal(b); }
+};
+template <class Ch = char, class Tr = char_traits<Ch>> class ostreambuf_iterator {
+    ostream* _M_stream;
+public:
+    typedef output_iterator_tag iterator_category;
+    typedef void value_type;
+    typedef ptrdiff_t difference_type;
+    typedef void pointer;
+    typedef void reference;
+    ostreambuf_iterator(ostream& s) noexcept : _M_stream(&s) {}
+    ostreambuf_iterator& operator=(char c) {
+        _M_stream->put(c);
+        return *this;
+    }
+    ostreambuf_iterator& operator*() { return *this; }
+    ostreambuf_iterator& operator++() { return *this; }
+    ostreambuf_iterator& operator++(int) { return *this; }
+};
+
+}

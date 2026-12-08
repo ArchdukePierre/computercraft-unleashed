@@ -1,0 +1,33 @@
+<b>
+inside B
+</b>
+<err>
+</err>
+caught boom
+swallowed KeyError
+continued
+suppressed
+buffer: 'hidden\n'
+enter 0
+enter 1
+enter 2
+body
+callback ran
+exit 2
+exit 1
+exit 0
+using 9
+close 9
+null 5
+<deco>
+in decorated
+</deco>
+Traceback (most recent call last): | ValueError: invalid literal for int() with base 10: 'x'
+3 ValueError: invalid literal for int() with base 10: 'x'
+["KeyError: 'k'\n"]
+True <class 'module'> namespace(a=1, b='x') True
+1 1 True ['k'] {'k': 1}
+TypeError: 'mappingproxy' object does not support item assignment
+2 UserWarning careful DeprecationWarning
+raised now an error
+end

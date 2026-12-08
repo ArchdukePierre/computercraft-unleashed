@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "computercraft:silicon"
+  },
+  "result": "computercraft:silicon_wafer",
+  "count": 2
+}

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "linked=false": {
+      "model": "computercraft:block/quantum_teleporter"
+    },
+    "linked=true": {
+      "model": "computercraft:block/quantum_teleporter_linked"
+    }
+  }
+}

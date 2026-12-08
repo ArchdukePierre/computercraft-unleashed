@@ -1,0 +1,22 @@
+25
+26
+36
+5
+supplied
+consumed x
+true false
+SHOUT
+42
+9
+[alice, Bob, Charlie]
+[Bob, alice, Charlie]
+Bob;alice;Charlie;
+running
+15
+1
+double 6.0
+half 1.5
+[new]
+124
+true
+--- stderr ---

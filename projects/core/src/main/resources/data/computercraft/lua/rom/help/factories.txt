@@ -1,0 +1,25 @@
+Factories work through their input one item at a time, using energy each tick. They do nothing until a program starts a batch. Hoppers, pipes and turtles fill their inputs and empty their outputs; you can also use an item on one to put it in, and sneak with an empty hand to take out what it made. peripheral.getType() returns the factory's own type, and peripheral.hasType(name, "machine") is true for all of them. With JEI installed, look up a machine to see every recipe it runs, with the time and power each takes.
+
+Electric Furnace ("electric_furnace"): anything a furnace smelts, twice as fast. 32 FE a tick.
+Crusher ("crusher"): ore into two dusts (raw ore into one, often two), cobblestone into gravel, gravel into sand. 24 FE a tick.
+Arc Furnace ("arc_furnace"): iron and coal into steel, quartz and coal into silicon, two coal into graphite. 64 FE a tick.
+Centrifuge ("centrifuge"): two uranium ingots into enriched uranium, lithium and a deuterium cell into a D-T fuel cell. Its rotor has to be run up first (below).
+
+start( count ) - make up to count items, or with no count keep going until the input runs out. Returns false and why ("no_input" or "output_full") if it cannot start.
+stop(), isRunning(), getRemaining(), getMade()
+getProgress() - 0 to 1 through the current item
+getRecipe() - what it would make now: inputs, output, energy and time
+getItems() - every slot
+getEnergyUse(), getEnergy(), getEnergyCapacity()
+When a batch ends the computer gets machine_done (side, made, reason: "done", "no_input", "output_full" or "stopped").
+
+The Centrifuge only separates between 1400 and 1800 RPM. Its rotor shakes at 600 and 1200 RPM: pass those quickly, never stay there. Above 1800 RPM it is stressed, and a stressed rotor crashes (event centrifuge_crash). A crashed rotor needs a steel plate in its input and repair().
+setSpeed( rpm ) - 0 to 2000, getSpeed(), getTargetSpeed(), getVibration(), isCrashed(), repair()
+
+Crush everything in the crusher and tell me when it is done:
+  local crusher = peripheral.find("crusher")
+  print(crusher.start())
+  local _, side, made, why = os.pullEvent("machine_done")
+  print("Made " .. made .. " (" .. why .. ")")
+
+Factory recipes are datapack recipes of type computercraft:machine, so packs can add their own.

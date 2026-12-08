@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: undefined label: outer
+            break outer;
+            ^
+1 error

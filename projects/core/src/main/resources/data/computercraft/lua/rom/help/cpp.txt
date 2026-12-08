@@ -1,0 +1,204 @@
+cpp runs programs written in C++ (C++17 and C++20, as people usually write them). The program is compiled to Lua and then run on this computer. Files ending in .cpp, .cc and .cxx are C++.
+
+Running programs:
+cpp hello.cpp runs hello.cpp. Anything after the file name is passed to main as argv.
+The value main returns is the exit status. cpp reports a failure when it is not 0.
+Compile errors are shown like clang shows them: file:line:column: error: message, then the line and a caret.
+An exception nobody catches ends the program like on Linux: terminate called after throwing an instance of 'std::runtime_error', then what() and "Aborted".
+Crashes end the program with "Segmentation fault" (a null or wild pointer, or runaway recursion) or "Floating point exception" (integer division by zero).
+Long programs let the computer keep running: other programs, timers and events still work. Hold Ctrl+T to stop a program. catch (...) does not catch Ctrl+T. In a program which uses try, the destructors of the objects still alive run on the way out.
+
+Input and output:
+std::cout, printf and puts write to the terminal. std::cerr and stderr are shown in red.
+std::cin, getline and scanf read lines typed by the user.
+std::ifstream, std::ofstream and fopen work on the computer's files.
+#include "file.h" reads that file from the computer, relative to the file that includes it.
+
+What works:
+Classes with access control, constructors (initializer lists, delegating, inheriting, copy and move), destructors that run at the right moment, operator overloading (including <=> and conversion operators), friends, static members, single, multiple and virtual inheritance, virtual functions, abstract classes, override and final.
+References, const, constexpr, auto, decltype, range-for, structured bindings, if and switch with initializers, if constexpr, enum class, nullptr, the four casts, typeid and dynamic_cast.
+Templates: function and class templates, deduction, default arguments, full and partial specialisation, non-type parameters, variadic templates, fold expressions, class template argument deduction and generic lambdas.
+Lambdas with every kind of capture, mutable lambdas and std::function.
+Exceptions: throw, try, catch by type, catch (...), rethrow, and the std::exception family.
+new, delete, new[] and delete[].
+
+The standard library:
+Containers: vector, array, deque, list, forward_list, map, multimap, set, multiset, unordered_map, unordered_set (and their multi versions), stack, queue, priority_queue, bitset, string, string_view, span.
+Utilities: pair, tuple, optional, variant and visit, any, unique_ptr, shared_ptr, weak_ptr, function, bind, reference_wrapper, chrono, ratio, numeric_limits, type_traits, concepts, initializer_list, compare.
+Algorithms: everything in <algorithm> and <numeric> that programs usually use, such as sort, stable_sort, binary_search, lower_bound, next_permutation, accumulate, iota, partial_sum, gcd and lcm.
+Streams: iostream, sstream, fstream and iomanip, with all the usual manipulators.
+Random numbers: mt19937, mt19937_64, minstd_rand, uniform_int_distribution, uniform_real_distribution, normal_distribution, bernoulli_distribution, shuffle and random_device. Seeded sequences match libstdc++ on Linux.
+The C library from C (cstdio, cstdlib, cstring, cmath, cctype, ctime and the others) works too.
+std::this_thread::sleep_for waits on the computer's clock. std::thread, mutex and atomic exist for programs that use them without real threads: a thread runs to the end when it starts.
+Results follow libstdc++, the library used with g++ on Linux: hash table order, vector and string growth, and the messages of exceptions.
+
+How C++ works here:
+int is 32 bits, long and long long are 64 bits, char is signed, pointers are 64 bits (like Linux on a PC).
+float values are rounded to single precision. long double is the same as double. There is no negative zero.
+
+Not supported:
+Pointers to members (int Class::*, &Class::method, .* and ->*), coroutines, modules, ranges, std::format, regex, setjmp, signals, real threads, locales and inline assembly.
+Concepts and requires clauses are accepted, but constraints are not checked: a call that breaks one still compiles, and overloads that differ only in their constraints are ambiguous.
+
+The computer's APIs:
+#include <cc> to use the computer from C++. Everything is in namespace cc and uses std::string, std::vector and std::optional. The C functions of <cc.h> (see "help c") can be used too.
+cc::colors::white, orange, magenta, light_blue, yellow, lime, pink, gray, light_gray, cyan, purple, blue, brown, green, red and black are the colours.
+
+cc::term:
+write(text), blit(text, text_colors, background_colors), clear(), clear_line() and scroll(lines) draw on the screen.
+set_cursor_pos(x, y) moves the cursor. get_cursor_pos() and get_size() return a std::pair of x and y, or width and height.
+set_cursor_blink(on), get_cursor_blink(), set_text_color(color), set_background_color(color), get_text_color(), get_background_color() and is_color() work like the term API.
+set_palette_color(color, r, g, b) changes a palette colour (r, g and b from 0 to 1).
+
+cc::os:
+get_computer_id() returns the id. get_computer_label() returns the label, or std::nullopt. set_computer_label(label) sets it.
+clock(), time(), day() and epoch() return the same values as os.clock, os.time, os.day and os.epoch("utc").
+sleep(seconds) waits. start_timer(seconds), cancel_timer(id), set_alarm(time) and cancel_alarm(id) work like the os API.
+queue_event(name) queues an event. shutdown() and reboot() turn the computer off or restart it. version() returns the version of CraftOS.
+pull_event(filter) waits for an event (any event when filter is empty) and returns a cc::event: name, args, and number(i), integer(i), string(i) and boolean(i) to read argument i, counting from 0. It has the named fields under Events too. pull_event_raw(filter) gives "terminate" as an event.
+
+cc::keys:
+get_name(code) returns the name of a key code, such as "enter", or an empty string.
+
+cc::redstone (sides are "top", "bottom", "left", "right", "front" and "back"):
+set_output(side, on), get_output(side), get_input(side), set_analog_output(side, strength), get_analog_output(side), get_analog_input(side), set_bundled_output(side, colors), get_bundled_output(side), get_bundled_input(side) and test_bundled_input(side, color) work like the redstone API.
+
+cc::peripheral:
+is_present(side) and get_type(side) check what is attached. get_type returns std::nullopt when nothing is there.
+get_names() returns a vector with the names of all peripherals.
+wrap(side) and find(type) return the peripheral as a cc::value. Call its methods with call: monitor.call("setTextScale", {cc::value::of(0.5)}).
+
+cc::rednet (open a modem first):
+open(side), close(side) and is_open(side) open, close or check a modem.
+send(id, message, protocol) and broadcast(message, protocol) send strings. The protocol may be left out.
+receive(protocol, timeout) waits for a message and returns a std::pair of sender id and message, or std::nullopt when the timeout runs out. A timeout of 0 waits forever.
+host(protocol, hostname) registers this computer. lookup(protocol, hostname) returns a computer's id, or -1.
+
+cc::turtle (only on turtles; each returns whether it worked):
+forward(), back(), up(), down(), turn_left() and turn_right() move the turtle.
+dig(), place(), detect(), compare() and attack() act in front. The _up and _down versions, such as dig_up(), act above or below.
+drop(count), suck(count) (with _up and _down versions too), refuel(count), transfer_to(slot, count) and craft(limit) work with items. The count may be left out (64).
+equip_left() and equip_right() equip tools.
+select(slot), get_selected_slot(), get_item_count(slot) and get_item_space(slot) work with slots. get_item_name(slot) returns the item's id, or std::nullopt.
+get_fuel_level() and get_fuel_limit() return the fuel (-1 when fuel is unlimited).
+inspect(), inspect_up() and inspect_down() return the id of the block there, or std::nullopt.
+
+cc::fs (read and write files with fstream):
+exists(path), is_dir(path), is_read_only(path), make_dir(path), remove(path), copy(from, to) and move(from, to) work like the fs API and return whether they worked.
+get_size(path) and get_free_space(path) return sizes in bytes. list(path) returns a vector with the names in a folder.
+
+cc::gps:
+locate(timeout) returns a std::array of x, y and z, or std::nullopt when no GPS host answers.
+
+cc::shell:
+run(command) runs a shell command and returns whether it worked. dir() returns the current directory.
+
+Devices:
+Each kind of peripheral is a class in cc: monitor, holoprojector, printer, speaker, drive (disk drives), modem, redstone_relay, computer (another computer or turtle), command_block, quantum_relay, workbench, inventory, fluid_storage and energy_storage.
+Every class has find() (the first one), find_all() (a vector) and wrap(name). When there is none, find() and wrap() give an empty device which is false in an if: auto mon = cc::monitor::find(); if (mon) mon->write("hi"); Every device has name(), its peripheral name, and call(method, args), which calls any Lua method and returns a vector of results.
+The other methods are the Lua methods with C++ names: setTextScale becomes set_text_scale. Two results come back as a std::pair (auto [w, h] = mon->get_size()). Text that may be missing comes back as a std::optional. Optional arguments may be left out.
+Monitors and holoprojectors also have write_at(x, y, text, fg, bg). Palette colours are 0xRRGGBB numbers.
+inventory::list() returns a vector of cc::item (slot, name, count and the whole table as detail). fluid_storage::tanks() returns cc::fluid (name, amount). quantum_relay::get_stats() returns a cc::value table.
+cc::commands, cc::pocket, cc::clipboard::set and cc::disk are the commands, pocket, clipboard and disk APIs.
+Strings are bytes: text is shown with the computer's own characters.
+
+Example (touch the monitor to count):
+#include <cc>
+#include <iostream>
+#include <string>
+int main() {
+    auto mon = cc::monitor::find();
+    if (!mon) {
+        std::cout << "No monitor attached\n";
+        return 1;
+    }
+    mon->set_text_scale(0.5);
+    mon->clear();
+    auto [w, h] = mon->get_size();
+    mon->write_at(1, 1, std::to_string(w) + "x" + std::to_string(h) + ", touch me", cc::colors::yellow, cc::colors::black);
+    for (int n = 1;; n++) {
+        cc::event ev = cc::pull_event("monitor_touch");
+        mon->write_at(ev.x, ev.y, std::to_string(n));
+    }
+}
+
+Events:
+cc::pull_event() waits for the next event and returns a cc::event: name, args (every value), values, and the fields of its kind: ch (char), key and held (key, key_up), text (paste), button, x and y (mouse_click, mouse_up, mouse_drag), direction, x and y (mouse_scroll), side, x and y (monitor_touch), side (monitor_resize, peripheral, peripheral_detach, disk, disk_eject, speaker_audio_empty), id (timer, alarm), sender, message and protocol (rednet_message), side, channel, reply_channel, message and distance (modem_message), id, success and the rest in values (task_complete). message is a cc::value; distance is a std::optional.
+cc::pull_event("monitor_touch") waits for that kind of event. Ctrl+T stops the program. cc::pull_event_raw() gives "terminate" as an event instead, so the program must stop by itself.
+
+Unleashed machines:
+The ComputerCraft: Unleashed machines are classes too, with find, find_all, wrap, name and call like the other devices: cc::solar_panel, cc::capacitor, cc::fusion_reactor, cc::quantum_processor, cc::quantum_link, cc::particle_collider, cc::field_generator and cc::ar_controller.
+Energy is in FE, as a long long. Results that can fail come back as a std::pair of whether it worked and why not: auto [ok, why] = reactor->ignite(). Records come as structs: cc::amplitude (re, im), cc::circuit_result (measurements as bits and gates), cc::partner, cc::collision (energy, kind, product, consumed and particles), cc::entity and cc::field_targets. get_partner() and get_last_collision() return a std::optional.
+AR controller colours are 0xRRGGBB numbers. The colour, scale, alpha and background arguments may be left out: hud->add_text(10, 10, "Hi") is white text at scale 1. Each add method returns the element's id.
+Their events fill these cc::event fields: side (fusion_ignited), side and reason (fusion_quench, field_failed), side and fuel (fusion_low_fuel), side and message (quantum_message), side and result, a std::optional of cc::collision (collision), side, player and wearing (ar_viewer).
+
+Example (keep a fusion reactor stable and show it on an AR lens):
+#include <cc>
+#include <cstdio>
+#include <iostream>
+int main() {
+    auto reactor = cc::fusion_reactor::find();
+    auto hud = cc::ar_controller::find();
+    if (!reactor || !hud) {
+        std::cout << "Needs a fusion reactor and an AR controller\n";
+        return 1;
+    }
+    if (auto [ok, why] = reactor->ignite(); !ok) {
+        std::cout << "Cannot ignite: " << why << "\n";
+        return 1;
+    }
+    hud->clear();
+    int label = hud->add_text(10, 10, "Fusion", 0xFFFFFF);
+    int bar = hud->add_bar(10, 22, 120, 6, 0);
+    while (reactor->is_ignited()) {
+        if (reactor->get_stability() < 0.5) reactor->set_field_strength(reactor->get_field_strength() + 0.05);
+        double t = reactor->get_temperature();
+        char text[64];
+        std::snprintf(text, sizeof text, "Fusion %.0f MK, %.0f FE/t", t, reactor->get_net_output());
+        hud->set_text(label, text);
+        hud->set_value(bar, t / 150);
+        cc::os::sleep(1);
+    }
+    std::cout << "The reactor went out\n";
+}
+
+Part 2 (power, industry and light) adds cc::boiler, cc::steam_turbine, cc::wind_turbine, cc::hydro_turbine, cc::fission_reactor, cc::rtg, cc::battery_bank, cc::grid_interface, cc::lamp, cc::machine and cc::centrifuge (with every cc::machine method too).
+A Grid Interface next to the computer shows every machine and lamp on its power grid as a peripheral, with names such as lamp_0, so cc::lamp::find_all() and the other find functions reach them through the cable. cc::machine::find() finds any factory: an electric furnace, a crusher, an arc furnace or a centrifuge.
+Records come as structs: cc::fuel_rod (slot, burnup), cc::grid_device (name, type) and cc::recipe (inputs, output, energy, time). get_fuel(), get_recipe() and get_remaining() return a std::optional. start() and repair() return a std::pair of whether it worked and why not.
+Their events fill these cc::event fields: side and reason (turbine_trip, reactor_alarm, reactor_scram), side and damage (turbine_damaged), side, made and reason (machine_done), side (centrifuge_crash).
+
+Example (turn on every lamp at brightness 12, and hold a steam turbine near 1800 RPM by changing its load):
+#include <cc>
+#include <cstdio>
+#include <iostream>
+int main() {
+    auto lamps = cc::lamp::find_all();
+    for (auto& l : lamps) {
+        l.set_brightness(12);
+        l.set_on(true);
+    }
+    std::cout << lamps.size() << " lamps on\n";
+    auto turbine = cc::steam_turbine::find();
+    if (!turbine) {
+        std::cout << "No steam turbine found\n";
+        return 1;
+    }
+    turbine->set_valve(1);
+    for (;;) {
+        if (turbine->is_tripped()) turbine->reset();
+        double rpm = turbine->get_rotor_speed();
+        double load = turbine->get_load() + (rpm - 1800) / 4000;
+        if (load < 0) load = 0;
+        if (load > 1) load = 1;
+        turbine->set_load(load);
+        std::printf("%.0f RPM, load %.2f, %lld FE/t\n", rpm, load, turbine->get_output());
+        cc::os::sleep(1);
+    }
+}
+
+Calling any Lua function:
+cc::value holds a Lua value. Make one with cc::value::of(number), cc::value::of(text) or cc::value::of(true).
+type() returns CC_NIL, CC_BOOL, CC_NUMBER, CC_STRING, CC_TABLE or CC_FUNCTION. is_nil(), number(), integer(), boolean() and string() read it.
+v["key"] and v[1] read fields of a table. length() returns its length. v.call(method, args) calls a method and returns a vector of results.
+cc::lua_call(name, args) calls a global Lua function by name, such as "textutils.serialize", and returns a vector of results.
+cc::lua_eval(code) runs a piece of Lua code and returns a vector of results.

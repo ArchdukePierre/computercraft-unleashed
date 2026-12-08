@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "computercraft:deepslate_lithium_ore"
+    }
+  ],
+  "output": {
+    "item": "computercraft:lithium_dust",
+    "count": 2
+  },
+  "energy": 2400,
+  "time": 100
+}

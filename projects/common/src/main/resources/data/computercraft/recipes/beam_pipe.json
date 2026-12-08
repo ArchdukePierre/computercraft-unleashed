@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "pattern": [
+    "SCS",
+    "GGG",
+    "SCS"
+  ],
+  "result": {
+    "count": 8,
+    "item": "computercraft:beam_pipe"
+  },
+  "show_notification": true
+}

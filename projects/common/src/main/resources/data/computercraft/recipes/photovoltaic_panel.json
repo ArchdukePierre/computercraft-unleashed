@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "computercraft:silicon_wafer"
+    },
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "C": {
+      "item": "computercraft:copper_wire"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "WWW",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:photovoltaic_panel"
+  },
+  "show_notification": true
+}

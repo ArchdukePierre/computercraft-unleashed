@@ -1,0 +1,1 @@
+2:10: non-const lvalue reference to type 'int' cannot bind to a temporary of type 'int'

@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <typeinfo>
+#include <string.h>
+#include <bits/hash.h>
+namespace std {
+class type_index {
+    const type_info* _M_t;
+public:
+    type_index(const type_info& t) noexcept : _M_t(&t) {}
+    const char* name() const noexcept { return _M_t->name(); }
+    size_t hash_code() const noexcept { return _M_t->hash_code(); }
+    bool operator==(const type_index& o) const noexcept { return *_M_t == *o._M_t; }
+    bool operator!=(const type_index& o) const noexcept { return !(*_M_t == *o._M_t); }
+    bool operator<(const type_index& o) const noexcept { return _M_t->before(*o._M_t); }
+    bool operator>(const type_index& o) const noexcept { return o._M_t->before(*_M_t); }
+};
+template <> struct hash<type_index> {
+    size_t operator()(const type_index& t) const noexcept { return t.hash_code(); }
+};
+}

@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/first_collision",
+  "display": {
+    "icon": {
+      "item": "computercraft:exotic_matter"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.exotic_matter.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.exotic_matter.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "exotic_matter": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "exotic_matter"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

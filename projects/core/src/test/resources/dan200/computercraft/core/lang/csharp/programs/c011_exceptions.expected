@@ -1,0 +1,14 @@
+ok 70
+Need 15.5 more / 15.5
+parsed 12
+12
+bad: The input string 'x2' was not in a correct format.
+parsed x2
+-1
+IndexOutOfRangeException: Index was outside the bounds of the array.
+Unable to cast object of type 'System.String' to type 'System.Int32'.
+filtered nope
+outer <- inner
+Object reference not set to an instance of an object.
+Attempted to divide by zero.
+--- stderr ---

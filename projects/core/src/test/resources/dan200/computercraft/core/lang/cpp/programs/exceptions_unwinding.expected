@@ -1,0 +1,21 @@
+enter run
+enter try-block
+enter level2
+enter level3
+level3 done
+leave level3
+level2 done
+leave level2
+leave try-block
+leave run
+result 1
+enter run
+enter try-block
+enter level2
+enter level3
+leave level3
+leave level2
+leave try-block
+caught: too deep
+leave run
+result 0

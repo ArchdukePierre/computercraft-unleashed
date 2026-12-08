@@ -1,0 +1,4 @@
+error: savings: cannot withdraw 160.00 (balance 125.00)
+*main.Savings 131.25
+*main.Checking -85.00
+total 46.25

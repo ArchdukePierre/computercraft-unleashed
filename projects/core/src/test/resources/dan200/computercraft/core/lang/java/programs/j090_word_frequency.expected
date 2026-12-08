@@ -1,0 +1,8 @@
+[it=6, of=6, the=6, was=6, age=2, epoch=2]
+13 6 0
+{2=[it, of], 3=[age, the, was], 4=[best], 5=[epoch, times, worst], 6=[belief, wisdom], 11=[foolishness, incredulity]}
+{a=1, b=2, e=1, f=1, i=2, o=1, t=2, w=3}
+foolishness 36
+age worst [age, belief, best]
+[6, 6, 6, 6, 6, 6]
+--- stderr ---

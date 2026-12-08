@@ -1,0 +1,35 @@
+42 <nil>
+-31 <nil>
+11 <nil>
+15 <nil>
+15 <nil>
+1000 <nil>
+0 strconv.ParseInt: parsing "abc": invalid syntax
+9223372036854775807 strconv.ParseInt: parsing "9223372036854775808": value out of range
+-9223372036854775808 <nil>
+0 strconv.ParseInt: parsing "": invalid syntax
+255 <nil>
+127 strconv.ParseInt: parsing "300": value out of range
+-128 strconv.ParseInt: parsing "-129": value out of range
+1295 <nil>
+0 strconv.ParseInt: parsing "12": invalid syntax
+18446744073709551615 <nil>
+0 strconv.ParseUint: parsing "-1": invalid syntax
+3.25 <nil>
+1000 <nil>
+-0.005 <nil>
++Inf <nil>
+-Inf <nil>
+NaN <nil>
++Inf strconv.ParseFloat: parsing "1e400": value out of range
+0.25 <nil>
+0.5 <nil>
+1 <nil>
+0 strconv.ParseFloat: parsing "x1": invalid syntax
+true <nil>
+true <nil>
+false <nil>
+false <nil>
+false strconv.ParseBool: parsing "yes": invalid syntax
+true Atoi 12a true true
+strconv.Atoi: parsing "99999999999999999999": value out of range true

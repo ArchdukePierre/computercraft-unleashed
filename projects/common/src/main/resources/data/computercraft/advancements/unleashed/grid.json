@@ -1,0 +1,31 @@
+{
+  "parent": "computercraft:unleashed/bronze",
+  "display": {
+    "icon": {
+      "item": "computercraft:grid_interface"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.grid.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.grid.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grid": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "computercraft:grid_interface"
+          }
+        ]
+      }
+    }
+  }
+}

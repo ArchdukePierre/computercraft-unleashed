@@ -1,0 +1,1 @@
+5:9: range over ch (variable of type chan int) permits only one iteration variable

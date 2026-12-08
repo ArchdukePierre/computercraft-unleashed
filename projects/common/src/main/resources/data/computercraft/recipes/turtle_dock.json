@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "C": {
+      "item": "computercraft:computer_normal"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "III",
+    "ICI",
+    "IRI"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:turtle_dock"
+  },
+  "show_notification": true
+}

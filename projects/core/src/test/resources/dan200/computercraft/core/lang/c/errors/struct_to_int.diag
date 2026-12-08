@@ -1,0 +1,1 @@
+4:9: initializing 'int' with an expression of incompatible type 'struct s'

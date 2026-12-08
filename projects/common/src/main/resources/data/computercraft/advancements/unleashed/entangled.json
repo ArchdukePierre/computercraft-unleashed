@@ -1,0 +1,32 @@
+{
+  "parent": "computercraft:unleashed/quantum_circuit",
+  "display": {
+    "icon": {
+      "item": "computercraft:entangled_crystal"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.entangled.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.entangled.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entangled": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "computercraft:entangled_crystal"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

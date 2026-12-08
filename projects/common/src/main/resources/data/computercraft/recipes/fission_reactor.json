@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "computercraft:lead_block"
+    },
+    "G": {
+      "item": "computercraft:graphite_block"
+    },
+    "M": {
+      "item": "computercraft:microchip"
+    },
+    "R": {
+      "item": "computercraft:reinforced_casing"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "MRM",
+    "LGL"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:fission_reactor"
+  },
+  "show_notification": true
+}

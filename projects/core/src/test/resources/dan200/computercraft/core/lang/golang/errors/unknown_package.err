@@ -1,0 +1,2 @@
+3:8: no required module provides package github.com/foo/bar; to add it:
+	go get github.com/foo/bar

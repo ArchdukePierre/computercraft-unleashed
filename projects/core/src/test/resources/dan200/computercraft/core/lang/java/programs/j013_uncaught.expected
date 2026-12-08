@@ -1,0 +1,6 @@
+start
+20
+--- stderr ---
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+	at Main.compute(Main.java:3)
+	at Main.main(Main.java:9)

@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:4: error: cannot find symbol
+        System.out.println(totl + 1);
+                           ^
+  symbol:   variable totl
+  location: class Main
+1 error

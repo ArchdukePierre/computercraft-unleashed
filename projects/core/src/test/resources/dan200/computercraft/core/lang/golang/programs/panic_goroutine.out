@@ -1,0 +1,10 @@
+panic: runtime error: index out of range [3] with length 2
+
+goroutine 2 [running]:
+main.(*T).get(...)
+	/test.go:11
+main.worker()
+	/test.go:15 +0x1d
+created by main.main in goroutine 1
+	/test.go:20 +0x25
+exit status 2

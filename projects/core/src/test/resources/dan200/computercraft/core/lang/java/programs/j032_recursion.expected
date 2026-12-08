@@ -1,0 +1,11 @@
+move disk 3 from A to C
+move disk 3 from C to B
+move disk 3 from B to A
+move disk 3 from A to C
+moves 31
+24 [abcd, abdc, acbd, acdb, adbc, adcb]
+21 1048576
+9
+2880067194370816120
+5000
+--- stderr ---

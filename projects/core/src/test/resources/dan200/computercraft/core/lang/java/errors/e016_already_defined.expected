@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:4: error: variable x is already defined in method main(String[])
+        String x = "two";
+               ^
+1 error

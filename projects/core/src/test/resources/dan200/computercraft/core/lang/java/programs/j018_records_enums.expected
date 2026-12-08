@@ -1,0 +1,20 @@
+Point[x=1, y=2]
+1 2
+true false
+true
+Point[x=3, y=6]
+Point[x=0, y=0]
+Pair[first=age, second=42] age 42
+negative x
+MERCURY 3.70
+EARTH 9.80
+1
+1
+EARTH
+ADD + 7
+MUL * 12
+{ADD=1, MUL=2}
+1
+Local[s=x, d=1.0]
+No enum constant Main.Planet.PLUTO
+--- stderr ---

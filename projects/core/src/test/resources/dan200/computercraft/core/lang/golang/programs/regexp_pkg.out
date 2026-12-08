@@ -1,0 +1,21 @@
+true alice@example.com
+[alice@example.com alice example]
+[alice@example.com bob@test.com]
+[[0 17 0 5 6 13] [19 31 19 22 23 27]]
+example:alice, test:bob; carol@x.org
+["" "aaa" ""]
+XbXbX
+[HELLO   There There] 1
+["a" "b" "c" "d"]
+1\+1=2\? \[yes\]
+error parsing regexp: missing closing ): `a(b`
+error parsing regexp: invalid nested repetition operator: `**`
+true
+[[0 2] [10 12]]
+h_ello
+[xy y]
+[abcd a bcd ]
+[one four]
+[CD F]
+a1b2c3
+[0 1 0 1 -1 -1]

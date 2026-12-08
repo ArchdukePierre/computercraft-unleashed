@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:tungsten_ore",
+    "computercraft:deepslate_tungsten_ore",
+    "computercraft:raw_tungsten_block",
+    "computercraft:tungsten_block",
+    "computercraft:uranium_ore",
+    "computercraft:deepslate_uranium_ore",
+    "computercraft:raw_uranium_block",
+    "computercraft:uranium_block",
+    "computercraft:steel_block",
+    "computercraft:fission_reactor"
+  ]
+}

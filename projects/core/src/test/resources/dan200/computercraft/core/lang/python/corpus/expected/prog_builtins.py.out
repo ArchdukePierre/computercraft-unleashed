@@ -1,0 +1,32 @@
+21 [0, 1, 4, 9] 6 3
+49 9 True True
+11
+3 code
+SyntaxError: invalid syntax 1 0
+ValueError: zip() argument 2 is shorter than argument 1
+[1, 2, 3]
+10 default True True True
+{'y': 2, 'z': 3} ['__weakref__', 'y', 'z'] {'y': 2, 'z': 3} Point Point True
+5.0 Point True True
+16 3 abd empty
+[8, 9] [1, 3, 5] [7, 4, 1] [(5, 'a'), (6, 'b')]
+3.14 -2 7 1 (-3, 3) 5.0 0b101 -0o10 0xff '\xe9\u2192'
+range(10, 0, -3) 4 7 1 range(7, 1, -3) True True [10, 7, 4, 1] 2 True True
+slice(1, 10, 2) (1, 5, 2) bdfh [4, 3, 2, 1, 0]
+frozenset({1, 2, 3}) {1, 3} True True True
+(2+2j) 2.0 (3-4j) 5.0 (-4+0j) True
+False True False True False False True 2 False False
+True NotImplemented Ellipsis Ellipsis NoneType ellipsis NotImplementedType
+0xff   3.50     s   x 1,234,567 50%
+16 8 35 -0.0015 True -7 42 -0.0
+A 65 b'x' 1.0 -0.0 1e-07 1e+100
+True True True True
+TypeError: unhashable type: 'list'
+ValueError: cannot convert float NaN to integer
+OverflowError: cannot convert float infinity to integer
+TypeError: '<' not supported between instances of 'str' and 'int'
+StopIteration StopIteration()
+True 10 __main__ True None True
+[('a', 1), ('b', 2), ('c', 3)]
+0|1|2#
+skip

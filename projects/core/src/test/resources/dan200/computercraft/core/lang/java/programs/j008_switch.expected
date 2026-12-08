@@ -1,0 +1,18 @@
+zero
+one or two
+one or two
+three, falls
+four
+four
+other 5
+stopping
+MON weekday 0
+TUE weekday 1
+WED weekday 2
+THU weekday 3
+FRI weekday 4
+SAT weekend 5
+SUN weekend 6
+many(3)
+good
+--- stderr ---

@@ -1,0 +1,27 @@
+ctor outer
+ctor inner
+in block
+dtor inner
+ctor made
+ctor temp
+take temp
+dtor temp
+ctor full-expr
+9
+dtor full-expr
+ctor member-a
+ctor member-b
+Holder body
+~Holder body
+dtor member-b
+dtor member-a
+ctor e1
+ctor p2
+move p2
+dtor moved-from
+vector has 2
+dtor p2
+end of main
+dtor e1
+dtor made
+dtor outer

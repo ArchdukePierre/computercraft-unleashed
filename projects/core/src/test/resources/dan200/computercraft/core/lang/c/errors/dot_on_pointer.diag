@@ -1,0 +1,1 @@
+5:13: member reference type 'struct point *' is a pointer; did you mean to use '->'?

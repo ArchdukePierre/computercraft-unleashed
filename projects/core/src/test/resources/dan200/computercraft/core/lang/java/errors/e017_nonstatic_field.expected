@@ -1,0 +1,8 @@
+COMPILE ERROR
+Main.java:5: error: non-static variable count cannot be referenced from a static context
+        count++;
+        ^
+Main.java:6: error: non-static variable count cannot be referenced from a static context
+        System.out.println(count);
+                           ^
+2 errors

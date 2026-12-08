@@ -1,0 +1,13 @@
+count after creating a = 1
+count after creating b = 2
+count after creating c = 3
+c starts with 4
+count after c goes out of scope = 2
+inside a call 3
+after the call 2
+5 4
+1
+true
+1
+unwrapped [1, 2]
+b 3

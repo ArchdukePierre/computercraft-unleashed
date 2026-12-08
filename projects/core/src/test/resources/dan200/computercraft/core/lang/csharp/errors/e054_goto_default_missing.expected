@@ -1,0 +1,3 @@
+COMPILE ERROR
+Program.cs(12,17): error CS0159: No such label 'default:' within the scope of the goto statement
+Program.cs(10,13): error CS0163: Control cannot fall through from one case label ('case 1:') to another

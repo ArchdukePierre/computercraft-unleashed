@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "T": {
+      "item": "computercraft:tungsten_ingot"
+    },
+    "B": {
+      "item": "computercraft:bronze_ingot"
+    },
+    "X": {
+      "item": "minecraft:blast_furnace"
+    },
+    "K": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "BXB",
+    "BKB"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:arc_furnace"
+  },
+  "show_notification": true
+}

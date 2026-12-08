@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "on=false": {"model": "computercraft:block/ar_controller"},
+        "on=true": {"model": "computercraft:block/ar_controller_on"}
+    }
+}

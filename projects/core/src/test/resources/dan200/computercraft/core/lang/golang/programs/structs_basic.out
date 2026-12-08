@@ -1,0 +1,13 @@
+{1 2} {10 0} {11 2}
+{3 6}
+{6 12} {6 12} 6
+{{0 0} {4 5} box} 20
+{6 12} {X:6 Y:12} main.Point{X:6, Y:12}
+{Min:{X:0 Y:0} Max:{X:4 Y:5} Name:box}
+0 1
+true true
+{1 z}
+main.Point *main.Point struct { A int; B string }
+{{0 0} {0 0} }|{Min:{X:0 Y:0} Max:{X:0 Y:0} Name:}
+[{9 1} {2 2}]
+1 map[a:{1 2}]

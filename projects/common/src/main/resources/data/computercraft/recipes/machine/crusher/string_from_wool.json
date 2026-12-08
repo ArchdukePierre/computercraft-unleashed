@@ -1,0 +1,15 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "output": {
+    "item": "minecraft:string",
+    "count": 4
+  },
+  "energy": 600,
+  "time": 30
+}

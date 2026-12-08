@@ -1,0 +1,14 @@
+20,30,35,40,50,60,70,80 count=8 max=80 evens=4
+55,89,144,233,377 12
+2,3,5,7,11,13,17,19,23,29 101
+start a
+got a1
+got a2
+dispose a
+created
+start b
+dispose b
+b1+b2
+1
+the quick jumps fox brown
+--- stderr ---

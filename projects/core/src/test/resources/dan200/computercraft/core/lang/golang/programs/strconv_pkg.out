@@ -1,0 +1,16 @@
+-45 "hi\n\"there\"" 11111111 -ff
+1234 <nil>
+3.25 <nil>
+true <nil>
+-255 <nil>
+31 <nil>
+strconv.ParseInt: parsing "300": value out of range
+127
+3.14 1.5e+10 0.1
+"a\tb" <nil>
+invalid syntax
+'☺' "\u263a ok" [120 61 52 50]
+false 64
++Inf strconv.ParseFloat: parsing "1e400": value out of range
++Inf <nil>
+0 strconv.Atoi: parsing "": invalid syntax

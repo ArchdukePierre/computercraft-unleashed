@@ -1,0 +1,15 @@
+"�" "�" "�" "A"
+[195 169] [233] 😀x €
+"tab\there\n" "\xff\x00é" "\u00e9\U0001f600" '\'' '\u263a'
+"a\tb" <nil>
+"raw\\n" <nil>
+"x" <nil>
+"é" <nil>
+"" invalid syntax
+"" invalid syntax
+"AA" <nil>
+hello jello
+hello 5 2 -1
+0.33333334 1e+21 0x1.fep+07 -1.230e-04
+[110 61 45 52 50] "q" 0
+true 2.50

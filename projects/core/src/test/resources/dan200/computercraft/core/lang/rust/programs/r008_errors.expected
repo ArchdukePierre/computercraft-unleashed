@@ -1,0 +1,10 @@
+Ok(42)
+error: -7 is negative
+error: parse error: invalid digit found in string
+6
+sum failed: parse error: invalid digit found in string
+Some('R') None
+Err(ParseIntError { kind: PosOverflow })
+cannot parse integer from empty string
+Ok([1, 2, 3])
+None

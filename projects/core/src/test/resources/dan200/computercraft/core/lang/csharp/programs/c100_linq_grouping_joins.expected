@@ -1,0 +1,18 @@
+ENG: 3 320 120 106.7 [Ann,Bob,Fay]
+HR: 1 64 64 64.0 [Eve]
+OPS: 2 152 82 76.0 [Cid,Dee]
+Ann@Engineering Fay@Engineering Bob@Engineering Dee@Operations Cid@Operations
+ENG=3 OPS=2 FIN=0
+ENG:Ann ENG:Bob ENG:Fay OPS:Cid OPS:Dee FIN:-
+Bob<Ann Cid<Ann Dee<Cid Eve<Ann Fay<Bob
+Ann,Bob,Fay / Cid,Dee,Eve
+Dee 6 1,2,3,4,5,6
+{ Dept = ENG, Top = Ann }
+{ Dept = HR, Top = Eve }
+{ Dept = OPS, Top = Dee }
+536 AnnBobCidDeeEveFay
+[1,2,3,4] [5,6,7,8] [9,10]
+Ann,Cid,Eve Ann Eve
+Ann-ENG Bob-OPS Cid-FIN
+70,82,95,105
+--- stderr ---

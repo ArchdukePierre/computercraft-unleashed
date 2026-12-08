@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,9): error CS0023: Operator '++' cannot be applied to operand of type 'string'

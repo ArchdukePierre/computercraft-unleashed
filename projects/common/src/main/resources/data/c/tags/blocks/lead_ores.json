@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:lead_ore",
+    "computercraft:deepslate_lead_ore"
+  ]
+}

@@ -1,0 +1,8 @@
+[1, 3, 4, 5, 7, 8, 9] depth 3
+a ["apple", "avocado"]
+b ["banana", "blueberry"]
+c ["cherry"]
+["a"|"b"]
+[Some(1)|None]
+6 0.75
+Leaf true

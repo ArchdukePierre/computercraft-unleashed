@@ -1,0 +1,6 @@
+panic: my error 7
+
+goroutine 1 [running]:
+main.main()
+	/test.go:11 +0x1d
+exit status 2

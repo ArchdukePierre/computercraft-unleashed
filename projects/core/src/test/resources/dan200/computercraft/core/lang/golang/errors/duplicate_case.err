@@ -1,0 +1,2 @@
+10:7: duplicate case 1 (constant of type int) in expression switch
+	./main.go:8:7: previous case

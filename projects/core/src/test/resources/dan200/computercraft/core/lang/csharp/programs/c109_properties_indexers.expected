@@ -1,0 +1,9 @@
+25 77
+100
+110.556 1
+value below absolute zero (Parameter 'value')
+5 7 -1 grid@3x2
+svc 3 me a,b
+default 9
+1,20,42 3 1
+--- stderr ---

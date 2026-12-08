@@ -1,0 +1,1 @@
+7:4: cannot use ints (variable of type []int) as []any value in argument to f

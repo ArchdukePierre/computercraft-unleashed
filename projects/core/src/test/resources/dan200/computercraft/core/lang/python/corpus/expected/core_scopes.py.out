@@ -1,0 +1,6 @@
+global local global
+modified
+3
+UnboundLocalError local variable 'y' referenced before assignment
+1
+UnboundLocalError: local variable 'z' referenced before assignment

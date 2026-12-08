@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "B": {
+      "item": "computercraft:light_bulb"
+    }
+  },
+  "pattern": [
+    "NIN",
+    "GBG"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:ceiling_lamp"
+  },
+  "show_notification": true
+}

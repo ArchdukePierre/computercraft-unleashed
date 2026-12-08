@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(10,36): error CS0122: 'Safe.code' is inaccessible due to its protection level

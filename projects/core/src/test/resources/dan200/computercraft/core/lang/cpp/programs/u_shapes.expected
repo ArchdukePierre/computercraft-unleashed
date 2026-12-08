@@ -1,0 +1,9 @@
+circle with area 7.068583 | perimeter 9.42478
+rectangle 3x4 | perimeter 14
+square, rectangle 2x2 | perimeter 8
+total area 23.0686
+rect 4
+~Shape(circle)
+erased first, 2 left
+~Shape(rect)
+~Shape(rect)

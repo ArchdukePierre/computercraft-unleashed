@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "facing=north,spinning=false": {"model": "computercraft:block/steam_turbine"},
+        "facing=north,spinning=true": {"model": "computercraft:block/steam_turbine_spinning"},
+        "facing=east,spinning=false": {"model": "computercraft:block/steam_turbine", "y": 90},
+        "facing=east,spinning=true": {"model": "computercraft:block/steam_turbine_spinning", "y": 90},
+        "facing=south,spinning=false": {"model": "computercraft:block/steam_turbine", "y": 180},
+        "facing=south,spinning=true": {"model": "computercraft:block/steam_turbine_spinning", "y": 180},
+        "facing=west,spinning=false": {"model": "computercraft:block/steam_turbine", "y": 270},
+        "facing=west,spinning=true": {"model": "computercraft:block/steam_turbine_spinning", "y": 270}
+    }
+}

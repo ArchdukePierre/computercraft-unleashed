@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "spinning=false": {"model": "computercraft:block/centrifuge"},
+        "spinning=true": {"model": "computercraft:block/centrifuge_spinning"}
+    }
+}

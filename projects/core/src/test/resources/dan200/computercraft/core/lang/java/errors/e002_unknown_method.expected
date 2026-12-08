@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:3: error: cannot find symbol
+        System.out.printn("hello");
+                  ^
+  symbol:   method printn(String)
+  location: variable out of type PrintStream
+1 error

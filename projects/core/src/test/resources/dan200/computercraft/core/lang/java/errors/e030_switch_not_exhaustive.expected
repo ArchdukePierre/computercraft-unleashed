@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:6: error: the switch expression does not cover all possible input values
+        String name = switch (c) {
+                      ^
+1 error

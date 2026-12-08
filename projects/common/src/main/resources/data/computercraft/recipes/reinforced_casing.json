@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "computercraft:tungsten_ingot"
+    },
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "C": {
+      "item": "computercraft:advanced_casing"
+    }
+  },
+  "pattern": [
+    "TST",
+    "SCS",
+    "TST"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:reinforced_casing"
+  },
+  "show_notification": true
+}

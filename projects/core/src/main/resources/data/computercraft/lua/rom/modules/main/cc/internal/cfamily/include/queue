@@ -1,0 +1,92 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <deque>
+#include <vector>
+#include <functional>
+#include <algorithm>
+namespace std {
+template <class T, class C = deque<T>> class queue {
+public:
+    typedef C container_type;
+    typedef typename C::value_type value_type;
+    typedef typename C::size_type size_type;
+    typedef typename C::reference reference;
+    typedef typename C::const_reference const_reference;
+protected:
+    C c;
+public:
+    queue() : c() {}
+    explicit queue(const C& cont) : c(cont) {}
+    explicit queue(C&& cont) : c(std::move(cont)) {}
+    template <class It> queue(It first, It last) : c(first, last) {}
+    bool empty() const { return c.empty(); }
+    size_t size() const { return c.size(); }
+    reference front() { return c.front(); }
+    const_reference front() const { return c.front(); }
+    reference back() { return c.back(); }
+    const_reference back() const { return c.back(); }
+    void push(const value_type& v) { c.push_back(v); }
+    void push(value_type&& v) { c.push_back(std::move(v)); }
+    template <class... A> decltype(auto) emplace(A&&... a) { return c.emplace_back(std::forward<A>(a)...); }
+    void pop() { c.pop_front(); }
+    void swap(queue& o) noexcept {
+        using std::swap;
+        swap(c, o.c);
+    }
+    friend bool operator==(const queue& a, const queue& b) { return a.c == b.c; }
+    friend bool operator!=(const queue& a, const queue& b) { return !(a.c == b.c); }
+    friend bool operator<(const queue& a, const queue& b) { return a.c < b.c; }
+};
+template <class T, class C> void swap(queue<T, C>& a, queue<T, C>& b) noexcept { a.swap(b); }
+
+template <class T, class C = vector<T>, class Cmp = less<typename C::value_type>> class priority_queue {
+public:
+    typedef C container_type;
+    typedef Cmp value_compare;
+    typedef typename C::value_type value_type;
+    typedef typename C::size_type size_type;
+    typedef typename C::reference reference;
+    typedef typename C::const_reference const_reference;
+protected:
+    C c;
+    Cmp comp;
+public:
+    priority_queue() : c(), comp() {}
+    explicit priority_queue(const Cmp& x) : c(), comp(x) {}
+    priority_queue(const Cmp& x, const C& s) : c(s), comp(x) { std::make_heap(c.begin(), c.end(), comp); }
+    priority_queue(const Cmp& x, C&& s) : c(std::move(s)), comp(x) { std::make_heap(c.begin(), c.end(), comp); }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> priority_queue(It first, It last, const Cmp& x = Cmp()) : c(first, last), comp(x) {
+        std::make_heap(c.begin(), c.end(), comp);
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> priority_queue(It first, It last, const Cmp& x, const C& s) : c(s), comp(x) {
+        c.insert(c.end(), first, last);
+        std::make_heap(c.begin(), c.end(), comp);
+    }
+    bool empty() const { return c.empty(); }
+    size_t size() const { return c.size(); }
+    const_reference top() const { return c.front(); }
+    void push(const value_type& v) {
+        c.push_back(v);
+        std::push_heap(c.begin(), c.end(), comp);
+    }
+    void push(value_type&& v) {
+        c.push_back(std::move(v));
+        std::push_heap(c.begin(), c.end(), comp);
+    }
+    template <class... A> void emplace(A&&... a) {
+        c.emplace_back(std::forward<A>(a)...);
+        std::push_heap(c.begin(), c.end(), comp);
+    }
+    void pop() {
+        std::pop_heap(c.begin(), c.end(), comp);
+        c.pop_back();
+    }
+    void swap(priority_queue& o) noexcept {
+        using std::swap;
+        swap(c, o.c);
+        swap(comp, o.comp);
+    }
+};
+template <class T, class C, class Cmp> void swap(priority_queue<T, C, Cmp>& a, priority_queue<T, C, Cmp>& b) noexcept { a.swap(b); }
+}

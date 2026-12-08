@@ -1,0 +1,49 @@
+deque([0, 1, 2, 3, 4]) 5 0 4 True False
+4 0 deque([1, 2, 3])
+deque(['b', 'a', 1, 2, 3, 7, 8])
+deque([7, 8, 'b', 'a', 1, 2, 3])
+deque(['a', 1, 2, 3, 7, 8, 'b']) 1 4
+deque(['b', 8, 7, 3, 2, 1]) [1, 2, 3, 7, 8, 'b'] None
+deque([3, 4, 5], maxlen=3) 3 deque(['l', 'o'], maxlen=2)
+deque([3, 4, 5], maxlen=3) deque([], maxlen=3) True False True True False
+full
+deque([1, 2, 3]) deque([1, 2, 1, 2]) 1
+IndexError: pop from an empty deque
+IndexError: deque index out of range
+RuntimeError: deque mutated during iteration
+Counter({'a': 5, 'b': 2, 'r': 2, 'c': 1, 'd': 1}) 5 0 [('a', 5), ('b', 2)] ['a', 'a', 'a', 'a', 'a', 'b', 'b', 'c', 'd', 'r', 'r']
+Counter({'a': 7, 'r': 2, 'c': 1, 'd': 1, 'z': 1, 'b': -3}) 9
+Counter({'a': 4, 'b': 3}) Counter({'a': 2})
+Counter({'a': 3, 'b': 2}) Counter({'a': 1, 'b': 1}) Counter({'a': 2}) Counter({'b': 3})
+Counter() True True
+[('the', 3), ('quick', 1), ('brown', 1)]
+Counter({'r': 2, 'c': 1, 'd': 1, 'z': 1, 'b': -3})
+OrderedDict([('y', 2), ('z', 3), ('x', 1)]) ['y', 'z', 'x']
+OrderedDict([('y', 2)]) ('x', 1) ('z', 3) OrderedDict([('y', 2)])
+False True OrderedDict()
+['c', 'b', 'a']
+defaultdict(<class 'list'>, {'a': [1, 3], 'b': [2], 'missing': []}) [] {'a': [1, 3], 'b': [2], 'missing': []}
+[('i', 4), ('m', 1), ('p', 2), ('s', 4)] <class 'int'> ?
+KeyError 'k'
+Point(x=3, y=4) 3 4 3 {'x': 3, 'y': 4} Point(x=10, y=4) Point(x=5, y=6) ('x', 'y')
+7 True True 2 True
+Emp(name='ann', dept='none', salary=0) Emp(name='bob', dept='it', salary=0) {'dept': 'none', 'salary': 0} Emp Emp(name, dept, salary)
+('a', 'b', '_2') R(a=1, b=2, _2=3)
+AttributeError: can't set attribute
+TypeError: Point.__new__() missing 1 required positional argument: 'y'
+ValueError: Type names and field names cannot be a keyword: 'class'
+3.0 Point3(x=1, y=2, z=2)
+matched 4
+1 3 2 ['a', 'b'] 0 True ChainMap({'a': 1}, {'a': 2, 'b': 3})
+ChainMap({'c': 4, 'a': 100}, {'a': 1}, {'a': 2, 'b': 3}) ChainMap({'a': 1}, {'a': 2, 'b': 3}) {'a': 100, 'b': 3, 'c': 4} [('a', 100), ('b', 3), ('c', 4)]
+[{'c': 4}, {'a': 1}, {'a': 2, 'b': 3}]
+{'TWO': 2} 2 True 2 ['ONE', 'TWO'] 1 {'TWO': 2}
+[0, 1, 2, 3] [1, 2, 3] [0, 1, 2, 3, 9] 4 True
+HELLO hello! 5 el True
+True True True True
+True False True True
+True False True True True
+True False True
+1 dflt ['k', 'j'] [('k', 1), ('j', 2)] [1, 2] True True
+TypeError: Can't instantiate abstract class Half with abstract methods __getitem__, __len__
+[0, 2, 4, 6, 8] True 3 1 [8, 6, 4, 2, 0]

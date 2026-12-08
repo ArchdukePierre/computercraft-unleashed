@@ -1,0 +1,10 @@
+tab	here "quoted" back\slash AB AB bell?
+41
+concatenated 7
+10 0 39 92 127
+4 4
+0:first,1:second,2:third
+-1 254 3
+puts adds a newline
+fputs does not
+!

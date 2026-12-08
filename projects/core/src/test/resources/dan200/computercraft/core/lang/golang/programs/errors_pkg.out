@@ -1,0 +1,11 @@
+find "x": not found
+true true
+as: 404
+true
+outer: middle: not found true
+a
+b
+strconv.Atoi: parsing "12a": invalid syntax
+true Atoi true
+strconv.ParseInt: parsing "99999999999999999999": value out of range
+false true

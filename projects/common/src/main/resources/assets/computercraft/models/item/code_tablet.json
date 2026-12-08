@@ -1,0 +1,93 @@
+{
+    "gui_light": "front",
+    "textures": {
+        "particle": "computercraft:item/code_tablet_back",
+        "front": "computercraft:item/code_tablet_front",
+        "back": "computercraft:item/code_tablet_back",
+        "screen": "computercraft:item/code_tablet_screen"
+    },
+    "elements": [
+        {
+            "name": "shell",
+            "from": [3, 1, 7.5],
+            "to": [13, 15, 8.5],
+            "faces": {
+                "down": {"uv": [2, 0, 3, 1], "texture": "#back"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#back"},
+                "north": {"uv": [3, 1, 13, 15], "texture": "#back"},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#back"},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#back"}
+            }
+        },
+        {
+            "name": "bezel_top",
+            "from": [3, 13, 8.5],
+            "to": [13, 15, 9],
+            "faces": {
+                "down": {"uv": [0, 1, 1, 2], "texture": "#front"},
+                "up": {"uv": [0, 0, 1, 1], "texture": "#front"},
+                "south": {"uv": [3, 1, 13, 3], "texture": "#front"},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#front"},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#front"}
+            }
+        },
+        {
+            "name": "bezel_bottom",
+            "from": [3, 1, 8.5],
+            "to": [13, 3, 9],
+            "faces": {
+                "down": {"uv": [2, 0, 3, 1], "texture": "#front"},
+                "up": {"uv": [0, 1, 1, 2], "texture": "#front"},
+                "south": {"uv": [3, 13, 13, 15], "texture": "#front"},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#front"},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#front"}
+            }
+        },
+        {
+            "name": "bezel_left",
+            "from": [3, 3, 8.5],
+            "to": [4, 13, 9],
+            "faces": {
+                "south": {"uv": [3, 3, 4, 13], "texture": "#front"},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#front"},
+                "east": {"uv": [0, 1, 1, 2], "texture": "#front"}
+            }
+        },
+        {
+            "name": "bezel_right",
+            "from": [12, 3, 8.5],
+            "to": [13, 13, 9],
+            "faces": {
+                "south": {"uv": [12, 3, 13, 13], "texture": "#front"},
+                "west": {"uv": [0, 1, 1, 2], "texture": "#front"},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#front"}
+            }
+        },
+        {
+            "name": "screen",
+            "from": [4, 3, 8.5],
+            "to": [12, 13, 8.5],
+            "faces": {"south": {"uv": [4, 3, 12, 13], "texture": "#screen"}}
+        },
+        {
+            "name": "status_led",
+            "from": [10, 13.5, 9],
+            "to": [11, 14.5, 9.25],
+            "faces": {
+                "down": {"uv": [1, 0, 2, 1], "texture": "#screen"},
+                "up": {"uv": [1, 0, 2, 1], "texture": "#screen"},
+                "south": {"uv": [0, 0, 1, 1], "texture": "#screen"},
+                "west": {"uv": [1, 0, 2, 1], "texture": "#screen"},
+                "east": {"uv": [1, 0, 2, 1], "texture": "#screen"}
+            }
+        }
+    ],
+    "display": {
+        "gui": {"rotation": [12, -24, 0], "translation": [0, 0, 0], "scale": [0.95, 0.95, 0.95]},
+        "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
+        "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.9, 0.9, 0.9]},
+        "thirdperson_righthand": {"rotation": [0, 0, 0], "translation": [0, 3, 1], "scale": [0.55, 0.55, 0.55]},
+        "firstperson_righthand": {"rotation": [-15, -20, 0], "translation": [1.13, 3.2, 1.13], "scale": [0.6, 0.6, 0.6]}
+    },
+    "overrides": [{"predicate": {"computercraft:linked": 1}, "model": "computercraft:item/code_tablet_linked"}]
+}

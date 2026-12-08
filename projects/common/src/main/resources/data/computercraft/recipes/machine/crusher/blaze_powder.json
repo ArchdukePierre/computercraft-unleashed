@@ -1,0 +1,20 @@
+{
+  "type": "computercraft:machine",
+  "machine": "crusher",
+  "inputs": [
+    {
+      "item": "minecraft:blaze_rod"
+    }
+  ],
+  "output": {
+    "item": "minecraft:blaze_powder",
+    "count": 3
+  },
+  "energy": 1200,
+  "time": 60,
+  "extra": {
+    "item": "minecraft:blaze_powder",
+    "count": 1,
+    "chance": 0.5
+  }
+}

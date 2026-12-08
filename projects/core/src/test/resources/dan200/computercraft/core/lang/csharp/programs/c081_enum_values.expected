@@ -1,0 +1,11 @@
+Low=10 Medium=20 High=30 
+Mercury,Venus,Earth,Mars
+Bold, Underline 5 False
+Italic, Underline
+Bold, Italic, Underline, Strike 16
+True False
+Bold, Strike 9
+True
+High 3 00000014
+99 99
+--- stderr ---

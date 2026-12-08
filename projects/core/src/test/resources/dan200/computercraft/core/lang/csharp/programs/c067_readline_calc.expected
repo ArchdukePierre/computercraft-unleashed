@@ -1,0 +1,7 @@
+1: 3 4 + = 7
+2: 5 1 2 + 4 * + 3 - = 14
+3: 2 10 ^ = 1024
+4: 1 0 / = ∞
+5: error InvalidOperationException: Stack empty.
+6: 9 = 9
+--- stderr ---

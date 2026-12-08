@@ -1,0 +1,11 @@
+closure x = 3
+deferred x = 1
+2 1 0 
+15
+3 <nil>
+0 recovered: runtime error: integer divide by zero
+wrapped: code 42 true 42
+logger first
+no panic here
+recover returns <nil>
+<nil>

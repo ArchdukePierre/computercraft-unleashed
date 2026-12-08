@@ -1,0 +1,13 @@
+{
+  "name": "Ada",
+  "age": 36
+}
+Roses are red,
+  violets are blue, sugar is sweet
+and so are you.
+k [1, 2]
+12.5sc
+3
+He said "hi" 	 and left.
+Escapes: \ """
+--- stderr ---

@@ -1,0 +1,16 @@
+42 <nil>
+-7 <nil>
+31 <nil>
+1000 <nil>
+0 strconv.ParseInt: parsing "abc": invalid syntax
+9223372036854775807 strconv.ParseInt: parsing "9223372036854775808": value out of range
+0 strconv.ParseInt: parsing " 5": invalid syntax
+1.235e+03 1.2e-05 100
+"tab\tnew\nline" '\u2192' 1099511627776
+false strconv.ParseBool: parsing "maybe": invalid syntax
+0.001 <nil>
+0 strconv.ParseUint: parsing "-1": invalid syntax
+511 <nil>
+35 <nil>
+x <nil>
+raw\n <nil>

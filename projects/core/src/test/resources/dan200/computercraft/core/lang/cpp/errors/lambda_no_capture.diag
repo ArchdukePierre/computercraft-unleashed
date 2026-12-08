@@ -1,0 +1,1 @@
+3:28: variable 'total' cannot be implicitly captured in a lambda with no capture-default specified

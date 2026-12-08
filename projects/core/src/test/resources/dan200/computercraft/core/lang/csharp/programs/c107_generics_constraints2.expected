@@ -1,0 +1,8 @@
+User(2, bob) True 2
+<1, one> <one, 1> 3
+9 b 1|2|3 25
+User(0, ) 0
+2 1 b a
+True False True False
+empty
+--- stderr ---

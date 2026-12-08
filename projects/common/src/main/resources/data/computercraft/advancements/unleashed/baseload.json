@@ -1,0 +1,29 @@
+{
+  "parent": "computercraft:unleashed/critical",
+  "display": {
+    "icon": {
+      "item": "computercraft:fuel_rod"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.baseload.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.baseload.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "baseload": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "baseload"
+      }
+    }
+  },
+  "rewards": {
+    "experience": 100
+  }
+}

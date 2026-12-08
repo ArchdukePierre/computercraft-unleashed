@@ -1,0 +1,13 @@
+9 4 39 0
+QUICK|dog|The
+The qui. bro. fox jum. ove. the laz. dog
+True False True
+....padded|x  |a
+4 3
+a|b|c
+ababab ----- 0
+ello World miSSiSSippi
+-1 0 1 True
+sep 2 2
+True True abc
+--- stderr ---

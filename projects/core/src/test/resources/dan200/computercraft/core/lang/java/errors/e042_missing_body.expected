@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:2: error: missing method body, or declare abstract
+    static int compute(int x);
+               ^
+1 error

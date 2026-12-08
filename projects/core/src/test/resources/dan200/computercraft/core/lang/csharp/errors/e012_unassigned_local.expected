@@ -1,0 +1,2 @@
+COMPILE ERROR
+Program.cs(6,34): error CS0165: Use of unassigned local variable 'x'

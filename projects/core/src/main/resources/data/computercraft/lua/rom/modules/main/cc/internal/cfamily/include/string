@@ -1,0 +1,741 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <bits/stl_algobase.h>
+#include <stddef.h>
+#include <bits/cxxconfig.h>
+#include <string.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <limits.h>
+#include <errno.h>
+#include <initializer_list>
+#include <utility>
+#include <bits/iterator_base.h>
+#include <bits/functexcept.h>
+#include <bits/hash.h>
+namespace std {
+template <class C> struct char_traits;
+template <> struct char_traits<char> {
+    typedef char char_type;
+    typedef int int_type;
+    static constexpr bool eq(char a, char b) noexcept { return a == b; }
+    static constexpr bool lt(char a, char b) noexcept { return (unsigned char)a < (unsigned char)b; }
+    static size_t length(const char* s) { return strlen(s); }
+    static int compare(const char* a, const char* b, size_t n) { return n == 0 ? 0 : memcmp(a, b, n); }
+    static char* copy(char* d, const char* s, size_t n) { return n == 0 ? d : (char*)memcpy(d, s, n); }
+    static char* move(char* d, const char* s, size_t n) { return n == 0 ? d : (char*)memmove(d, s, n); }
+    static char* assign(char* d, size_t n, char c) { return n == 0 ? d : (char*)memset(d, c, n); }
+    static void assign(char& d, const char& c) noexcept { d = c; }
+    static constexpr int_type eof() noexcept { return -1; }
+    static constexpr int_type to_int_type(char c) noexcept { return (unsigned char)c; }
+    static constexpr char to_char_type(int_type i) noexcept { return (char)i; }
+};
+
+class string_view;
+
+class string {
+    char* _M_p;
+    size_t _M_string_length;
+    union {
+        char _M_local_buf[16];
+        size_t _M_allocated_capacity;
+    };
+    bool _M_is_local() const noexcept { return _M_p == _M_local_buf; }
+    void _M_local_init() noexcept {
+        _M_p = _M_local_buf;
+        _M_string_length = 0;
+        _M_local_buf[0] = 0;
+    }
+    void _M_set_length(size_t n) noexcept {
+        _M_string_length = n;
+        _M_p[n] = 0;
+    }
+    void _M_grow(size_t n, size_t old) {
+        if (n > max_size()) __throw_length_error("basic_string::_M_create");
+        if (n > old && n < 2 * old) n = 2 * old;
+        char* p = (char*)malloc(n + 1);
+        memcpy(p, _M_p, _M_string_length + 1);
+        if (!_M_is_local()) free(_M_p);
+        _M_p = p;
+        _M_allocated_capacity = n;
+    }
+    void _M_construct(const char* s, size_t n) {
+        _M_local_init();
+        if (n > 15) {
+            _M_p = (char*)malloc(n + 1);
+            _M_allocated_capacity = n;
+        }
+        if (n) memcpy(_M_p, s, n);
+        _M_set_length(n);
+    }
+    void _M_check(size_t pos, const char* where) const {
+        if (pos > _M_string_length) {
+            char buf[160];
+            snprintf(buf, sizeof buf, "%s: __pos (which is %zu) > this->size() (which is %zu)", where, pos, _M_string_length);
+            __throw_out_of_range(buf);
+        }
+    }
+    size_t _M_limit(size_t pos, size_t n) const noexcept {
+        size_t rest = _M_string_length - pos;
+        return n < rest ? n : rest;
+    }
+public:
+    typedef char value_type;
+    typedef char_traits<char> traits_type;
+    typedef size_t size_type;
+    typedef ptrdiff_t difference_type;
+    typedef char& reference;
+    typedef const char& const_reference;
+    typedef char* pointer;
+    typedef const char* const_pointer;
+    typedef char* iterator;
+    typedef const char* const_iterator;
+    typedef std::reverse_iterator<char*> reverse_iterator;
+    typedef std::reverse_iterator<const char*> const_reverse_iterator;
+    static const size_t npos = (size_t)-1;
+
+    string() noexcept { _M_local_init(); }
+    string(const char* s) { _M_construct(s, strlen(s)); }
+    string(const char* s, size_t n) { _M_construct(s, n); }
+    string(size_t n, char c) {
+        _M_local_init();
+        if (n > 15) {
+            _M_p = (char*)malloc(n + 1);
+            _M_allocated_capacity = n;
+        }
+        if (n) memset(_M_p, c, n);
+        _M_set_length(n);
+    }
+    string(const string& o) { _M_construct(o._M_p, o._M_string_length); }
+    string(string&& o) noexcept {
+        if (o._M_is_local()) {
+            _M_p = _M_local_buf;
+            memcpy(_M_local_buf, o._M_local_buf, o._M_string_length + 1);
+        } else {
+            _M_p = o._M_p;
+            _M_allocated_capacity = o._M_allocated_capacity;
+        }
+        _M_string_length = o._M_string_length;
+        o._M_local_init();
+    }
+    string(const string& o, size_t pos) {
+        o._M_check(pos, "basic_string::basic_string");
+        _M_construct(o._M_p + pos, o._M_string_length - pos);
+    }
+    string(const string& o, size_t pos, size_t n) {
+        o._M_check(pos, "basic_string::basic_string");
+        _M_construct(o._M_p + pos, o._M_limit(pos, n));
+    }
+    string(initializer_list<char> il) { _M_construct(il.begin(), il.size()); }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> string(It first, It last) {
+        _M_local_init();
+        for (; first != last; ++first) push_back(*first);
+    }
+    explicit string(const string_view& sv);
+    string(nullptr_t) = delete;
+    ~string() {
+        if (!_M_is_local()) free(_M_p);
+    }
+
+    string& assign(const char* s, size_t n) {
+        if (n > capacity()) _M_grow(n, capacity());
+        memmove(_M_p, s, n);
+        _M_set_length(n);
+        return *this;
+    }
+    string& assign(const string& o) {
+        if (this != &o) assign(o._M_p, o._M_string_length);
+        return *this;
+    }
+    string& assign(string&& o) noexcept {
+        swap(o);
+        o.clear();
+        return *this;
+    }
+    string& assign(const char* s) { return assign(s, strlen(s)); }
+    string& assign(size_t n, char c) {
+        if (n > capacity()) _M_grow(n, capacity());
+        memset(_M_p, c, n);
+        _M_set_length(n);
+        return *this;
+    }
+    string& assign(const string& o, size_t pos, size_t n = npos) {
+        o._M_check(pos, "basic_string::assign");
+        return assign(o._M_p + pos, o._M_limit(pos, n));
+    }
+    string& assign(initializer_list<char> il) { return assign(il.begin(), il.size()); }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> string& assign(It first, It last) {
+        string tmp(first, last);
+        return assign(tmp);
+    }
+    string& operator=(const string& o) { return assign(o); }
+    string& operator=(string&& o) noexcept {
+        if (this == &o) return *this;
+        if (o._M_is_local()) {
+            assign(o._M_p, o._M_string_length);
+        } else {
+            if (!_M_is_local()) free(_M_p);
+            _M_p = o._M_p;
+            _M_allocated_capacity = o._M_allocated_capacity;
+            _M_string_length = o._M_string_length;
+            o._M_local_init();
+            return *this;
+        }
+        o.clear();
+        return *this;
+    }
+    string& operator=(const char* s) { return assign(s); }
+    string& operator=(char c) { return assign(1, c); }
+    string& operator=(initializer_list<char> il) { return assign(il.begin(), il.size()); }
+    string& operator=(const string_view& sv);
+
+    size_t size() const noexcept { return _M_string_length; }
+    size_t length() const noexcept { return _M_string_length; }
+    size_t capacity() const noexcept { return _M_is_local() ? 15 : _M_allocated_capacity; }
+    size_t max_size() const noexcept { return 0x3fffffffffffffffUL; }
+    bool empty() const noexcept { return _M_string_length == 0; }
+    void clear() noexcept { _M_set_length(0); }
+    void reserve(size_t n) {
+        if (n > capacity()) _M_grow(n, capacity());
+    }
+    void reserve() { shrink_to_fit(); }
+    void shrink_to_fit() {
+        if (_M_is_local()) return;
+        if (_M_string_length <= 15) {
+            char* old = _M_p;
+            memcpy(_M_local_buf, old, _M_string_length + 1);
+            _M_p = _M_local_buf;
+            free(old);
+        } else if (_M_string_length < _M_allocated_capacity) {
+            char* p = (char*)malloc(_M_string_length + 1);
+            memcpy(p, _M_p, _M_string_length + 1);
+            free(_M_p);
+            _M_p = p;
+            _M_allocated_capacity = _M_string_length;
+        }
+    }
+    void resize(size_t n, char c) {
+        if (n > _M_string_length) {
+            append(n - _M_string_length, c);
+        } else {
+            _M_set_length(n);
+        }
+    }
+    void resize(size_t n) { resize(n, '\0'); }
+
+    char& operator[](size_t i) noexcept { return _M_p[i]; }
+    const char& operator[](size_t i) const noexcept { return _M_p[i]; }
+    char& at(size_t i) {
+        if (i >= _M_string_length) {
+            char buf[160];
+            snprintf(buf, sizeof buf, "basic_string::at: __n (which is %zu) >= this->size() (which is %zu)", i, _M_string_length);
+            __throw_out_of_range(buf);
+        }
+        return _M_p[i];
+    }
+    const char& at(size_t i) const {
+        if (i >= _M_string_length) {
+            char buf[160];
+            snprintf(buf, sizeof buf, "basic_string::at: __n (which is %zu) >= this->size() (which is %zu)", i, _M_string_length);
+            __throw_out_of_range(buf);
+        }
+        return _M_p[i];
+    }
+    char& front() noexcept { return _M_p[0]; }
+    const char& front() const noexcept { return _M_p[0]; }
+    char& back() noexcept { return _M_p[_M_string_length - 1]; }
+    const char& back() const noexcept { return _M_p[_M_string_length - 1]; }
+    const char* c_str() const noexcept { return _M_p; }
+    const char* data() const noexcept { return _M_p; }
+    char* data() noexcept { return _M_p; }
+    operator string_view() const noexcept;
+
+    char* begin() noexcept { return _M_p; }
+    const char* begin() const noexcept { return _M_p; }
+    char* end() noexcept { return _M_p + _M_string_length; }
+    const char* end() const noexcept { return _M_p + _M_string_length; }
+    const char* cbegin() const noexcept { return _M_p; }
+    const char* cend() const noexcept { return _M_p + _M_string_length; }
+    reverse_iterator rbegin() noexcept { return reverse_iterator(end()); }
+    const_reverse_iterator rbegin() const noexcept { return const_reverse_iterator(end()); }
+    reverse_iterator rend() noexcept { return reverse_iterator(begin()); }
+    const_reverse_iterator rend() const noexcept { return const_reverse_iterator(begin()); }
+    const_reverse_iterator crbegin() const noexcept { return const_reverse_iterator(end()); }
+    const_reverse_iterator crend() const noexcept { return const_reverse_iterator(begin()); }
+
+    string& append(const char* s, size_t n) {
+        size_t len = _M_string_length + n;
+        if (len > capacity()) {
+            if (s >= _M_p && s <= _M_p + _M_string_length) {
+                size_t off = s - _M_p;
+                _M_grow(len, capacity());
+                s = _M_p + off;
+            } else {
+                _M_grow(len, capacity());
+            }
+        }
+        if (n) memmove(_M_p + _M_string_length, s, n);
+        _M_set_length(len);
+        return *this;
+    }
+    string& append(const string& o) { return append(o._M_p, o._M_string_length); }
+    string& append(const string& o, size_t pos, size_t n = npos) {
+        o._M_check(pos, "basic_string::append");
+        return append(o._M_p + pos, o._M_limit(pos, n));
+    }
+    string& append(const char* s) { return append(s, strlen(s)); }
+    string& append(size_t n, char c) {
+        size_t len = _M_string_length + n;
+        if (len > capacity()) _M_grow(len, capacity());
+        if (n) memset(_M_p + _M_string_length, c, n);
+        _M_set_length(len);
+        return *this;
+    }
+    string& append(initializer_list<char> il) { return append(il.begin(), il.size()); }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> string& append(It first, It last) {
+        for (; first != last; ++first) push_back(*first);
+        return *this;
+    }
+    string& append(const string_view& sv);
+    string& operator+=(const string& o) { return append(o._M_p, o._M_string_length); }
+    string& operator+=(const char* s) { return append(s, strlen(s)); }
+    string& operator+=(char c) {
+        push_back(c);
+        return *this;
+    }
+    string& operator+=(initializer_list<char> il) { return append(il.begin(), il.size()); }
+    string& operator+=(const string_view& sv);
+    void push_back(char c) {
+        size_t len = _M_string_length + 1;
+        if (len > capacity()) _M_grow(len, capacity());
+        _M_p[_M_string_length] = c;
+        _M_set_length(len);
+    }
+    void pop_back() noexcept { _M_set_length(_M_string_length - 1); }
+
+    string& insert(size_t pos, const char* s, size_t n) {
+        _M_check(pos, "basic_string::insert");
+        string tail(_M_p + pos, _M_string_length - pos);
+        _M_set_length(pos);
+        append(s, n);
+        append(tail);
+        return *this;
+    }
+    string& insert(size_t pos, const string& o) {
+        string copy(o);
+        return insert(pos, copy._M_p, copy._M_string_length);
+    }
+    string& insert(size_t pos, const string& o, size_t pos2, size_t n = npos) {
+        o._M_check(pos2, "basic_string::insert");
+        string copy(o, pos2, n);
+        return insert(pos, copy._M_p, copy._M_string_length);
+    }
+    string& insert(size_t pos, const char* s) {
+        string copy(s);
+        return insert(pos, copy._M_p, copy._M_string_length);
+    }
+    string& insert(size_t pos, size_t n, char c) {
+        string copy(n, c);
+        return insert(pos, copy._M_p, copy._M_string_length);
+    }
+    char* insert(const char* it, char c) {
+        size_t pos = it - _M_p;
+        insert(pos, 1, c);
+        return _M_p + pos;
+    }
+    char* insert(const char* it, size_t n, char c) {
+        size_t pos = it - _M_p;
+        insert(pos, n, c);
+        return _M_p + pos;
+    }
+    template <class It, class = enable_if_t<!is_integral_v<It>>> char* insert(const char* it, It first, It last) {
+        size_t pos = it - _M_p;
+        string copy(first, last);
+        insert(pos, copy._M_p, copy._M_string_length);
+        return _M_p + pos;
+    }
+    char* insert(const char* it, initializer_list<char> il) {
+        size_t pos = it - _M_p;
+        insert(pos, il.begin(), il.size());
+        return _M_p + pos;
+    }
+    string& erase(size_t pos = 0, size_t n = npos) {
+        _M_check(pos, "basic_string::erase");
+        size_t k = _M_limit(pos, n);
+        memmove(_M_p + pos, _M_p + pos + k, _M_string_length - pos - k);
+        _M_set_length(_M_string_length - k);
+        return *this;
+    }
+    char* erase(const char* it) {
+        size_t pos = it - _M_p;
+        erase(pos, 1);
+        return _M_p + pos;
+    }
+    char* erase(const char* first, const char* last) {
+        size_t pos = first - _M_p;
+        erase(pos, last - first);
+        return _M_p + pos;
+    }
+    string& replace(size_t pos, size_t n, const char* s, size_t n2) {
+        _M_check(pos, "basic_string::replace");
+        size_t k = _M_limit(pos, n);
+        string tail(_M_p + pos + k, _M_string_length - pos - k);
+        string mid(s, n2);
+        _M_set_length(pos);
+        append(mid);
+        append(tail);
+        return *this;
+    }
+    string& replace(size_t pos, size_t n, const string& o) { return replace(pos, n, o._M_p, o._M_string_length); }
+    string& replace(size_t pos, size_t n, const string& o, size_t pos2, size_t n2 = npos) {
+        o._M_check(pos2, "basic_string::replace");
+        return replace(pos, n, o._M_p + pos2, o._M_limit(pos2, n2));
+    }
+    string& replace(size_t pos, size_t n, const char* s) { return replace(pos, n, s, strlen(s)); }
+    string& replace(size_t pos, size_t n, size_t n2, char c) {
+        string mid(n2, c);
+        return replace(pos, n, mid._M_p, n2);
+    }
+    string& replace(const char* i1, const char* i2, const string& o) { return replace(i1 - _M_p, i2 - i1, o._M_p, o._M_string_length); }
+    string& replace(const char* i1, const char* i2, const char* s) { return replace(i1 - _M_p, i2 - i1, s, strlen(s)); }
+    string& replace(const char* i1, const char* i2, const char* s, size_t n) { return replace(i1 - _M_p, i2 - i1, s, n); }
+    string& replace(const char* i1, const char* i2, size_t n, char c) { return replace(i1 - _M_p, i2 - i1, n, c); }
+    size_t copy(char* d, size_t n, size_t pos = 0) const {
+        _M_check(pos, "basic_string::copy");
+        size_t k = _M_limit(pos, n);
+        if (k) memcpy(d, _M_p + pos, k);
+        return k;
+    }
+    void swap(string& o) noexcept {
+        if (this == &o) return;
+        string tmp(static_cast<string&&>(o));
+        o = static_cast<string&&>(*this);
+        *this = static_cast<string&&>(tmp);
+    }
+    string substr(size_t pos = 0, size_t n = npos) const {
+        _M_check(pos, "basic_string::substr");
+        return string(_M_p + pos, _M_limit(pos, n));
+    }
+
+    size_t find(const char* s, size_t pos, size_t n) const noexcept {
+        if (n == 0) return pos <= _M_string_length ? pos : npos;
+        if (n > _M_string_length) return npos;
+        for (size_t i = pos; i + n <= _M_string_length; i++) {
+            if (_M_p[i] == s[0] && memcmp(_M_p + i, s, n) == 0) return i;
+        }
+        return npos;
+    }
+    size_t find(const string& o, size_t pos = 0) const noexcept { return find(o._M_p, pos, o._M_string_length); }
+    size_t find(const char* s, size_t pos = 0) const noexcept { return find(s, pos, strlen(s)); }
+    size_t find(char c, size_t pos = 0) const noexcept {
+        for (size_t i = pos; i < _M_string_length; i++) if (_M_p[i] == c) return i;
+        return npos;
+    }
+    size_t rfind(const char* s, size_t pos, size_t n) const noexcept {
+        if (n > _M_string_length) return npos;
+        size_t i = _M_string_length - n;
+        if (pos < i) i = pos;
+        for (;;) {
+            if (memcmp(_M_p + i, s, n) == 0) return i;
+            if (i == 0) return npos;
+            i--;
+        }
+    }
+    size_t rfind(const string& o, size_t pos = npos) const noexcept { return rfind(o._M_p, pos, o._M_string_length); }
+    size_t rfind(const char* s, size_t pos = npos) const noexcept { return rfind(s, pos, strlen(s)); }
+    size_t rfind(char c, size_t pos = npos) const noexcept {
+        if (_M_string_length == 0) return npos;
+        size_t i = _M_string_length - 1;
+        if (pos < i) i = pos;
+        for (;;) {
+            if (_M_p[i] == c) return i;
+            if (i == 0) return npos;
+            i--;
+        }
+    }
+    size_t find_first_of(const char* s, size_t pos, size_t n) const noexcept {
+        for (size_t i = pos; i < _M_string_length; i++) if (n && memchr(s, _M_p[i], n)) return i;
+        return npos;
+    }
+    size_t find_first_of(const string& o, size_t pos = 0) const noexcept { return find_first_of(o._M_p, pos, o._M_string_length); }
+    size_t find_first_of(const char* s, size_t pos = 0) const noexcept { return find_first_of(s, pos, strlen(s)); }
+    size_t find_first_of(char c, size_t pos = 0) const noexcept { return find(c, pos); }
+    size_t find_last_of(const char* s, size_t pos, size_t n) const noexcept {
+        if (_M_string_length == 0 || n == 0) return npos;
+        size_t i = _M_string_length - 1;
+        if (pos < i) i = pos;
+        for (;;) {
+            if (memchr(s, _M_p[i], n)) return i;
+            if (i == 0) return npos;
+            i--;
+        }
+    }
+    size_t find_last_of(const string& o, size_t pos = npos) const noexcept { return find_last_of(o._M_p, pos, o._M_string_length); }
+    size_t find_last_of(const char* s, size_t pos = npos) const noexcept { return find_last_of(s, pos, strlen(s)); }
+    size_t find_last_of(char c, size_t pos = npos) const noexcept { return rfind(c, pos); }
+    size_t find_first_not_of(const char* s, size_t pos, size_t n) const noexcept {
+        for (size_t i = pos; i < _M_string_length; i++) if (!n || !memchr(s, _M_p[i], n)) return i;
+        return npos;
+    }
+    size_t find_first_not_of(const string& o, size_t pos = 0) const noexcept { return find_first_not_of(o._M_p, pos, o._M_string_length); }
+    size_t find_first_not_of(const char* s, size_t pos = 0) const noexcept { return find_first_not_of(s, pos, strlen(s)); }
+    size_t find_first_not_of(char c, size_t pos = 0) const noexcept {
+        for (size_t i = pos; i < _M_string_length; i++) if (_M_p[i] != c) return i;
+        return npos;
+    }
+    size_t find_last_not_of(const char* s, size_t pos, size_t n) const noexcept {
+        if (_M_string_length == 0) return npos;
+        size_t i = _M_string_length - 1;
+        if (pos < i) i = pos;
+        for (;;) {
+            if (!n || !memchr(s, _M_p[i], n)) return i;
+            if (i == 0) return npos;
+            i--;
+        }
+    }
+    size_t find_last_not_of(const string& o, size_t pos = npos) const noexcept { return find_last_not_of(o._M_p, pos, o._M_string_length); }
+    size_t find_last_not_of(const char* s, size_t pos = npos) const noexcept { return find_last_not_of(s, pos, strlen(s)); }
+    size_t find_last_not_of(char c, size_t pos = npos) const noexcept {
+        if (_M_string_length == 0) return npos;
+        size_t i = _M_string_length - 1;
+        if (pos < i) i = pos;
+        for (;;) {
+            if (_M_p[i] != c) return i;
+            if (i == 0) return npos;
+            i--;
+        }
+    }
+
+    static int _S_compare(const char* a, size_t na, const char* b, size_t nb) noexcept {
+        size_t n = na < nb ? na : nb;
+        int r = n ? memcmp(a, b, n) : 0;
+        if (r != 0) return r;
+        long d = (long)na - (long)nb;
+        if (d > INT_MAX) return INT_MAX;
+        if (d < INT_MIN) return INT_MIN;
+        return (int)d;
+    }
+    int compare(const string& o) const noexcept { return _S_compare(_M_p, _M_string_length, o._M_p, o._M_string_length); }
+    int compare(const char* s) const noexcept { return _S_compare(_M_p, _M_string_length, s, strlen(s)); }
+    int compare(size_t pos, size_t n, const string& o) const {
+        _M_check(pos, "basic_string::compare");
+        return _S_compare(_M_p + pos, _M_limit(pos, n), o._M_p, o._M_string_length);
+    }
+    int compare(size_t pos, size_t n, const string& o, size_t pos2, size_t n2 = npos) const {
+        _M_check(pos, "basic_string::compare");
+        o._M_check(pos2, "basic_string::compare");
+        return _S_compare(_M_p + pos, _M_limit(pos, n), o._M_p + pos2, o._M_limit(pos2, n2));
+    }
+    int compare(size_t pos, size_t n, const char* s) const {
+        _M_check(pos, "basic_string::compare");
+        return _S_compare(_M_p + pos, _M_limit(pos, n), s, strlen(s));
+    }
+    int compare(size_t pos, size_t n, const char* s, size_t n2) const {
+        _M_check(pos, "basic_string::compare");
+        return _S_compare(_M_p + pos, _M_limit(pos, n), s, n2);
+    }
+    bool starts_with(const string& o) const noexcept { return o._M_string_length <= _M_string_length && memcmp(_M_p, o._M_p, o._M_string_length) == 0; }
+    bool starts_with(const char* s) const noexcept {
+        size_t n = strlen(s);
+        return n <= _M_string_length && memcmp(_M_p, s, n) == 0;
+    }
+    bool starts_with(char c) const noexcept { return _M_string_length > 0 && _M_p[0] == c; }
+    bool ends_with(const string& o) const noexcept { return o._M_string_length <= _M_string_length && memcmp(_M_p + _M_string_length - o._M_string_length, o._M_p, o._M_string_length) == 0; }
+    bool ends_with(const char* s) const noexcept {
+        size_t n = strlen(s);
+        return n <= _M_string_length && memcmp(_M_p + _M_string_length - n, s, n) == 0;
+    }
+    bool ends_with(char c) const noexcept { return _M_string_length > 0 && _M_p[_M_string_length - 1] == c; }
+    bool contains(const string& o) const noexcept { return find(o) != npos; }
+    bool contains(const char* s) const noexcept { return find(s) != npos; }
+    bool contains(char c) const noexcept { return find(c) != npos; }
+};
+template <class C> using basic_string = string;
+
+inline string operator+(const string& a, const string& b) {
+    string r;
+    r.reserve(a.size() + b.size());
+    r.append(a);
+    r.append(b);
+    return r;
+}
+inline string operator+(const string& a, const char* b) {
+    string r(a);
+    r.append(b);
+    return r;
+}
+inline string operator+(const char* a, const string& b) {
+    string r(a);
+    r.append(b);
+    return r;
+}
+inline string operator+(const string& a, char b) {
+    string r(a);
+    r.push_back(b);
+    return r;
+}
+inline string operator+(char a, const string& b) {
+    string r(1, a);
+    r.append(b);
+    return r;
+}
+inline string operator+(string&& a, const string& b) {
+    a.append(b);
+    return std::move(a);
+}
+inline string operator+(string&& a, const char* b) {
+    a.append(b);
+    return std::move(a);
+}
+inline string operator+(string&& a, char b) {
+    a.push_back(b);
+    return std::move(a);
+}
+inline string operator+(const string& a, string&& b) {
+    b.insert(0, a);
+    return std::move(b);
+}
+inline string operator+(const char* a, string&& b) {
+    b.insert(0, a);
+    return std::move(b);
+}
+inline string operator+(string&& a, string&& b) {
+    a.append(b);
+    return std::move(a);
+}
+inline bool operator==(const string& a, const string& b) noexcept { return a.size() == b.size() && a.compare(b) == 0; }
+inline bool operator==(const string& a, const char* b) noexcept { return a.compare(b) == 0; }
+inline bool operator==(const char* a, const string& b) noexcept { return b.compare(a) == 0; }
+inline bool operator!=(const string& a, const string& b) noexcept { return !(a == b); }
+inline bool operator!=(const string& a, const char* b) noexcept { return !(a == b); }
+inline bool operator!=(const char* a, const string& b) noexcept { return !(b == a); }
+inline bool operator<(const string& a, const string& b) noexcept { return a.compare(b) < 0; }
+inline bool operator<(const string& a, const char* b) noexcept { return a.compare(b) < 0; }
+inline bool operator<(const char* a, const string& b) noexcept { return b.compare(a) > 0; }
+inline bool operator>(const string& a, const string& b) noexcept { return a.compare(b) > 0; }
+inline bool operator>(const string& a, const char* b) noexcept { return a.compare(b) > 0; }
+inline bool operator>(const char* a, const string& b) noexcept { return b.compare(a) < 0; }
+inline bool operator<=(const string& a, const string& b) noexcept { return a.compare(b) <= 0; }
+inline bool operator<=(const string& a, const char* b) noexcept { return a.compare(b) <= 0; }
+inline bool operator<=(const char* a, const string& b) noexcept { return b.compare(a) >= 0; }
+inline bool operator>=(const string& a, const string& b) noexcept { return a.compare(b) >= 0; }
+inline bool operator>=(const string& a, const char* b) noexcept { return a.compare(b) >= 0; }
+inline bool operator>=(const char* a, const string& b) noexcept { return b.compare(a) <= 0; }
+inline strong_ordering operator<=>(const string& a, const string& b) noexcept { return a.compare(b) <=> 0; }
+inline strong_ordering operator<=>(const string& a, const char* b) noexcept { return a.compare(b) <=> 0; }
+inline void swap(string& a, string& b) noexcept { a.swap(b); }
+
+inline string to_string(int v) {
+    char buf[16];
+    return string(buf, snprintf(buf, sizeof buf, "%d", v));
+}
+inline string to_string(unsigned v) {
+    char buf[16];
+    return string(buf, snprintf(buf, sizeof buf, "%u", v));
+}
+inline string to_string(long v) {
+    char buf[24];
+    return string(buf, snprintf(buf, sizeof buf, "%ld", v));
+}
+inline string to_string(unsigned long v) {
+    char buf[24];
+    return string(buf, snprintf(buf, sizeof buf, "%lu", v));
+}
+inline string to_string(long long v) {
+    char buf[24];
+    return string(buf, snprintf(buf, sizeof buf, "%lld", v));
+}
+inline string to_string(unsigned long long v) {
+    char buf[24];
+    return string(buf, snprintf(buf, sizeof buf, "%llu", v));
+}
+inline string to_string(float v) {
+    char buf[64];
+    return string(buf, snprintf(buf, sizeof buf, "%f", (double)v));
+}
+inline string to_string(double v) {
+    char buf[340];
+    return string(buf, snprintf(buf, sizeof buf, "%f", v));
+}
+inline string to_string(long double v) {
+    char buf[340];
+    return string(buf, snprintf(buf, sizeof buf, "%Lf", v));
+}
+
+inline long __sto_check(const char* name, const char* s, char* end, size_t* idx) {
+    if (end == s) __throw_invalid_argument(name);
+    if (errno == ERANGE) __throw_out_of_range(name);
+    if (idx) *idx = end - s;
+    return 0;
+}
+inline int stoi(const string& s, size_t* idx = nullptr, int base = 10) {
+    char* end;
+    errno = 0;
+    long v = strtol(s.c_str(), &end, base);
+    __sto_check("stoi", s.c_str(), end, idx);
+    if (v < INT_MIN || v > INT_MAX) __throw_out_of_range("stoi");
+    return (int)v;
+}
+inline long stol(const string& s, size_t* idx = nullptr, int base = 10) {
+    char* end;
+    errno = 0;
+    long v = strtol(s.c_str(), &end, base);
+    __sto_check("stol", s.c_str(), end, idx);
+    return v;
+}
+inline long long stoll(const string& s, size_t* idx = nullptr, int base = 10) {
+    char* end;
+    errno = 0;
+    long long v = strtoll(s.c_str(), &end, base);
+    __sto_check("stoll", s.c_str(), end, idx);
+    return v;
+}
+inline unsigned long stoul(const string& s, size_t* idx = nullptr, int base = 10) {
+    char* end;
+    errno = 0;
+    unsigned long v = strtoul(s.c_str(), &end, base);
+    __sto_check("stoul", s.c_str(), end, idx);
+    return v;
+}
+inline unsigned long long stoull(const string& s, size_t* idx = nullptr, int base = 10) {
+    char* end;
+    errno = 0;
+    unsigned long long v = strtoull(s.c_str(), &end, base);
+    __sto_check("stoull", s.c_str(), end, idx);
+    return v;
+}
+inline float stof(const string& s, size_t* idx = nullptr) {
+    char* end;
+    errno = 0;
+    float v = strtof(s.c_str(), &end);
+    __sto_check("stof", s.c_str(), end, idx);
+    return v;
+}
+inline double stod(const string& s, size_t* idx = nullptr) {
+    char* end;
+    errno = 0;
+    double v = strtod(s.c_str(), &end);
+    __sto_check("stod", s.c_str(), end, idx);
+    return v;
+}
+inline long double stold(const string& s, size_t* idx = nullptr) {
+    char* end;
+    errno = 0;
+    long double v = strtold(s.c_str(), &end);
+    __sto_check("stold", s.c_str(), end, idx);
+    return v;
+}
+
+template <> struct hash<string> {
+    size_t operator()(const string& s) const noexcept { return __hash_bytes(s.data(), s.size(), 0xc70f6907UL); }
+};
+
+inline namespace literals {
+inline namespace string_literals {
+inline string operator""s(const char* s, size_t n) { return string(s, n); }
+}
+}
+}
+#include <string_view>
+#include <stdexcept>

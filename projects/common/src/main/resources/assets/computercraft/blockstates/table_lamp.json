@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "lit=false": {"model": "computercraft:block/table_lamp"},
+        "lit=true": {"model": "computercraft:block/table_lamp_lit"}
+    }
+}

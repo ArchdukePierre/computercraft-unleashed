@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/enriched",
+  "display": {
+    "icon": {
+      "item": "computercraft:fission_reactor"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.critical.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.critical.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "critical": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "critical"
+      }
+    }
+  }
+}

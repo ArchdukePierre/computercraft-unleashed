@@ -1,0 +1,21 @@
+5 2 2.5 5.0 4.5 2
+4 5 3.7 4 ['c']
+2.0 4 2.138089935299395 4.571428571428571 1.16875
+48.0 36.000000000000014 [2.75, 5.5, 8.25] [3.4, 4.0, 4.0, 4.0, 4.5, 5.0, 5.0, 6.2, 7.6]
+1/2 1 0.75
+0.7745966692414834 1.25 LinearRegression(slope=0.8, intercept=0.39999999999999947)
+NormalDist(mu=100.0, sigma=15.0) 100.0 15.0 0.9772498681 129.39946 0.026596152 NormalDist(mu=105.0, sigma=15.0) NormalDist(mu=200.0, sigma=30.0)
+0.6170750775 3.0 1.0
+StatisticsError: mean requires at least one data point
+StatisticsError: variance requires at least two data points
+StatisticsError: no mode for empty data
+StatisticsError: harmonic mean does not support negative values
+3/4 Fraction(3, 4) 1 3/2 1/4 -1/4 -3/4 3/4 9/16 4/3 1.4142135623730951
+3/7 5/4 -1/50 1/2 -3/2 0 1/6
+True True True 1.0 1/4 2 1/12 (3, Fraction(1, 2))
+22/7 355/113 (1, 3)
+4 2 157/50 -3 0.125 True
+[Fraction(1, 3), 0.4, Fraction(1, 2), 1] 1 3 4 False
+True True True False True
+ZeroDivisionError: Fraction(1, 0)
+ValueError: Invalid literal for Fraction: 'abc'

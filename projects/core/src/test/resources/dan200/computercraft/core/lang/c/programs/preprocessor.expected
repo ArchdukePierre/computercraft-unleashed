@@ -1,0 +1,15 @@
+25 8
+hello world 34
+17
+on 1
+debug: 1+2
+plain
+1 3 5
+no args
+one arg 1
+preprocessor.c:42
+main
+5
+arith ok
+unsigned compare in #if
+C11 or later

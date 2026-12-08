@@ -1,0 +1,8 @@
+The Quantum Relay joins the wired network it touches to wireless and ender modems in every dimension. Packets sent on the wired network are re-sent everywhere, and packets from any wireless or ender modem are re-sent on the wired network. A relay never forwards a packet another relay sent, so relays cannot loop.
+
+When connected, peripheral.getType() returns "quantum_relay".
+
+Methods:
+isEnabled()
+setEnabled( enabled )
+getStats() - a table with toWireless, toWired, dropped and enabled

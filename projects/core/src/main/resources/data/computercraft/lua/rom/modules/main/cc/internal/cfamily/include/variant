@@ -1,0 +1,231 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <utility>
+#include <type_traits>
+#include <exception>
+#include <new>
+#include <optional>
+#include <functional>
+#include <bits/hash.h>
+namespace std {
+class bad_variant_access : public exception {
+    const char* _M_reason;
+public:
+    bad_variant_access() noexcept : _M_reason("bad variant access") {}
+    explicit bad_variant_access(const char* r) noexcept : _M_reason(r) {}
+    const char* what() const noexcept override { return _M_reason; }
+};
+struct monostate {};
+constexpr bool operator==(monostate, monostate) noexcept { return true; }
+constexpr bool operator!=(monostate, monostate) noexcept { return false; }
+constexpr bool operator<(monostate, monostate) noexcept { return false; }
+inline constexpr size_t variant_npos = (size_t)-1;
+
+template <class... T> class variant;
+template <class V> struct variant_size;
+template <class... T> struct variant_size<variant<T...>> : integral_constant<size_t, sizeof...(T)> {};
+template <class V> struct variant_size<const V> : variant_size<V> {};
+template <class V> inline constexpr size_t variant_size_v = variant_size<V>::value;
+template <size_t I, class V> struct variant_alternative;
+template <size_t I, class H, class... T> struct variant_alternative<I, variant<H, T...>> : variant_alternative<I - 1, variant<T...>> {};
+template <class H, class... T> struct variant_alternative<0, variant<H, T...>> {
+    typedef H type;
+};
+template <size_t I, class V> struct variant_alternative<I, const V> {
+    typedef const typename variant_alternative<I, V>::type type;
+};
+template <size_t I, class V> using variant_alternative_t = typename variant_alternative<I, V>::type;
+
+template <class... T> struct __max_of;
+template <> struct __max_of<> {
+    static constexpr size_t size = 1;
+    static constexpr size_t align = 1;
+};
+template <class H, class... T> struct __max_of<H, T...> {
+    static constexpr size_t size = sizeof(H) > __max_of<T...>::size ? sizeof(H) : __max_of<T...>::size;
+    static constexpr size_t align = alignof(H) > __max_of<T...>::align ? alignof(H) : __max_of<T...>::align;
+};
+template <size_t I, class U, class... T> struct __variant_exact : integral_constant<size_t, variant_npos> {};
+template <size_t I, class U, class H, class... T> struct __variant_exact<I, U, H, T...>
+    : conditional_t<is_same_v<U, H>, integral_constant<size_t, I>, __variant_exact<I + 1, U, T...>> {};
+template <size_t I, class U, class... T> struct __variant_conv : integral_constant<size_t, variant_npos> {};
+template <size_t I, class U, class H, class... T> struct __variant_conv<I, U, H, T...>
+    : conditional_t<is_convertible_v<U, H> && !(is_same_v<remove_cv_t<H>, bool> && !is_same_v<decay_t<U>, bool>), integral_constant<size_t, I>, __variant_conv<I + 1, U, T...>> {};
+template <class U, class... T> struct __variant_select
+    : integral_constant<size_t, __variant_exact<0, decay_t<U>, T...>::value != variant_npos ? __variant_exact<0, decay_t<U>, T...>::value : __variant_conv<0, U, T...>::value> {};
+template <class X, class... T> struct __variant_index_of;
+template <class X, class... T> struct __variant_index_of<X, X, T...> : integral_constant<size_t, 0> {};
+template <class X, class H, class... T> struct __variant_index_of<X, H, T...> : integral_constant<size_t, 1 + __variant_index_of<X, T...>::value> {};
+
+template <class... T> class variant {
+public:
+    alignas(__max_of<T...>::align) unsigned char _M_buf[__max_of<T...>::size];
+    size_t _M_index;
+    template <size_t I> variant_alternative_t<I, variant>* _M_get() noexcept { return reinterpret_cast<variant_alternative_t<I, variant>*>(_M_buf); }
+    template <size_t I> const variant_alternative_t<I, variant>* _M_get() const noexcept { return reinterpret_cast<const variant_alternative_t<I, variant>*>(_M_buf); }
+    template <size_t I = 0> void _M_destroy() noexcept {
+        if constexpr (I < sizeof...(T)) {
+            if (_M_index == I) {
+                typedef variant_alternative_t<I, variant> A;
+                _M_get<I>()->~A();
+                return;
+            }
+            _M_destroy<I + 1>();
+        }
+    }
+    template <size_t I = 0> void _M_copy_from(const variant& o) {
+        if constexpr (I < sizeof...(T)) {
+            if (o._M_index == I) {
+                ::new ((void*)_M_buf) variant_alternative_t<I, variant>(*o._M_get<I>());
+                _M_index = I;
+                return;
+            }
+            _M_copy_from<I + 1>(o);
+        }
+    }
+    template <size_t I = 0> void _M_move_from(variant& o) {
+        if constexpr (I < sizeof...(T)) {
+            if (o._M_index == I) {
+                ::new ((void*)_M_buf) variant_alternative_t<I, variant>(std::move(*o._M_get<I>()));
+                _M_index = I;
+                return;
+            }
+            _M_move_from<I + 1>(o);
+        }
+    }
+    template <size_t I, class... A> void _M_emplace(A&&... a) {
+        _M_reset();
+        ::new ((void*)_M_buf) variant_alternative_t<I, variant>(std::forward<A>(a)...);
+        _M_index = I;
+    }
+    void _M_reset() noexcept {
+        if (_M_index != variant_npos) _M_destroy();
+        _M_index = variant_npos;
+    }
+    variant() : _M_index(variant_npos) { _M_emplace<0>(); }
+    variant(const variant& o) : _M_index(variant_npos) { _M_copy_from(o); }
+    variant(variant&& o) : _M_index(variant_npos) { _M_move_from(o); }
+    template <class U, class = enable_if_t<!is_same_v<decay_t<U>, variant> && __variant_select<U, T...>::value != variant_npos>>
+    variant(U&& u) : _M_index(variant_npos) { _M_emplace<__variant_select<U, T...>::value>(std::forward<U>(u)); }
+    template <class X, class... A> explicit variant(in_place_type_t<X>, A&&... a) : _M_index(variant_npos) { _M_emplace<__variant_index_of<X, T...>::value>(std::forward<A>(a)...); }
+    template <size_t I, class... A> explicit variant(in_place_index_t<I>, A&&... a) : _M_index(variant_npos) { _M_emplace<I>(std::forward<A>(a)...); }
+    ~variant() { _M_reset(); }
+    variant& operator=(const variant& o) {
+        if (this == &o) return *this;
+        _M_reset();
+        _M_copy_from(o);
+        return *this;
+    }
+    variant& operator=(variant&& o) {
+        if (this == &o) return *this;
+        _M_reset();
+        _M_move_from(o);
+        return *this;
+    }
+    template <class U, class = enable_if_t<!is_same_v<decay_t<U>, variant> && __variant_select<U, T...>::value != variant_npos>>
+    variant& operator=(U&& u) {
+        constexpr size_t I = __variant_select<U, T...>::value;
+        if (_M_index == I) {
+            *_M_get<I>() = std::forward<U>(u);
+        } else {
+            _M_emplace<I>(std::forward<U>(u));
+        }
+        return *this;
+    }
+    template <class X, class... A> X& emplace(A&&... a) {
+        constexpr size_t I = __variant_index_of<X, T...>::value;
+        _M_emplace<I>(std::forward<A>(a)...);
+        return *_M_get<I>();
+    }
+    template <size_t I, class... A> variant_alternative_t<I, variant>& emplace(A&&... a) {
+        _M_emplace<I>(std::forward<A>(a)...);
+        return *_M_get<I>();
+    }
+    constexpr size_t index() const noexcept { return _M_index; }
+    constexpr bool valueless_by_exception() const noexcept { return _M_index == variant_npos; }
+    void swap(variant& o) {
+        variant t(std::move(o));
+        o = std::move(*this);
+        *this = std::move(t);
+    }
+};
+
+template <class X, class... T> constexpr bool holds_alternative(const variant<T...>& v) noexcept { return v.index() == __variant_index_of<X, T...>::value; }
+template <size_t I, class... T> constexpr variant_alternative_t<I, variant<T...>>& get(variant<T...>& v) {
+    if (v.index() != I) throw bad_variant_access(v.valueless_by_exception() ? "std::get: variant is valueless" : "std::get: wrong index for variant");
+    return *v.template _M_get<I>();
+}
+template <size_t I, class... T> constexpr const variant_alternative_t<I, variant<T...>>& get(const variant<T...>& v) {
+    if (v.index() != I) throw bad_variant_access(v.valueless_by_exception() ? "std::get: variant is valueless" : "std::get: wrong index for variant");
+    return *v.template _M_get<I>();
+}
+template <size_t I, class... T> constexpr variant_alternative_t<I, variant<T...>>&& get(variant<T...>&& v) {
+    if (v.index() != I) throw bad_variant_access(v.valueless_by_exception() ? "std::get: variant is valueless" : "std::get: wrong index for variant");
+    return std::move(*v.template _M_get<I>());
+}
+template <class X, class... T> constexpr X& get(variant<T...>& v) { return std::get<__variant_index_of<X, T...>::value>(v); }
+template <class X, class... T> constexpr const X& get(const variant<T...>& v) { return std::get<__variant_index_of<X, T...>::value>(v); }
+template <class X, class... T> constexpr X&& get(variant<T...>&& v) { return std::get<__variant_index_of<X, T...>::value>(std::move(v)); }
+template <size_t I, class... T> constexpr add_pointer_t<variant_alternative_t<I, variant<T...>>> get_if(variant<T...>* v) noexcept {
+    return v && v->index() == I ? v->template _M_get<I>() : nullptr;
+}
+template <size_t I, class... T> constexpr add_pointer_t<const variant_alternative_t<I, variant<T...>>> get_if(const variant<T...>* v) noexcept {
+    return v && v->index() == I ? v->template _M_get<I>() : nullptr;
+}
+template <class X, class... T> constexpr add_pointer_t<X> get_if(variant<T...>* v) noexcept { return std::get_if<__variant_index_of<X, T...>::value>(v); }
+template <class X, class... T> constexpr add_pointer_t<const X> get_if(const variant<T...>* v) noexcept { return std::get_if<__variant_index_of<X, T...>::value>(v); }
+
+template <size_t I, class F, class V> constexpr decltype(auto) __visit_at(F&& f, V&& v) {
+    constexpr size_t N = variant_size_v<remove_reference_t<V>>;
+    if constexpr (I + 1 < N) {
+        if (v.index() == I) return std::invoke(std::forward<F>(f), std::get<I>(std::forward<V>(v)));
+        return std::__visit_at<I + 1>(std::forward<F>(f), std::forward<V>(v));
+    } else {
+        if (v.index() != I) throw bad_variant_access("std::visit: variant is valueless");
+        return std::invoke(std::forward<F>(f), std::get<I>(std::forward<V>(v)));
+    }
+}
+template <class F, class V> constexpr decltype(auto) visit(F&& f, V&& v) { return std::__visit_at<0>(std::forward<F>(f), std::forward<V>(v)); }
+template <class F, class V1, class V2, class... Vs> constexpr decltype(auto) visit(F&& f, V1&& v1, V2&& v2, Vs&&... vs) {
+    return std::visit([&](auto&& a) -> decltype(auto) {
+        return std::visit([&](auto&&... rest) -> decltype(auto) { return std::invoke(f, a, rest...); }, v2, vs...);
+    }, v1);
+}
+template <class R, class F, class... V> constexpr R visit(F&& f, V&&... v) { return static_cast<R>(std::visit(std::forward<F>(f), std::forward<V>(v)...)); }
+
+template <size_t I, class... T> bool __variant_eq(const variant<T...>& a, const variant<T...>& b) {
+    if constexpr (I < sizeof...(T)) {
+        if (a.index() == I) return *a.template _M_get<I>() == *b.template _M_get<I>();
+        return std::__variant_eq<I + 1>(a, b);
+    } else {
+        return true;
+    }
+}
+template <size_t I, class... T> bool __variant_lt(const variant<T...>& a, const variant<T...>& b) {
+    if constexpr (I < sizeof...(T)) {
+        if (a.index() == I) return *a.template _M_get<I>() < *b.template _M_get<I>();
+        return std::__variant_lt<I + 1>(a, b);
+    } else {
+        return false;
+    }
+}
+template <class... T> bool operator==(const variant<T...>& a, const variant<T...>& b) {
+    if (a.index() != b.index()) return false;
+    return std::__variant_eq<0>(a, b);
+}
+template <class... T> bool operator!=(const variant<T...>& a, const variant<T...>& b) { return !(a == b); }
+template <class... T> bool operator<(const variant<T...>& a, const variant<T...>& b) {
+    if (b.valueless_by_exception()) return false;
+    if (a.valueless_by_exception()) return true;
+    if (a.index() != b.index()) return a.index() < b.index();
+    return std::__variant_lt<0>(a, b);
+}
+template <class... T> bool operator>(const variant<T...>& a, const variant<T...>& b) { return b < a; }
+template <class... T> bool operator<=(const variant<T...>& a, const variant<T...>& b) { return !(b < a); }
+template <class... T> bool operator>=(const variant<T...>& a, const variant<T...>& b) { return !(a < b); }
+template <class... T> void swap(variant<T...>& a, variant<T...>& b) { a.swap(b); }
+template <> struct hash<monostate> {
+    size_t operator()(monostate) const noexcept { return (size_t)-7777; }
+};
+}

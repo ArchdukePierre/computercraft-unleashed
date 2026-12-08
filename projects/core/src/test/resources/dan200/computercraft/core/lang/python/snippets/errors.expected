@@ -1,0 +1,415 @@
+@@@ zero_division
+4 182
+5.0
+Traceback (most recent call last):
+  File "/snippet.py", line 4, in <module>
+    print(f(0))
+  File "/snippet.py", line 2, in f
+    return 10 / x
+ZeroDivisionError: division by zero
+@@@ name_error
+0 151
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    print(undefined_name)
+NameError: name 'undefined_name' is not defined
+@@@ name_error_suggestion
+0 157
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    print(valeu)
+NameError: name 'valeu' is not defined. Did you mean: 'value'?
+@@@ type_error_add
+0 151
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    print('a' + 1)
+TypeError: can only concatenate str (not "int") to str
+@@@ type_error_call
+0 125
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    x()
+TypeError: 'int' object is not callable
+@@@ attribute_error
+0 147
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    A().missing
+AttributeError: 'A' object has no attribute 'missing'
+@@@ attribute_error_none
+0 150
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    x.upper()
+AttributeError: 'NoneType' object has no attribute 'upper'
+@@@ index_error
+0 129
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    print(l[5])
+IndexError: list index out of range
+@@@ key_error
+0 109
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    print(d['b'])
+KeyError: 'b'
+@@@ value_error_int
+0 150
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    int('12x')
+ValueError: invalid literal for int() with base 10: '12x'
+@@@ unbound_local
+0 200
+Traceback (most recent call last):
+  File "/snippet.py", line 5, in <module>
+    f()
+  File "/snippet.py", line 3, in f
+    print(x)
+UnboundLocalError: local variable 'x' referenced before assignment
+@@@ recursion_limit
+0 342
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    r(0)
+  File "/snippet.py", line 2, in r
+    return r(n + 1)
+  File "/snippet.py", line 2, in r
+    return r(n + 1)
+  File "/snippet.py", line 2, in r
+    return r(n + 1)
+  [Previous line repeated 996 more times]
+RecursionError: maximum recursion depth exceeded
+@@@ assertion
+0 135
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    assert 1 > 2, 'impossible'
+AssertionError: impossible
+@@@ custom_raise
+0 124
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    raise Boom('kaboom')
+__main__.Boom: kaboom
+@@@ raise_from_trace
+0 314
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    {}['x']
+KeyError: 'x'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/snippet.py", line 4, in <module>
+    raise RuntimeError('wrapped') from e
+RuntimeError: wrapped
+@@@ context_trace
+0 334
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    1 / 0
+ZeroDivisionError: division by zero
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/snippet.py", line 4, in <module>
+    print(undefined)
+NameError: name 'undefined' is not defined
+@@@ nested_calls_trace
+0 252
+Traceback (most recent call last):
+  File "/snippet.py", line 7, in <module>
+    a()
+  File "/snippet.py", line 2, in a
+    b()
+  File "/snippet.py", line 4, in b
+    c()
+  File "/snippet.py", line 6, in c
+    [][0]
+IndexError: list index out of range
+@@@ method_trace
+0 225
+Traceback (most recent call last):
+  File "/snippet.py", line 6, in <module>
+    K().m()
+  File "/snippet.py", line 3, in m
+    return self.n()
+  File "/snippet.py", line 5, in n
+    raise ValueError('in n')
+ValueError: in n
+@@@ generator_trace
+2 182
+1
+Traceback (most recent call last):
+  File "/snippet.py", line 4, in <module>
+    for v in g():
+  File "/snippet.py", line 3, in g
+    raise TypeError('gen fail')
+TypeError: gen fail
+@@@ lambda_trace
+0 188
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    f(1)
+  File "/snippet.py", line 1, in <lambda>
+    f = lambda x: x / 0
+ZeroDivisionError: division by zero
+@@@ comprehension_trace
+0 227
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    print([1 / x for x in [1, 0]])
+  File "/snippet.py", line 1, in <listcomp>
+    print([1 / x for x in [1, 0]])
+ZeroDivisionError: division by zero
+@@@ system_exit_code
+7 0
+before
+@@@ system_exit_message
+0 13
+stopping now
+@@@ keyboard_interrupt_class
+0 123
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    raise KeyboardInterrupt
+KeyboardInterrupt
+@@@ stop_iteration
+0 104
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    next(it)
+StopIteration
+@@@ not_implemented
+0 141
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    raise NotImplementedError('todo')
+NotImplementedError: todo
+@@@ too_many_args
+0 149
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    f(1, 2)
+TypeError: f() takes 1 positional argument but 2 were given
+@@@ missing_args
+0 154
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    f(1)
+TypeError: f() missing 2 required positional arguments: 'b' and 'c'
+@@@ unexpected_kw
+0 147
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    f(a=1, b=2)
+TypeError: f() got an unexpected keyword argument 'b'
+@@@ unhashable
+0 129
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    s = {[1, 2]}
+TypeError: unhashable type: 'list'
+@@@ not_subscriptable
+0 131
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    x[0]
+TypeError: 'int' object is not subscriptable
+@@@ not_iterable
+0 134
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    for i in 42:
+TypeError: 'int' object is not iterable
+@@@ unpack_error
+0 149
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    a, b = [1, 2, 3]
+ValueError: too many values to unpack (expected 2)
+@@@ unpack_too_few
+0 158
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    a, b, c = (1, 2)
+ValueError: not enough values to unpack (expected 3, got 2)
+@@@ compare_error
+0 162
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    print(1 < 'a')
+TypeError: '<' not supported between instances of 'int' and 'str'
+@@@ overflow_float
+0 141
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    print(2.0 ** 10000)
+OverflowError: (34, 'Result too large')
+@@@ import_error
+0 167
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    import no_such_module_here
+ModuleNotFoundError: No module named 'no_such_module_here'
+@@@ import_from_error
+0 173
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    from math import nope
+ImportError: cannot import name 'nope' from 'math' (unknown location)
+@@@ module_attr
+0 145
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    math.nope
+AttributeError: module 'math' has no attribute 'nope'
+@@@ str_index
+0 129
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    'abc'[10]
+IndexError: string index out of range
+@@@ dict_iter_change
+0 148
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    for k in d:
+RuntimeError: dictionary changed size during iteration
+@@@ list_remove_missing
+0 140
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    [1, 2].remove(3)
+ValueError: list.remove(x): x not in list
+@@@ pop_empty
+0 122
+Traceback (most recent call last):
+  File "/snippet.py", line 1, in <module>
+    [].pop()
+IndexError: pop from empty list
+@@@ exception_in_except
+0 320
+Traceback (most recent call last):
+  File "/snippet.py", line 2, in <module>
+    raise ValueError('first')
+ValueError: first
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/snippet.py", line 4, in <module>
+    raise TypeError('second')
+TypeError: second
+@@@ finally_runs
+16 127
+working
+cleanup
+Traceback (most recent call last):
+  File "/snippet.py", line 3, in <module>
+    raise RuntimeError('fail')
+RuntimeError: fail
+@@@ syntax_missing_colon
+0 80
+  File "/snippet.py", line 1
+    if True
+           ^
+SyntaxError: expected ':'
+@@@ syntax_bad_indent
+0 129
+  File "/snippet.py", line 2
+    return 1
+    ^
+IndentationError: expected an indented block after function definition on line 1
+@@@ syntax_unexpected_indent
+0 75
+  File "/snippet.py", line 2
+    y = 2
+IndentationError: unexpected indent
+@@@ syntax_unclosed_paren
+0 91
+  File "/snippet.py", line 1
+    print((1, 2)
+         ^
+SyntaxError: '(' was never closed
+@@@ syntax_unclosed_string
+0 114
+  File "/snippet.py", line 1
+    s = 'abc
+        ^
+SyntaxError: unterminated string literal (detected at line 1)
+@@@ syntax_invalid
+0 79
+  File "/snippet.py", line 1
+    x = = 1
+        ^
+SyntaxError: invalid syntax
+@@@ syntax_assign_literal
+0 126
+  File "/snippet.py", line 1
+    1 = x
+    ^
+SyntaxError: cannot assign to literal here. Maybe you meant '==' instead of '='?
+@@@ syntax_print_statement
+0 143
+  File "/snippet.py", line 1
+    print 'hello'
+    ^^^^^^^^^^^^^
+SyntaxError: Missing parentheses in call to 'print'. Did you mean print(...)?
+@@@ syntax_return_outside
+0 94
+  File "/snippet.py", line 1
+    return 5
+    ^^^^^^^^
+SyntaxError: 'return' outside function
+@@@ syntax_break_outside
+0 83
+  File "/snippet.py", line 1
+    break
+    ^^^^^
+SyntaxError: 'break' outside loop
+@@@ syntax_dedent_mismatch
+0 120
+  File "/snippet.py", line 3
+    y = 2
+         ^
+IndentationError: unindent does not match any outer indentation level
+@@@ syntax_keyword_arg_repeat
+0 102
+  File "/snippet.py", line 1
+    f(a=1, a=2)
+           ^^^
+SyntaxError: keyword argument repeated: a
+@@@ syntax_star_assign
+0 115
+  File "/snippet.py", line 1
+    *a = [1]
+    ^^
+SyntaxError: starred assignment target must be in a list or tuple
+@@@ syntax_nonlocal_module
+0 121
+  File "/snippet.py", line 1
+    nonlocal x
+    ^^^^^^^^^^
+SyntaxError: nonlocal declaration not allowed at module level
+@@@ syntax_tab_error
+0 100
+  File "/snippet.py", line 3
+    y = 2
+TabError: inconsistent use of tabs and spaces in indentation
+@@@ syntax_unmatched_bracket
+0 135
+  File "/snippet.py", line 1
+    x = [1, 2)
+             ^
+SyntaxError: closing parenthesis ')' does not match opening parenthesis '['
+@@@ syntax_eof_in_block
+0 129
+  File "/snippet.py", line 1
+    for i in range(3):
+IndentationError: expected an indented block after 'for' statement on line 1

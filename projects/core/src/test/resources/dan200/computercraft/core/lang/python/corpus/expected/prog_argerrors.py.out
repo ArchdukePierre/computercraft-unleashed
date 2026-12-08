@@ -1,0 +1,21 @@
+(1, 2, 3, 4)
+TypeError: f() takes from 1 to 2 positional arguments but 3 positional arguments (and 1 keyword-only argument) were given
+TypeError: f() takes from 1 to 2 positional arguments but 3 were given
+TypeError: f() missing 1 required positional argument: 'a'
+TypeError: f() missing 1 required keyword-only argument: 'c'
+TypeError: f() got an unexpected keyword argument 'e'
+TypeError: f() got multiple values for argument 'a'
+(1, 2, {'a': 3})
+TypeError: g() missing 1 required positional argument: 'a'
+TypeError: h() got multiple values for argument 'x'
+TypeError: h() got multiple values for argument 'x'
+TypeError: h() got an unexpected keyword argument 'y'
+TypeError: h() takes 1 positional argument but 2 were given
+TypeError: K.m() missing 1 required positional argument: 'p'
+TypeError: K.m() takes from 2 to 3 positional arguments but 4 were given
+TypeError: K.m() got multiple values for argument 'p'
+TypeError: K.m() missing 1 required positional argument: 'p'
+TypeError: f() takes from 1 to 2 positional arguments but 4 positional arguments (and 1 keyword-only argument) were given
+TypeError: f() takes from 1 to 2 positional arguments but 3 positional arguments (and 2 keyword-only arguments) were given
+TypeError: h() missing 1 required positional argument: 'x'
+TypeError: f() got an unexpected keyword argument 'x'

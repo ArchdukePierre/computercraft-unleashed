@@ -1,0 +1,11 @@
+shared=7 worker-2
+counter=5
+future=42
+abc
+true true
+15 true 20
+{k=2}
+in synchronized block
+ASYNC
+latch done 0
+--- stderr ---

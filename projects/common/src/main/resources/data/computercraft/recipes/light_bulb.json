@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "decorations",
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "F": {
+      "item": "computercraft:tungsten_filament"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "G",
+    "F",
+    "N"
+  ],
+  "result": {
+    "count": 2,
+    "item": "computercraft:light_bulb"
+  },
+  "show_notification": true
+}

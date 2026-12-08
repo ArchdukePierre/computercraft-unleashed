@@ -1,0 +1,4 @@
+['ValueError: only\n'] 'NoneType: None\n'
+[Errno 2] No such file: 'x.txt' 2 No such file x.txt True FileNotFoundError
+('a', 1) Exception('a', 1) ('a', 1)  Exception() 'k' ('a', 'b')
+cleanup before the traceback

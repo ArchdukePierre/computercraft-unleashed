@@ -1,0 +1,11 @@
+start
+deep failure
+   at Program.Level(Int32 n) in /Program.cs:line 9
+   at Program.Level(Int32 n) in /Program.cs:line 10
+   at Program.Level(Int32 n) in /Program.cs:line 10
+   at Program.Main() in /Program.cs:line 16
+5
+--- stderr ---
+Unhandled exception. System.DivideByZeroException: Attempted to divide by zero.
+   at Program.Divide(Int32 a, Int32 b) in /Program.cs:line 5
+   at Program.Main() in /Program.cs:line 23

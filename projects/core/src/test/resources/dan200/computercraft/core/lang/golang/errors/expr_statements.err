@@ -1,0 +1,5 @@
+6:2: len (built-in) must be called
+7:2: int (type) is not an expression
+8:2: x + 1 (value of type int) is not used
+9:2: x == 2 (untyped bool value) is not used
+10:2: append(s, 1) (value of type []int) is not used

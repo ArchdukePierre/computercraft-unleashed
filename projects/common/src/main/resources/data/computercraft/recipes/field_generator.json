@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "A": {
+      "item": "computercraft:advanced_casing"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    }
+  },
+  "pattern": [
+    "SPS",
+    "DAD",
+    "SCS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:field_generator"
+  },
+  "show_notification": true
+}

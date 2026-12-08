@@ -1,0 +1,6 @@
+{
+    "variants": {
+        "active=false": {"model": "computercraft:block/field_generator"},
+        "active=true": {"model": "computercraft:block/field_generator_active"}
+    }
+}

@@ -1,0 +1,3 @@
+sum=60 words=6
+brown,fox,jumps,over,quick,the
+--- stderr ---

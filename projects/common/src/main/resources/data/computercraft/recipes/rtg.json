@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "L": {
+      "item": "computercraft:lead_plate"
+    },
+    "C": {
+      "item": "computercraft:copper_coil"
+    },
+    "A": {
+      "item": "computercraft:advanced_casing"
+    }
+  },
+  "pattern": [
+    "LCL",
+    "CAC",
+    "LCL"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:rtg"
+  },
+  "show_notification": true
+}

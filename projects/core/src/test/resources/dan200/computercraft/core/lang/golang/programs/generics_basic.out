@@ -1,0 +1,12 @@
+6 4 9
+[* ** ***]
+[2 4 6]
+7 banana 2.5
+2
+b true
+"" false
+x=1
+[1=true 2=false]
+2
+0.30000000000000004
+main.Stack[string] main.Pair[string,int]

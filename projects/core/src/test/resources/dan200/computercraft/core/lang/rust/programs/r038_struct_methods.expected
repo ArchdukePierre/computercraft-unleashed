@@ -1,0 +1,10 @@
+Ann     84.0
+Bob     60.0
+Cy       n/a
+Some("Ann")
+Bob     86.7
+Some("Bob")
+Ann/Bob/Cy
+true
+2
+["Bob", "Ann"]

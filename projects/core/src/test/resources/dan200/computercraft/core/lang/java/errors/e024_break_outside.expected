@@ -1,0 +1,5 @@
+COMPILE ERROR
+Main.java:5: error: break outside switch or loop
+            break;
+            ^
+1 error

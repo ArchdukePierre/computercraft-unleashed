@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "computercraft:block/quantum_item_teleporter_side",
+    "north": "computercraft:block/quantum_item_teleporter_front",
+    "south": "computercraft:block/quantum_item_teleporter_back",
+    "east": "computercraft:block/quantum_item_teleporter_side",
+    "west": "computercraft:block/quantum_item_teleporter_side",
+    "up": "computercraft:block/quantum_item_teleporter_top",
+    "down": "computercraft:block/quantum_teleporter_bottom"
+  }
+}

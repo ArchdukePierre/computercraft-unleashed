@@ -1,0 +1,9 @@
+a/b/c.txt /y/z a/b q ('/a/b', 'c.txt') ('', 'file') ('/', '')
+('archive.tar', '.gz') ('.bashrc', '') ('a.b/c', '') ('noext', '') ('...', '') ('a', '.')
+z.py  /x/y  /// ('//a//b', '')
+/a/b/d ../b . //x /x .
+True False b/c ../.. . ../../p/q
+ab  [1, 2] /a/b a
+/ . . .. ABC
+ValueError: Can't mix absolute and relative paths
+ValueError: no path specified

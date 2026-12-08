@@ -1,0 +1,121 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <utility>
+#include <type_traits>
+#include <bits/iterator_base.h>
+namespace std {
+template <class It, class T> constexpr T accumulate(It first, It last, T init) {
+    for (; first != last; ++first) init = std::move(init) + *first;
+    return init;
+}
+template <class It, class T, class Op> constexpr T accumulate(It first, It last, T init, Op op) {
+    for (; first != last; ++first) init = op(std::move(init), *first);
+    return init;
+}
+template <class It, class T> constexpr T reduce(It first, It last, T init) { return std::accumulate(first, last, init); }
+template <class It, class T, class Op> constexpr T reduce(It first, It last, T init, Op op) { return std::accumulate(first, last, init, op); }
+template <class It> constexpr typename iterator_traits<It>::value_type reduce(It first, It last) {
+    return std::accumulate(first, last, typename iterator_traits<It>::value_type());
+}
+template <class A, class B, class T> constexpr T inner_product(A f1, A l1, B f2, T init) {
+    for (; f1 != l1; ++f1, ++f2) init = std::move(init) + *f1 * *f2;
+    return init;
+}
+template <class A, class B, class T, class P, class M> constexpr T inner_product(A f1, A l1, B f2, T init, P plus, M mul) {
+    for (; f1 != l1; ++f1, ++f2) init = plus(std::move(init), mul(*f1, *f2));
+    return init;
+}
+template <class A, class B, class T, class R, class Tr> constexpr T transform_reduce(A f1, A l1, B f2, T init, R reduce, Tr transform) {
+    for (; f1 != l1; ++f1, ++f2) init = reduce(std::move(init), transform(*f1, *f2));
+    return init;
+}
+template <class A, class T, class R, class Tr> constexpr T transform_reduce(A f1, A l1, T init, R reduce, Tr transform) {
+    for (; f1 != l1; ++f1) init = reduce(std::move(init), transform(*f1));
+    return init;
+}
+template <class It, class O> constexpr O partial_sum(It first, It last, O d) {
+    if (first == last) return d;
+    auto sum = *first;
+    *d = sum;
+    while (++first != last) {
+        sum = std::move(sum) + *first;
+        *++d = sum;
+    }
+    return ++d;
+}
+template <class It, class O, class Op> constexpr O partial_sum(It first, It last, O d, Op op) {
+    if (first == last) return d;
+    auto sum = *first;
+    *d = sum;
+    while (++first != last) {
+        sum = op(std::move(sum), *first);
+        *++d = sum;
+    }
+    return ++d;
+}
+template <class It, class O> constexpr O inclusive_scan(It first, It last, O d) { return std::partial_sum(first, last, d); }
+template <class It, class O, class T> constexpr O exclusive_scan(It first, It last, O d, T init) {
+    for (; first != last; ++first, ++d) {
+        T v = *first;
+        *d = init;
+        init = std::move(init) + v;
+    }
+    return d;
+}
+template <class It, class O> constexpr O adjacent_difference(It first, It last, O d) {
+    if (first == last) return d;
+    auto acc = *first;
+    *d = acc;
+    while (++first != last) {
+        auto val = *first;
+        *++d = val - std::move(acc);
+        acc = std::move(val);
+    }
+    return ++d;
+}
+template <class It, class O, class Op> constexpr O adjacent_difference(It first, It last, O d, Op op) {
+    if (first == last) return d;
+    auto acc = *first;
+    *d = acc;
+    while (++first != last) {
+        auto val = *first;
+        *++d = op(val, std::move(acc));
+        acc = std::move(val);
+    }
+    return ++d;
+}
+template <class It, class T> constexpr void iota(It first, It last, T v) {
+    for (; first != last; ++first, ++v) *first = v;
+}
+template <class M, class N> constexpr common_type_t<M, N> gcd(M m, N n) {
+    typedef common_type_t<M, N> C;
+    C a = m < 0 ? -(C)m : (C)m;
+    C b = n < 0 ? -(C)n : (C)n;
+    while (b != 0) {
+        C t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+template <class M, class N> constexpr common_type_t<M, N> lcm(M m, N n) {
+    typedef common_type_t<M, N> C;
+    if (m == 0 || n == 0) return 0;
+    C a = m < 0 ? -(C)m : (C)m;
+    C b = n < 0 ? -(C)n : (C)n;
+    return a / std::gcd(a, b) * b;
+}
+template <class T> constexpr enable_if_t<is_integral_v<T>, T> midpoint(T a, T b) noexcept {
+    typedef make_unsigned_t<T> U;
+    int k = 1;
+    U m = a, M = b;
+    if (a > b) {
+        k = -1;
+        m = b;
+        M = a;
+    }
+    return a + k * (T)(U(M - m) >> 1);
+}
+template <class T> constexpr enable_if_t<is_floating_point_v<T>, T> midpoint(T a, T b) noexcept { return a + (b - a) / 2; }
+}

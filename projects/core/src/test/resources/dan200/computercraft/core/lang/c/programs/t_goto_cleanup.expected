@@ -1,0 +1,8 @@
+fail_at 0 -> rc 0
+fail_at 1 -> rc -1
+fail_at 2 -> rc -1
+fail_at 3 -> rc -1
+i=0
+i=1
+i=2
+found 1 2

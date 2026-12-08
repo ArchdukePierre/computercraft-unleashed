@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "computercraft:steel_block",
+    "computercraft:tungsten_block"
+  ]
+}

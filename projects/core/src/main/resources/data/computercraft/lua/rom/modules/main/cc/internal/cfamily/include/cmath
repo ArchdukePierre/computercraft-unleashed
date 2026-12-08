@@ -1,0 +1,316 @@
+// SPDX-FileCopyrightText: 2026 The CC: Tweaked Developers
+// SPDX-License-Identifier: MPL-2.0
+#pragma once
+#include <math.h>
+#include <stdlib.h>
+#include <type_traits>
+#include <bits/std_abs.h>
+namespace std {
+using ::float_t;
+using ::double_t;
+using ::sqrt;
+using ::cbrt;
+using ::exp;
+using ::exp2;
+using ::expm1;
+using ::log;
+using ::log10;
+using ::log2;
+using ::log1p;
+using ::logb;
+using ::sin;
+using ::cos;
+using ::tan;
+using ::asin;
+using ::acos;
+using ::atan;
+using ::sinh;
+using ::cosh;
+using ::tanh;
+using ::asinh;
+using ::acosh;
+using ::atanh;
+using ::fabs;
+using ::floor;
+using ::ceil;
+using ::round;
+using ::trunc;
+using ::rint;
+using ::nearbyint;
+using ::erf;
+using ::erfc;
+using ::tgamma;
+using ::lgamma;
+using ::pow;
+using ::atan2;
+using ::hypot;
+using ::fmod;
+using ::remainder;
+using ::fmax;
+using ::fmin;
+using ::fdim;
+using ::copysign;
+using ::nextafter;
+using ::lround;
+using ::llround;
+using ::lrint;
+using ::llrint;
+using ::ilogb;
+using ::fma;
+using ::frexp;
+using ::ldexp;
+using ::scalbn;
+using ::modf;
+using ::nan;
+using ::acosf;
+using ::asinf;
+using ::atanf;
+using ::atan2f;
+using ::cbrtf;
+using ::ceilf;
+using ::copysignf;
+using ::cosf;
+using ::coshf;
+using ::expf;
+using ::exp2f;
+using ::fabsf;
+using ::floorf;
+using ::fmaxf;
+using ::fminf;
+using ::fmodf;
+using ::frexpf;
+using ::hypotf;
+using ::ldexpf;
+using ::logf;
+using ::log10f;
+using ::log2f;
+using ::lroundf;
+using ::modff;
+using ::nanf;
+using ::powf;
+using ::rintf;
+using ::roundf;
+using ::sinf;
+using ::sinhf;
+using ::sqrtf;
+using ::tanf;
+using ::tanhf;
+using ::truncf;
+using ::abs;
+using ::labs;
+using ::llabs;
+using ::div;
+using ::ldiv;
+using ::lldiv;
+using ::div_t;
+using ::ldiv_t;
+using ::lldiv_t;
+inline float sqrt(float x) { return ::sqrtf(x); }
+inline long double sqrt(long double x) { return ::sqrt((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double sqrt(T x) { return ::sqrt((double)x); }
+inline float cbrt(float x) { return ::cbrtf(x); }
+inline long double cbrt(long double x) { return ::cbrt((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double cbrt(T x) { return ::cbrt((double)x); }
+inline float exp(float x) { return ::expf(x); }
+inline long double exp(long double x) { return ::exp((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double exp(T x) { return ::exp((double)x); }
+inline float exp2(float x) { return ::exp2f(x); }
+inline long double exp2(long double x) { return ::exp2((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double exp2(T x) { return ::exp2((double)x); }
+inline float expm1(float x) { return (float)::expm1((double)x); }
+inline long double expm1(long double x) { return ::expm1((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double expm1(T x) { return ::expm1((double)x); }
+inline float log(float x) { return ::logf(x); }
+inline long double log(long double x) { return ::log((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double log(T x) { return ::log((double)x); }
+inline float log10(float x) { return ::log10f(x); }
+inline long double log10(long double x) { return ::log10((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double log10(T x) { return ::log10((double)x); }
+inline float log2(float x) { return ::log2f(x); }
+inline long double log2(long double x) { return ::log2((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double log2(T x) { return ::log2((double)x); }
+inline float log1p(float x) { return (float)::log1p((double)x); }
+inline long double log1p(long double x) { return ::log1p((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double log1p(T x) { return ::log1p((double)x); }
+inline float logb(float x) { return (float)::logb((double)x); }
+inline long double logb(long double x) { return ::logb((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double logb(T x) { return ::logb((double)x); }
+inline float sin(float x) { return ::sinf(x); }
+inline long double sin(long double x) { return ::sin((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double sin(T x) { return ::sin((double)x); }
+inline float cos(float x) { return ::cosf(x); }
+inline long double cos(long double x) { return ::cos((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double cos(T x) { return ::cos((double)x); }
+inline float tan(float x) { return ::tanf(x); }
+inline long double tan(long double x) { return ::tan((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double tan(T x) { return ::tan((double)x); }
+inline float asin(float x) { return ::asinf(x); }
+inline long double asin(long double x) { return ::asin((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double asin(T x) { return ::asin((double)x); }
+inline float acos(float x) { return ::acosf(x); }
+inline long double acos(long double x) { return ::acos((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double acos(T x) { return ::acos((double)x); }
+inline float atan(float x) { return ::atanf(x); }
+inline long double atan(long double x) { return ::atan((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double atan(T x) { return ::atan((double)x); }
+inline float sinh(float x) { return ::sinhf(x); }
+inline long double sinh(long double x) { return ::sinh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double sinh(T x) { return ::sinh((double)x); }
+inline float cosh(float x) { return ::coshf(x); }
+inline long double cosh(long double x) { return ::cosh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double cosh(T x) { return ::cosh((double)x); }
+inline float tanh(float x) { return ::tanhf(x); }
+inline long double tanh(long double x) { return ::tanh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double tanh(T x) { return ::tanh((double)x); }
+inline float asinh(float x) { return (float)::asinh((double)x); }
+inline long double asinh(long double x) { return ::asinh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double asinh(T x) { return ::asinh((double)x); }
+inline float acosh(float x) { return (float)::acosh((double)x); }
+inline long double acosh(long double x) { return ::acosh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double acosh(T x) { return ::acosh((double)x); }
+inline float atanh(float x) { return (float)::atanh((double)x); }
+inline long double atanh(long double x) { return ::atanh((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double atanh(T x) { return ::atanh((double)x); }
+inline float fabs(float x) { return ::fabsf(x); }
+inline long double fabs(long double x) { return ::fabs((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double fabs(T x) { return ::fabs((double)x); }
+inline float floor(float x) { return ::floorf(x); }
+inline long double floor(long double x) { return ::floor((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double floor(T x) { return ::floor((double)x); }
+inline float ceil(float x) { return ::ceilf(x); }
+inline long double ceil(long double x) { return ::ceil((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double ceil(T x) { return ::ceil((double)x); }
+inline float round(float x) { return ::roundf(x); }
+inline long double round(long double x) { return ::round((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double round(T x) { return ::round((double)x); }
+inline float trunc(float x) { return ::truncf(x); }
+inline long double trunc(long double x) { return ::trunc((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double trunc(T x) { return ::trunc((double)x); }
+inline float rint(float x) { return ::rintf(x); }
+inline long double rint(long double x) { return ::rint((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double rint(T x) { return ::rint((double)x); }
+inline float nearbyint(float x) { return (float)::nearbyint((double)x); }
+inline long double nearbyint(long double x) { return ::nearbyint((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double nearbyint(T x) { return ::nearbyint((double)x); }
+inline float erf(float x) { return (float)::erf((double)x); }
+inline long double erf(long double x) { return ::erf((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double erf(T x) { return ::erf((double)x); }
+inline float erfc(float x) { return (float)::erfc((double)x); }
+inline long double erfc(long double x) { return ::erfc((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double erfc(T x) { return ::erfc((double)x); }
+inline float tgamma(float x) { return (float)::tgamma((double)x); }
+inline long double tgamma(long double x) { return ::tgamma((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double tgamma(T x) { return ::tgamma((double)x); }
+inline float lgamma(float x) { return (float)::lgamma((double)x); }
+inline long double lgamma(long double x) { return ::lgamma((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double lgamma(T x) { return ::lgamma((double)x); }
+inline float pow(float x, float y) { return ::powf(x, y); }
+inline long double pow(long double x, long double y) { return ::pow((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> pow(A x, B y) { return ::pow((double)x, (double)y); }
+inline float atan2(float x, float y) { return ::atan2f(x, y); }
+inline long double atan2(long double x, long double y) { return ::atan2((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> atan2(A x, B y) { return ::atan2((double)x, (double)y); }
+inline float hypot(float x, float y) { return ::hypotf(x, y); }
+inline long double hypot(long double x, long double y) { return ::hypot((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> hypot(A x, B y) { return ::hypot((double)x, (double)y); }
+inline float fmod(float x, float y) { return ::fmodf(x, y); }
+inline long double fmod(long double x, long double y) { return ::fmod((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> fmod(A x, B y) { return ::fmod((double)x, (double)y); }
+inline float remainder(float x, float y) { return (float)::remainder((double)x, (double)y); }
+inline long double remainder(long double x, long double y) { return ::remainder((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> remainder(A x, B y) { return ::remainder((double)x, (double)y); }
+inline float fmax(float x, float y) { return ::fmaxf(x, y); }
+inline long double fmax(long double x, long double y) { return ::fmax((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> fmax(A x, B y) { return ::fmax((double)x, (double)y); }
+inline float fmin(float x, float y) { return ::fminf(x, y); }
+inline long double fmin(long double x, long double y) { return ::fmin((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> fmin(A x, B y) { return ::fmin((double)x, (double)y); }
+inline float fdim(float x, float y) { return (float)::fdim((double)x, (double)y); }
+inline long double fdim(long double x, long double y) { return ::fdim((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> fdim(A x, B y) { return ::fdim((double)x, (double)y); }
+inline float copysign(float x, float y) { return ::copysignf(x, y); }
+inline long double copysign(long double x, long double y) { return ::copysign((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> copysign(A x, B y) { return ::copysign((double)x, (double)y); }
+inline float nextafter(float x, float y) { return (float)::nextafter((double)x, (double)y); }
+inline long double nextafter(long double x, long double y) { return ::nextafter((double)x, (double)y); }
+template <class A, class B, class = enable_if_t<is_arithmetic_v<A> && is_arithmetic_v<B> && !(is_same_v<A, B> && is_floating_point_v<A>)>> inline conditional_t<is_same_v<A, long double> || is_same_v<B, long double>, long double, conditional_t<is_same_v<A, float> && is_same_v<B, float>, float, double>> nextafter(A x, B y) { return ::nextafter((double)x, (double)y); }
+inline long lround(float x) { return ::lround((double)x); }
+inline long lround(long double x) { return ::lround((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline long lround(T x) { return ::lround((double)x); }
+inline long long llround(float x) { return ::llround((double)x); }
+inline long long llround(long double x) { return ::llround((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline long long llround(T x) { return ::llround((double)x); }
+inline long lrint(float x) { return ::lrint((double)x); }
+inline long lrint(long double x) { return ::lrint((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline long lrint(T x) { return ::lrint((double)x); }
+inline long long llrint(float x) { return ::llrint((double)x); }
+inline long long llrint(long double x) { return ::llrint((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline long long llrint(T x) { return ::llrint((double)x); }
+inline int ilogb(float x) { return ::ilogb((double)x); }
+inline int ilogb(long double x) { return ::ilogb((double)x); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline int ilogb(T x) { return ::ilogb((double)x); }
+inline float fma(float x, float y, float z) { return (float)::fma(x, y, z); }
+inline long double fma(long double x, long double y, long double z) { return ::fma((double)x, (double)y, (double)z); }
+inline float frexp(float x, int* e) { return ::frexpf(x, e); }
+inline long double frexp(long double x, int* e) { return ::frexp((double)x, e); }
+inline float ldexp(float x, int e) { return ::ldexpf(x, e); }
+inline long double ldexp(long double x, int e) { return ::ldexp((double)x, e); }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline double ldexp(T x, int e) { return ::ldexp((double)x, e); }
+inline float scalbn(float x, int e) { return (float)::scalbn(x, e); }
+inline long double scalbn(long double x, int e) { return ::scalbn((double)x, e); }
+inline float modf(float x, float* i) { return ::modff(x, i); }
+inline long double modf(long double x, long double* i) {
+    double d;
+    double r = ::modf((double)x, &d);
+    *i = d;
+    return r;
+}
+inline double hypot(double x, double y, double z) { return ::sqrt(x * x + y * y + z * z); }
+inline float hypot(float x, float y, float z) { return (float)::sqrt((double)x * x + (double)y * y + (double)z * z); }
+constexpr double lerp(double a, double b, double t) noexcept {
+    if ((a <= 0 && b >= 0) || (a >= 0 && b <= 0)) return t * b + (1 - t) * a;
+    if (t == 1) return b;
+    double x = a + t * (b - a);
+    if ((t > 1) == (b > a)) return b < x ? x : b;
+    return x < b ? x : b;
+}
+constexpr float lerp(float a, float b, float t) noexcept { return (float)std::lerp((double)a, (double)b, (double)t); }
+inline bool isnan(double x) { return ::__isnan(x) != 0; }
+inline bool isnan(float x) { return ::__isnan((double)x) != 0; }
+inline bool isnan(long double x) { return ::__isnan((double)x) != 0; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline bool isnan(T x) { return ::__isnan((double)x) != 0; }
+inline bool isinf(double x) { return ::__isinf(x) != 0; }
+inline bool isinf(float x) { return ::__isinf((double)x) != 0; }
+inline bool isinf(long double x) { return ::__isinf((double)x) != 0; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline bool isinf(T x) { return ::__isinf((double)x) != 0; }
+inline bool isfinite(double x) { return ::__isfinite(x) != 0; }
+inline bool isfinite(float x) { return ::__isfinite((double)x) != 0; }
+inline bool isfinite(long double x) { return ::__isfinite((double)x) != 0; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline bool isfinite(T x) { return ::__isfinite((double)x) != 0; }
+inline bool isnormal(double x) { return ::__isnormal(x) != 0; }
+inline bool isnormal(float x) { return ::__isnormal((double)x) != 0; }
+inline bool isnormal(long double x) { return ::__isnormal((double)x) != 0; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline bool isnormal(T x) { return ::__isnormal((double)x) != 0; }
+inline bool signbit(double x) { return ::__signbit(x) != 0; }
+inline bool signbit(float x) { return ::__signbit((double)x) != 0; }
+inline bool signbit(long double x) { return ::__signbit((double)x) != 0; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline bool signbit(T x) { return ::__signbit((double)x) != 0; }
+inline int fpclassify(double x) { return ::__fpclassify(x) ; }
+inline int fpclassify(float x) { return ::__fpclassify((double)x) ; }
+inline int fpclassify(long double x) { return ::__fpclassify((double)x) ; }
+template <class T, class = enable_if_t<is_integral_v<T>>> inline int fpclassify(T x) { return ::__fpclassify((double)x) ; }
+inline bool isgreater(double x, double y) { return x > y; }
+inline bool isgreaterequal(double x, double y) { return x >= y; }
+inline bool isless(double x, double y) { return x < y; }
+inline bool islessequal(double x, double y) { return x <= y; }
+inline bool islessgreater(double x, double y) { return x < y || x > y; }
+inline bool isunordered(double x, double y) { return ::__isnan(x) || ::__isnan(y); }
+}
+#ifdef __cplusplus
+using std::isnan;
+using std::isinf;
+using std::isfinite;
+using std::isnormal;
+using std::signbit;
+using std::fpclassify;
+#endif

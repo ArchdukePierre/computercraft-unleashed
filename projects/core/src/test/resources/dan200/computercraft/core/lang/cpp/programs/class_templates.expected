@@ -1,0 +1,5 @@
+11100 size=3 cap=3
+30 20 10 
+yx 8
+value pointer bool 3
+age 2.5

@@ -1,0 +1,4 @@
+  File "/err_syntax_utf8_bracket.py", line 1
+    print("été", (1, 2]
+                      ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('

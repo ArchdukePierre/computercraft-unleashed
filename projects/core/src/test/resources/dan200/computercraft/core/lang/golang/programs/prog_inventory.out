@@ -1,0 +1,12 @@
+error: only 40 oak log left
+error: no item "stick"
+NAME         KIND      QTY    VALUE
+-----------------------------------
+oak log      blocks     40    10.00
+cobblestone  blocks    128     6.40
+emerald      gems        2   120.00
+diamond      gems        2    80.00
+iron ingot   metals     20    50.00
+-----------------------------------
+TOTAL                        266.40
+blocks=6.2% gems=75.1% metals=18.8% 

@@ -1,0 +1,26 @@
+{
+  "parent": "computercraft:unleashed/lamp",
+  "display": {
+    "icon": {
+      "item": "computercraft:chandelier"
+    },
+    "title": {
+      "translate": "advancements.computercraft.unleashed.chandelier.title"
+    },
+    "description": {
+      "translate": "advancements.computercraft.unleashed.chandelier.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "chandelier": {
+      "trigger": "computercraft:unleashed",
+      "conditions": {
+        "event": "chandelier"
+      }
+    }
+  }
+}

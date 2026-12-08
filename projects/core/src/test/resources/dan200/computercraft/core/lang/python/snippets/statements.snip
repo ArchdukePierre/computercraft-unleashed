@@ -1,0 +1,571 @@
+### if_elif
+x = 5
+if x > 10:
+    print('big')
+elif x > 3:
+    print('medium')
+else:
+    print('small')
+### while_else
+n = 0
+while n < 3:
+    n += 1
+else:
+    print('done', n)
+### for_break_else
+for i in range(5):
+    if i == 3:
+        break
+else:
+    print('no break')
+print(i)
+### for_continue
+for i in range(6):
+    if i % 2:
+        continue
+    print(i, end=' ')
+print()
+### nested_loops
+for i in range(3):
+    for j in range(3):
+        if j > i:
+            break
+        print(i, j)
+### walrus
+data = [1, 5, 9]
+if (n := len(data)) > 2:
+    print(f'{n} items')
+print([y for x in data if (y := x * 2) > 4])
+### chained_assign
+a = b = c = [1]
+b.append(2)
+print(a, c, a is c)
+x, *y, z = range(6)
+print(x, y, z)
+### swap
+a, b = 1, 2
+a, b = b, a
+print(a, b)
+(a, b), c = (3, 4), 5
+print(a, b, c)
+### augmented
+x = 10
+x += 5
+x -= 3
+x *= 2
+x //= 5
+x **= 3
+x %= 7
+x <<= 2
+x |= 1
+x ^= 8
+x &= 0b11011
+x >>= 1
+print(x)
+### del_stmt
+x = [1, 2, 3, 4]
+del x[1]
+print(x)
+del x[:2]
+print(x)
+d = {'a': 1}
+del d['a']
+print(d)
+y = 1
+del y
+print('y' in dir())
+### global_nonlocal
+count = 0
+def inc():
+    global count
+    count += 1
+def outer():
+    v = 1
+    def inner():
+        nonlocal v
+        v += 1
+    inner()
+    return v
+inc()
+inc()
+print(count, outer())
+### closure_counter
+def make():
+    n = 0
+    def step():
+        nonlocal n
+        n += 1
+        return n
+    return step
+s = make()
+print(s(), s(), s())
+### closure_late_binding
+fs = [lambda: i for i in range(3)]
+print([f() for f in fs])
+gs = [lambda i=i: i for i in range(3)]
+print([g() for g in gs])
+### default_args
+def f(a, b=2, *args, c=3, **kw):
+    return a, b, args, c, kw
+print(f(1))
+print(f(1, 5, 6, 7, c=8, d=9))
+### mutable_default
+def f(x, acc=[]):
+    acc.append(x)
+    return acc
+print(f(1), f(2))
+### keyword_only
+def f(*, a, b=1):
+    return a + b
+print(f(a=2))
+try:
+    f(1)
+except TypeError as e:
+    print(e)
+### positional_only
+def f(a, b, /, c):
+    return a + b + c
+print(f(1, 2, c=3))
+try:
+    f(a=1, b=2, c=3)
+except TypeError as e:
+    print(e)
+### star_unpack_call
+def f(a, b, c):
+    return a * 100 + b * 10 + c
+args = [1, 2]
+print(f(*args, 3), f(**{'a': 1, 'b': 2, 'c': 3}), f(1, *[2], **{'c': 3}))
+### lambda_sort
+people = [('bob', 25), ('al', 30), ('cy', 20)]
+print(sorted(people, key=lambda p: p[1]))
+print(max(people, key=lambda p: len(p[0])))
+### recursion_fib
+def fib(n):
+    return n if n < 2 else fib(n - 1) + fib(n - 2)
+print([fib(i) for i in range(15)])
+### generator_basic
+def gen():
+    yield 1
+    yield 2
+    return 3
+g = gen()
+print(next(g), next(g))
+try:
+    next(g)
+except StopIteration as e:
+    print('stop', e.value)
+### generator_send
+def acc():
+    total = 0
+    while True:
+        x = yield total
+        total += x
+g = acc()
+next(g)
+print(g.send(5), g.send(10))
+### yield_from
+def inner():
+    yield 1
+    yield 2
+    return 'r'
+def outer():
+    r = yield from inner()
+    yield r
+print(list(outer()))
+### generator_expression
+print(sum(x * x for x in range(10)), list(x for x in 'ab'), any(c.isdigit() for c in 'a1'))
+### class_basic
+class P:
+    def __init__(self, x):
+        self.x = x
+    def __repr__(self):
+        return f'P({self.x})'
+print(P(3), [P(1)])
+### class_inherit
+class A:
+    def hi(self):
+        return 'A'
+class B(A):
+    def hi(self):
+        return 'B+' + super().hi()
+print(B().hi(), isinstance(B(), A), issubclass(B, A), B.__mro__)
+### class_attrs
+class C:
+    count = 0
+    def __init__(self):
+        C.count += 1
+C()
+C()
+print(C.count, C().count)
+### property
+class T:
+    def __init__(self):
+        self._c = 0
+    @property
+    def c(self):
+        return self._c
+    @c.setter
+    def c(self, v):
+        self._c = max(0, v)
+t = T()
+t.c = -5
+print(t.c)
+t.c = 7
+print(t.c)
+### staticmethod_classmethod
+class M:
+    factor = 2
+    @staticmethod
+    def s(x):
+        return x + 1
+    @classmethod
+    def c(cls, x):
+        return x * cls.factor
+print(M.s(1), M.c(5), M().c(2))
+### dunder_ops
+class V:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+    def __add__(self, o):
+        return V(self.x + o.x, self.y + o.y)
+    def __eq__(self, o):
+        return (self.x, self.y) == (o.x, o.y)
+    def __repr__(self):
+        return f'V({self.x}, {self.y})'
+    def __len__(self):
+        return 2
+    def __getitem__(self, i):
+        return (self.x, self.y)[i]
+v = V(1, 2) + V(3, 4)
+print(v, v == V(4, 6), len(v), v[1], list(v))
+### dunder_compare
+from functools import total_ordering
+@total_ordering
+class N:
+    def __init__(self, n):
+        self.n = n
+    def __lt__(self, o):
+        return self.n < o.n
+    def __eq__(self, o):
+        return self.n == o.n
+print(N(1) < N(2), N(2) >= N(1), sorted([N(3), N(1)], key=lambda x: x.n)[0].n)
+### context_manager
+class CM:
+    def __enter__(self):
+        print('enter')
+        return self
+    def __exit__(self, t, v, tb):
+        print('exit', t.__name__ if t else None)
+        return True
+with CM():
+    raise ValueError('x')
+print('after')
+### try_finally
+def f():
+    try:
+        return 'try'
+    finally:
+        print('finally')
+print(f())
+### try_else
+try:
+    x = 1
+except Exception:
+    print('no')
+else:
+    print('else', x)
+finally:
+    print('fin')
+### exception_hierarchy
+try:
+    {}['k']
+except LookupError as e:
+    print(type(e).__name__, isinstance(e, KeyError), e.args)
+### raise_from
+try:
+    try:
+        1 / 0
+    except ZeroDivisionError as e:
+        raise ValueError('bad') from e
+except ValueError as e:
+    print(e, type(e.__cause__).__name__)
+### custom_exception
+class AppError(Exception):
+    def __init__(self, code):
+        super().__init__(f'code {code}')
+        self.code = code
+try:
+    raise AppError(42)
+except AppError as e:
+    print(e, e.code, repr(e))
+### match_literals
+def f(x):
+    match x:
+        case 0:
+            return 'zero'
+        case 1 | 2:
+            return 'small'
+        case int(n) if n < 0:
+            return 'negative'
+        case _:
+            return 'other'
+print([f(v) for v in [0, 2, -5, 9]])
+### match_sequence
+def f(p):
+    match p:
+        case []:
+            return 'empty'
+        case [x]:
+            return f'one {x}'
+        case [x, *rest]:
+            return f'first {x} rest {rest}'
+print(f([]), f([1]), f([1, 2, 3]))
+### match_mapping
+def f(d):
+    match d:
+        case {'type': 'circle', 'r': r}:
+            return f'circle {r}'
+        case {'type': t, **rest}:
+            return f'{t} {rest}'
+print(f({'type': 'circle', 'r': 2}), f({'type': 'sq', 'w': 1}))
+### match_class
+class Pt:
+    __match_args__ = ('x', 'y')
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+def where(p):
+    match p:
+        case Pt(0, 0):
+            return 'origin'
+        case Pt(x, 0):
+            return f'x-axis {x}'
+        case Pt(x=x, y=y):
+            return f'{x},{y}'
+print(where(Pt(0, 0)), where(Pt(3, 0)), where(Pt(1, 2)))
+### decorator
+def shout(f):
+    def wrapper(*a):
+        return f(*a).upper()
+    return wrapper
+@shout
+def greet(n):
+    return 'hi ' + n
+print(greet('bo'))
+### decorator_args
+def repeat(n):
+    def deco(f):
+        def w(*a):
+            return [f(*a) for _ in range(n)]
+        return w
+    return deco
+@repeat(3)
+def one():
+    return 1
+print(one())
+### iterator_protocol
+class Count:
+    def __init__(self, n):
+        self.i, self.n = 0, n
+    def __iter__(self):
+        return self
+    def __next__(self):
+        if self.i >= self.n:
+            raise StopIteration
+        self.i += 1
+        return self.i
+print(list(Count(3)), sum(Count(4)))
+### assert_ok
+assert 1 + 1 == 2, 'math'
+print('ok')
+try:
+    assert False, 'boom'
+except AssertionError as e:
+    print('assert', e)
+### print_options
+print(1, 2, 3, sep='-', end='!\n')
+print('a', 'b', sep='')
+print()
+print(*[1, 2])
+### input_echo
+name = input('Name? ')
+print('Hello,', name)
+### bigint_math
+x = 2 ** 200
+print(x, x % 1000007, x // 3 ** 50, -x // 7, str(x)[:10], len(str(x)))
+### float_formatting
+for v in [0.1, 1/3, 2/3, 1e100, 1.0, -2.5, 123456789012345678.0, 5e-324]:
+    print(v, repr(v), f'{v:.3g}')
+### string_building
+parts = []
+for i in range(5):
+    parts.append(str(i) * i)
+print(''.join(parts), '|'.join(parts))
+s = ''
+for c in 'abc':
+    s += c.upper()
+print(s)
+### dict_ordering
+d = {}
+for w in 'the quick brown fox jumps over the lazy dog'.split():
+    d[w] = d.get(w, 0) + 1
+print(d)
+print(sorted(d.items(), key=lambda kv: (-kv[1], kv[0]))[:3])
+### set_ordering
+print({5, 3, 1, 9, 7}, {100, 2, 33}, {-1, -2, 3}, set(range(20, 0, -3)))
+### nested_functions
+def outer(x):
+    def mid(y):
+        def inner(z):
+            return x + y + z
+        return inner
+    return mid
+print(outer(1)(2)(3))
+### scope_shadow
+x = 'global'
+def f():
+    x = 'local'
+    return x
+print(f(), x)
+### exec_eval
+print(eval('1 + 2 * 3'))
+ns = {}
+exec('y = 5\nz = y * 2', ns)
+print(ns['z'])
+### type_builtin
+print(type(1), type('a'), type([]), type(None), type(type), type(print), type(lambda: 0).__name__)
+### isinstance_tuple
+print(isinstance(3, (int, float)), isinstance('x', (int, float)), isinstance(True, int), issubclass(bool, int))
+### getattr_setattr
+class O:
+    pass
+o = O()
+setattr(o, 'v', 4)
+print(getattr(o, 'v'), getattr(o, 'w', 'dflt'), hasattr(o, 'v'))
+delattr(o, 'v')
+print(hasattr(o, 'v'))
+### slots
+class S:
+    __slots__ = ('a',)
+s = S()
+s.a = 1
+try:
+    s.b = 2
+except AttributeError as e:
+    print(e)
+print(s.a)
+### str_methods_chain
+print('  Hello, World!  '.strip().lower().replace('world', 'there').split(', '))
+### enumerate_zip
+for i, (a, b) in enumerate(zip('xyz', [1, 2, 3]), start=10):
+    print(i, a, b)
+### dict_comprehension
+sq = {n: n * n for n in range(6) if n % 2 == 0}
+print(sq, {v: k for k, v in sq.items()})
+### sorted_stability
+data = [('a', 2), ('b', 1), ('c', 2), ('d', 1)]
+print(sorted(data, key=lambda t: t[1]))
+### ternary
+for n in range(-1, 2):
+    print('pos' if n > 0 else 'zero' if n == 0 else 'neg')
+### chained_comparisons
+x = 5
+print(1 < x < 10, 1 < x > 10, x == 5 != 6, 0 <= x <= 4)
+### truthiness
+for v in [0, 1, '', 'a', [], [0], {}, None, 0.0, 0j]:
+    print(repr(v), bool(v))
+### is_vs_eq
+a = [1]
+b = [1]
+print(a == b, a is b, None is None, a is not None)
+### int_str_conversions
+print(str(255), int('11', 2), format(255, 'b'), '{:08b}'.format(5), int('z', 36), str(-0))
+### global_counter_loop
+total = 0
+for i in range(1, 101):
+    total += i
+print(total)
+### while_true_break
+n = 27
+steps = 0
+while True:
+    if n == 1:
+        break
+    n = n // 2 if n % 2 == 0 else 3 * n + 1
+    steps += 1
+print(steps)
+### list_methods
+l = [3, 1, 2]
+l.append(4)
+l.extend([5, 6])
+l.insert(0, 0)
+l.remove(3)
+print(l, l.pop(), l.pop(0), l)
+l.reverse()
+print(l)
+l.clear()
+print(l)
+### list_slice_assign
+l = list(range(10))
+l[2:5] = ['a']
+print(l)
+l[::2] = [0] * len(l[::2])
+print(l)
+### copy_semantics
+import copy
+a = [[1, 2], [3]]
+b = copy.copy(a)
+c = copy.deepcopy(a)
+a[0].append(9)
+print(b, c)
+### str_format_alignment
+for name, score in [('al', 9.5), ('beatrice', 10), ('c', 7.25)]:
+    print(f'{name:<10}|{score:>6.2f}|{score:^7}|')
+### unpacking_nested
+for (a, b), c in [((1, 2), 3), ((4, 5), 6)]:
+    print(a + b + c)
+first, *_, last = 'python'
+print(first, last)
+### class_repr_default
+class Plain:
+    pass
+print(type(Plain()).__name__, Plain.__name__, Plain.__qualname__, Plain.__module__)
+### inheritance_super_init
+class Base:
+    def __init__(self, name):
+        self.name = name
+class Child(Base):
+    def __init__(self, name, age):
+        super().__init__(name)
+        self.age = age
+c = Child('x', 3)
+print(c.name, c.age, vars(c))
+### multiple_inheritance
+class A:
+    def who(self):
+        return 'A'
+class B(A):
+    def who(self):
+        return 'B' + super().who()
+class C(A):
+    def who(self):
+        return 'C' + super().who()
+class D(B, C):
+    def who(self):
+        return 'D' + super().who()
+print(D().who(), [k.__name__ for k in D.__mro__])
+### abstract_class
+from abc import ABC, abstractmethod
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+class Sq(Shape):
+    def __init__(self, s):
+        self.s = s
+    def area(self):
+        return self.s ** 2
+print(Sq(3).area())
+try:
+    Shape()
+except TypeError as e:
+    print(e)

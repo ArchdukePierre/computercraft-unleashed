@@ -1,0 +1,10 @@
+before
+deferred runs
+panic: runtime error: integer divide by zero
+
+goroutine 1 [running]:
+main.divide(...)
+	/test.go:6
+main.main()
+	/test.go:12 +0x1d
+exit status 2

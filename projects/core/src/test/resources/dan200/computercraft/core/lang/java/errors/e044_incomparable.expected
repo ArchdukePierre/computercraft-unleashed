@@ -1,0 +1,7 @@
+COMPILE ERROR
+Main.java:5: error: bad operand types for binary operator '=='
+        if (s == n) System.out.println("same");
+              ^
+  first type:  String
+  second type: int
+1 error

@@ -1,0 +1,14 @@
+{was=8, epoch=2, best=1, it=8, wisdom=1, the=8, incredulity=1, times=2, foolishness=1, light=1, of=8, season=2, worst=1, darkness=1, belief=1, age=2}
+{age=2, belief=1, best=1, darkness=1, epoch=2, foolishness=1, incredulity=1, it=8, light=1, of=8, season=2, the=8, times=2, was=8, wisdom=1, worst=1}
+it: 8
+of: 8
+the: 8
+was: 8
+age: 2
+{2=[it, of], 3=[age, the, was], 4=[best], 5=[epoch, light, times, worst], 6=[belief, season, wisdom], 8=[darkness], 11=[foolishness, incredulity]}
+21 [a, b, c, d, e, f, g, h, i, k, l, m, n, o, p, r, s, t, u, w, y]
+{i=16, t=22, w=10, a=13, s=22, h=12, e=22, b=2, o=16, f=10, m=3, r=3, g=3, d=3, l=4, n=5, p=2, c=3, u=1, y=1, k=1}
+incredulity
+16 true
+[it, was, the, best, of, times, worst, age, wisdom, foolishness, epoch, belief, incredulity, season, light, darkness]
+--- stderr ---

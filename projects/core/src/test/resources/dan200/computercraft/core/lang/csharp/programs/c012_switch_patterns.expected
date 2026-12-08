@@ -1,0 +1,15 @@
+int 5
+negative int
+empty string
+string of 5
+double 2.5
+big array 9
+something else
+null
+something else
+3.1416
+9
+6
+A B C F invalid A 
+Q4
+--- stderr ---

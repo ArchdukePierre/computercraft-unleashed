@@ -1,0 +1,6 @@
+Lee Oslo 0150 vip+early 2
+2B
+4
+{ Id = 1, Label = one, Nested = { X = 2.5 } } 2.5
+b
+--- stderr ---

@@ -1,0 +1,296 @@
+@@@ if_elif
+7 0
+medium
+@@@ while_else
+7 0
+done 3
+@@@ for_break_else
+2 0
+3
+@@@ for_continue
+7 0
+0 2 4 
+@@@ nested_loops
+24 0
+0 0
+1 0
+1 1
+2 0
+2 1
+2 2
+@@@ walrus
+17 0
+3 items
+[10, 18]
+@@@ chained_assign
+36 0
+[1, 2] [1, 2] True
+0 [1, 2, 3, 4] 5
+@@@ swap
+10 0
+2 1
+3 4 5
+@@@ augmented
+2 0
+4
+@@@ del_stmt
+23 0
+[1, 3, 4]
+[4]
+{}
+False
+@@@ global_nonlocal
+4 0
+2 2
+@@@ closure_counter
+6 0
+1 2 3
+@@@ closure_late_binding
+20 0
+[2, 2, 2]
+[0, 1, 2]
+@@@ default_args
+46 0
+(1, 2, (), 3, {})
+(1, 5, (6, 7), 8, {'d': 9})
+@@@ mutable_default
+14 0
+[1, 2] [1, 2]
+@@@ keyword_only
+51 0
+3
+f() takes 0 positional arguments but 1 was given
+@@@ positional_only
+77 0
+6
+f() got some positional-only arguments passed as keyword arguments: 'a, b'
+@@@ star_unpack_call
+12 0
+123 123 123
+@@@ lambda_sort
+50 0
+[('cy', 20), ('bob', 25), ('al', 30)]
+('bob', 25)
+@@@ recursion_fib
+57 0
+[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377]
+@@@ generator_basic
+11 0
+1 2
+stop 3
+@@@ generator_send
+5 0
+5 15
+@@@ yield_from
+12 0
+[1, 2, 'r']
+@@@ generator_expression
+20 0
+285 ['a', 'b'] True
+@@@ class_basic
+12 0
+P(3) [P(1)]
+@@@ class_inherit
+77 0
+B+A True True (<class '__main__.B'>, <class '__main__.A'>, <class 'object'>)
+@@@ class_attrs
+4 0
+2 3
+@@@ property
+4 0
+0
+7
+@@@ staticmethod_classmethod
+7 0
+2 10 4
+@@@ dunder_ops
+24 0
+V(4, 6) True 2 6 [4, 6]
+@@@ dunder_compare
+12 0
+True True 1
+@@@ context_manager
+28 0
+enter
+exit ValueError
+after
+@@@ try_finally
+12 0
+finally
+try
+@@@ try_else
+11 0
+else 1
+fin
+@@@ exception_hierarchy
+21 0
+KeyError True ('k',)
+@@@ raise_from
+22 0
+bad ZeroDivisionError
+@@@ custom_exception
+31 0
+code 42 42 AppError('code 42')
+@@@ match_literals
+39 0
+['zero', 'small', 'negative', 'other']
+@@@ match_sequence
+32 0
+empty one 1 first 1 rest [2, 3]
+@@@ match_mapping
+21 0
+circle 2 sq {'w': 1}
+@@@ match_class
+20 0
+origin x-axis 3 1,2
+@@@ decorator
+6 0
+HI BO
+@@@ decorator_args
+10 0
+[1, 1, 1]
+@@@ iterator_protocol
+13 0
+[1, 2, 3] 10
+@@@ assert_ok
+15 0
+ok
+assert boom
+@@@ print_options
+15 0
+1-2-3!
+ab
+
+1 2
+@@@ input_echo
+17 0
+Name? Hello, Ada
+@@@ bigint_math
+183 0
+1606938044258990275541962092341162602522202993782792835301376 446616 2238393297946874000179418290327143433 -229562577751284325077423156048737514646028999111827547900197 1606938044 61
+@@@ float_formatting
+225 0
+0.1 0.1 0.1
+0.3333333333333333 0.3333333333333333 0.333
+0.6666666666666666 0.6666666666666666 0.667
+1e+100 1e+100 1e+100
+1.0 1.0 1
+-2.5 -2.5 -2.5
+1.2345678901234568e+17 1.2345678901234568e+17 1.23e+17
+5e-324 5e-324 4.94e-324
+@@@ string_building
+30 0
+1223334444 |1|22|333|4444
+ABC
+@@@ dict_ordering
+128 0
+{'the': 2, 'quick': 1, 'brown': 1, 'fox': 1, 'jumps': 1, 'over': 1, 'lazy': 1, 'dog': 1}
+[('the', 2), ('brown', 1), ('dog', 1)]
+@@@ set_ordering
+67 0
+{1, 3, 5, 7, 9} {33, 2, 100} {3, -1, -2} {2, 5, 8, 11, 14, 17, 20}
+@@@ nested_functions
+2 0
+6
+@@@ scope_shadow
+13 0
+local global
+@@@ exec_eval
+5 0
+7
+10
+@@@ type_builtin
+123 0
+<class 'int'> <class 'str'> <class 'list'> <class 'NoneType'> <class 'type'> <class 'builtin_function_or_method'> function
+@@@ isinstance_tuple
+21 0
+True False True True
+@@@ getattr_setattr
+18 0
+4 dflt True
+False
+@@@ slots
+34 0
+'S' object has no attribute 'b'
+1
+@@@ str_methods_chain
+20 0
+['hello', 'there!']
+@@@ enumerate_zip
+21 0
+10 x 1
+11 y 2
+12 z 3
+@@@ dict_comprehension
+40 0
+{0: 0, 2: 4, 4: 16} {0: 0, 4: 2, 16: 4}
+@@@ sorted_stability
+41 0
+[('b', 1), ('d', 1), ('a', 2), ('c', 2)]
+@@@ ternary
+13 0
+neg
+zero
+pos
+@@@ chained_comparisons
+22 0
+True False True False
+@@@ truthiness
+90 0
+0 False
+1 True
+'' False
+'a' True
+[] False
+[0] True
+{} False
+None False
+0.0 False
+0j False
+@@@ is_vs_eq
+21 0
+True False True True
+@@@ int_str_conversions
+29 0
+255 3 11111111 00000101 35 0
+@@@ global_counter_loop
+5 0
+5050
+@@@ while_true_break
+4 0
+111
+@@@ list_methods
+46 0
+[1, 2, 4, 5] 6 0 [1, 2, 4, 5]
+[5, 4, 2, 1]
+[]
+@@@ list_slice_assign
+52 0
+[0, 1, 'a', 5, 6, 7, 8, 9]
+[0, 1, 0, 5, 0, 7, 0, 9]
+@@@ copy_semantics
+31 0
+[[1, 2, 9], [3]] [[1, 2], [3]]
+@@@ str_format_alignment
+81 0
+al        |  9.50|  9.5  |
+beatrice  | 10.00|  10   |
+c         |  7.25| 7.25  |
+@@@ unpacking_nested
+9 0
+6
+15
+p n
+@@@ class_repr_default
+27 0
+Plain Plain Plain __main__
+@@@ inheritance_super_init
+28 0
+x 3 {'name': 'x', 'age': 3}
+@@@ multiple_inheritance
+36 0
+DBCA ['D', 'B', 'C', 'A', 'object']
+@@@ abstract_class
+67 0
+9
+Can't instantiate abstract class Shape with abstract method area

@@ -1,0 +1,1 @@
+8:23: cannot use T{} (value of type T) as fmt.Stringer value in variable declaration: T does not implement fmt.Stringer (missing method String)

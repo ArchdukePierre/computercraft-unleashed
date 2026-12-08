@@ -1,0 +1,16 @@
+{
+  "type": "computercraft:machine",
+  "machine": "arc_furnace",
+  "inputs": [
+    {
+      "tag": "minecraft:coals",
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "computercraft:graphite",
+    "count": 1
+  },
+  "energy": 8000,
+  "time": 160
+}

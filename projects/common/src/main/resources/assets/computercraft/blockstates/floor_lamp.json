@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "half=lower,lit=false": {"model": "computercraft:block/floor_lamp_lower"},
+        "half=upper,lit=false": {"model": "computercraft:block/floor_lamp_upper"},
+        "half=lower,lit=true": {"model": "computercraft:block/floor_lamp_lower"},
+        "half=upper,lit=true": {"model": "computercraft:block/floor_lamp_upper_lit"}
+    }
+}

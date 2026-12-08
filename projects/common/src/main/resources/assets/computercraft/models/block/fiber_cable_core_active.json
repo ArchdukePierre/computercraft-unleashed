@@ -1,0 +1,96 @@
+{
+    "parent": "block/block",
+    "computercraft:emissive_texture": "strand",
+    "textures": {
+        "particle": "computercraft:block/fiber_cable",
+        "case": "computercraft:block/fiber_cable",
+        "strand": "computercraft:block/fiber_cable_strand_active"
+    },
+    "elements": [
+        {
+            "name": "core",
+            "from": [5, 5, 5],
+            "to": [11, 11, 11],
+            "faces": {
+                "down": {"uv": [5, 5, 11, 11], "texture": "#case"},
+                "up": {"uv": [5, 5, 11, 11], "texture": "#case"},
+                "north": {"uv": [5, 5, 11, 11], "texture": "#case"},
+                "south": {"uv": [5, 5, 11, 11], "texture": "#case"},
+                "west": {"uv": [5, 5, 11, 11], "texture": "#case"},
+                "east": {"uv": [5, 5, 11, 11], "texture": "#case"}
+            }
+        },
+        {
+            "name": "led_north",
+            "from": [7, 7, 4.8],
+            "to": [9, 9, 5],
+            "faces": {
+                "down": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "led_south",
+            "from": [7, 7, 11],
+            "to": [9, 9, 11.2],
+            "faces": {
+                "down": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "led_west",
+            "from": [4.8, 7, 7],
+            "to": [5, 9, 9],
+            "faces": {
+                "down": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "led_east",
+            "from": [11, 7, 7],
+            "to": [11.2, 9, 9],
+            "faces": {
+                "down": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "up": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "led_down",
+            "from": [7, 4.8, 7],
+            "to": [9, 5, 9],
+            "faces": {
+                "down": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        },
+        {
+            "name": "led_up",
+            "from": [7, 11, 7],
+            "to": [9, 11.2, 9],
+            "faces": {
+                "up": {"uv": [4, 0, 6, 2], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "north": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "south": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "west": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}},
+                "east": {"uv": [6, 0, 7, 1], "texture": "#strand", "forge_data": {"block_light": 15, "sky_light": 15}}
+            }
+        }
+    ]
+}

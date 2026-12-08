@@ -1,0 +1,32 @@
+['The quick brown fox jumps over', 'the lazy dog. Pack my box with', 'five dozen liquor jugs! How', 'vexingly quick daft zebras', 'jump; a well-known pangram,', 'used by typesetters -- and', 'others.']
+The quick brown fox jumps over the lazy
+dog. Pack my box with five dozen liquor
+jugs! How vexingly quick daft zebras
+jump; a well-known pangram, used by
+typesetters -- and others.
+* The quick brown fox
+  jumps over the lazy
+  dog. Pack my box with
+  five dozen liquor jugs!
+  How vexingly quick daft
+  zebras jump; a well-
+  known pangram, used by
+  typesetters -- and
+  others.
+The quick brown fox jumps over the lazy dog. [...] | Hello world! | Hello world
+['supercalif', 'ragilistic', 'expialidoc', 'ious is', 'long']
+['supercalifragilisticexpialidocious', 'is long']
+['well-known', 'self-', 'explanatory', 'hyphen-ated', 'words here']
+['well-known s', 'elf-explanat', 'ory words']
+['a', 'b', 'c  d'] [] []
+Mr.  Smith went.  Then he left!  Done?
+['one two', 'three [...]']
+'\ndef f():\n    return 1\n\nx = 2\n'
+'  a\n\tb\n' 'same\nsame'
+> line1
+> line2
+
+> line3
+a
++ b
+['keep   the   spaces', '   here please']

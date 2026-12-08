@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "computercraft:steel_plate"
+    },
+    "L": {
+      "item": "computercraft:lead_plate"
+    },
+    "C": {
+      "item": "computercraft:basic_casing"
+    }
+  },
+  "pattern": [
+    "SLS",
+    "LCL",
+    "SLS"
+  ],
+  "result": {
+    "count": 1,
+    "item": "computercraft:advanced_casing"
+  },
+  "show_notification": true
+}
